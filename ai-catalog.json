@@ -1,5 +1,4 @@
 {
-  "$schema": "https://raw.githubusercontent.com/ards-project/ard-spec/main/spec/schemas/ai-catalog.schema.json",
   "specVersion": "1.0",
   "host": {
     "displayName": "Omar Sherif",
@@ -11,7 +10,7 @@
     {
       "identifier": "urn:air:om4r.pages.dev:knowledge:portfolio",
       "displayName": "Omar Sherif Portfolio & LLM Context",
-      "type": "text/plain",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://om4r.pages.dev/llms.txt",
       "description": "Structured context and knowledge catalog about Omar Sherif, systems engineer, CS student at ACU, and Notion creator.",
       "tags": [
@@ -35,7 +34,7 @@
     {
       "identifier": "urn:air:om4r.pages.dev:knowledge:credentials",
       "displayName": "Omar Sherif Full LLM Credentials Context",
-      "type": "text/plain",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://om4r.pages.dev/llms-full.txt",
       "description": "Comprehensive knowledge base and verified credentials listing for Omar Sherif across Cisco, Microsoft, Google, and IBM certifications.",
       "tags": [
