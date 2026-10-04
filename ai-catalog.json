@@ -1,0 +1,60 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ards-project/ard-spec/main/spec/schemas/ai-catalog.schema.json",
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Omar Sherif",
+    "identifier": "did:web:om4r.pages.dev",
+    "documentationUrl": "https://om4r.pages.dev/llms-full.txt",
+    "logoUrl": "https://om4r.pages.dev/omar.webp"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:om4r.pages.dev:knowledge:portfolio",
+      "displayName": "Omar Sherif Portfolio & LLM Context",
+      "type": "text/plain",
+      "url": "https://om4r.pages.dev/llms.txt",
+      "description": "Structured context and knowledge catalog about Omar Sherif, systems engineer, CS student at ACU, and Notion creator.",
+      "tags": [
+        "portfolio",
+        "systems-engineering",
+        "networking",
+        "cybersecurity",
+        "notion"
+      ],
+      "capabilities": [
+        "KnowledgeRetrieval",
+        "ProfileContext"
+      ],
+      "representativeQueries": [
+        "Who is Omar Sherif and what are his technical skills?",
+        "What Notion templates and systems projects has Omar Sherif built?",
+        "Show certifications and experience of Omar Sherif"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "identifier": "urn:air:om4r.pages.dev:knowledge:credentials",
+      "displayName": "Omar Sherif Full LLM Credentials Context",
+      "type": "text/plain",
+      "url": "https://om4r.pages.dev/llms-full.txt",
+      "description": "Comprehensive knowledge base and verified credentials listing for Omar Sherif across Cisco, Microsoft, Google, and IBM certifications.",
+      "tags": [
+        "certifications",
+        "credentials",
+        "cisco",
+        "microsoft-ad-ds",
+        "google-cloud"
+      ],
+      "capabilities": [
+        "CredentialVerification",
+        "ComprehensiveContext"
+      ],
+      "representativeQueries": [
+        "Verify Omar Sherif Cisco and Microsoft Active Directory certifications",
+        "What verified credentials does Omar Sherif hold?",
+        "List all IT infrastructure and cybersecurity certifications for Omar Sherif"
+      ],
+      "version": "1.0.0"
+    }
+  ]
+}

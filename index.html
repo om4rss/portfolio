@@ -28,7 +28,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Omar Sherif — Portfolio</title>
+    <title>Omar Sherif</title>
     <meta name="name" content="Omar Sherif — Portfolio">
     <meta name="description" content="Computer Science student, developer, and Notion creator building productivity systems and software tools.">
     <meta name="keywords" content="Omar Sherif, Omar Sherif portfolio, Omar Sherif ACU, Omar Sherif Ahram Canadian University, om4rss, om4r, systems engineer, IT infrastructure, Active Directory, Notion Campus Leader, Cairo Egypt">
@@ -39,6 +39,8 @@
     <link rel="canonical" href="https://om4r.pages.dev/">
     <link rel="alternate" type="text/plain" href="https://om4r.pages.dev/llms.txt" title="LLM Knowledge Context">
     <link rel="alternate" type="text/plain" href="https://om4r.pages.dev/llms-full.txt" title="LLM Full Knowledge Context">
+    <link rel="alternate" type="application/json" href="https://om4r.pages.dev/ai-catalog.json" title="AI Agent Resource Catalog">
+    <link rel="ai-catalog" type="application/json" href="https://om4r.pages.dev/.well-known/ai-catalog.json">
     
     <!-- OpenGraph / Facebook -->
     <meta property="og:type" content="profile">
@@ -449,28 +451,28 @@
         
         .stack-area { position: relative; min-height: 440px; width: 100%; display: flex; justify-content: center; align-items: center; overflow: visible; }
         .stack-container { position: relative; width: 100%; height: 420px; touch-action: pan-y; overflow: visible; }
-        .card-slot { position: absolute !important; width: 100%; height: 100%; top: 0; transition: all 0.45s var(--ease-spring); cursor: pointer; will-change: transform; }
+        .card-slot { position: absolute !important; width: 100%; height: 100%; top: 0; transition: transform 0.45s var(--ease-spring); cursor: pointer; will-change: transform; }
         
         .stacked-card {
             width: calc(100% - 50px); height: 100%; padding: 1.6rem; text-decoration: none; color: inherit;
-            background: rgba(20, 20, 20, 0.92); backdrop-filter: blur(50px); -webkit-backdrop-filter: blur(50px);
+            background: #141414;
             border: 1px solid var(--card-border); border-radius: 22px; display: flex; flex-direction: column;
         }
 
         /* Facing Stacks Architecture */
         #notion-stack .card-slot { right: 0; left: auto; }
         #notion-stack .stacked-card { margin-left: auto; }
-        #notion-stack .pos-0 { transform: translate3d(0, 0, 0) scale(1); z-index: 100; opacity: 1; }
-        #notion-stack .pos-1 { transform: translate3d(-30px, 0, 0) scale(0.94); z-index: 50; opacity: 0.75; }
-        #notion-stack .pos-2 { transform: translate3d(-60px, 0, 0) scale(0.88); z-index: 10; opacity: 0.5; }
-        #notion-stack .pos-3 { transform: translate3d(-90px, 0, 0) scale(0.82); z-index: 5; opacity: 0.25; }
+        #notion-stack .pos-0 { transform: translate3d(0, 0, 0) scale(1); z-index: 40; }
+        #notion-stack .pos-1 { transform: translate3d(-30px, 0, 0) scale(0.94); z-index: 30; }
+        #notion-stack .pos-2 { transform: translate3d(-60px, 0, 0) scale(0.88); z-index: 20; }
+        #notion-stack .pos-3 { transform: translate3d(-90px, 0, 0) scale(0.82); z-index: 10; }
 
         #project-stack .card-slot { left: 0; right: auto; }
         #project-stack .stacked-card { margin-right: auto; }
-        #project-stack .pos-0 { transform: translate3d(0, 0, 0) scale(1); z-index: 100; opacity: 1; }
-        #project-stack .pos-1 { transform: translate3d(30px, 0, 0) scale(0.94); z-index: 50; opacity: 0.75; }
-        #project-stack .pos-2 { transform: translate3d(60px, 0, 0) scale(0.88); z-index: 10; opacity: 0.5; }
-        #project-stack .pos-3 { transform: translate3d(90px, 0, 0) scale(0.82); z-index: 5; opacity: 0.25; }
+        #project-stack .pos-0 { transform: translate3d(0, 0, 0) scale(1); z-index: 40; }
+        #project-stack .pos-1 { transform: translate3d(30px, 0, 0) scale(0.94); z-index: 30; }
+        #project-stack .pos-2 { transform: translate3d(60px, 0, 0) scale(0.88); z-index: 20; }
+        #project-stack .pos-3 { transform: translate3d(90px, 0, 0) scale(0.82); z-index: 10; }
         
         /* Navigation Arrows */
         .stack-nav-btn {
