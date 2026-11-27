@@ -90,13 +90,13 @@
   // Sliding dot indicator across sidebar navigation pages
   const sideNav = document.querySelector('.side-nav');
   const sideNavDot = sideNav ? sideNav.querySelector('.side-nav-dot') : null;
-  const mobileNavLinks = Array.from(document.querySelectorAll('.mobile-nav a'));
+  const mobileNavLinks = Array.from(document.querySelectorAll('.mobile-nav a, .mobile-nav button[data-href]'));
 
   if (sideNav && sideNavDot) {
-    const navItems = Array.from(sideNav.querySelectorAll('a'));
+    const navItems = Array.from(sideNav.querySelectorAll('a, button[data-href]'));
     const pathForLink = (el) => {
       try {
-        return normPath(new URL(el.getAttribute('href'), window.location.href).pathname);
+        return normPath(new URL(el.getAttribute('href') || el.getAttribute('data-href'), window.location.href).pathname);
       } catch (_) {
         return '';
       }
@@ -718,11 +718,13 @@
 
     const prefetchHandler = (e) => {
       if (!e.target || typeof e.target.closest !== 'function') return;
-      const link = e.target.closest('.side-nav a, .mobile-nav a, .brand');
+      const link = e.target.closest('.side-nav a, .side-nav button[data-href], .mobile-nav a, .mobile-nav button[data-href], .brand');
       if (!link) return;
+      const rawHref = link.getAttribute('href') || link.getAttribute('data-href');
+      if (!rawHref) return;
       let url;
       try {
-        url = new URL(link.getAttribute('href'), window.location.href);
+        url = new URL(rawHref, window.location.href);
       } catch (_) {
         return;
       }
@@ -814,12 +816,15 @@
       ) {
         return;
       }
-      const link = e.target.closest('a[href]');
+      const link = e.target.closest('a[href], button[data-href]');
       if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+
+      const rawHref = link.getAttribute('href') || link.getAttribute('data-href');
+      if (!rawHref) return;
 
       let url;
       try {
-        url = new URL(link.getAttribute('href'), window.location.href);
+        url = new URL(rawHref, window.location.href);
       } catch (_) {
         return;
       }
@@ -853,12 +858,15 @@
       ) {
         return;
       }
-      const link = e.target.closest('a[href]');
+      const link = e.target.closest('a[href], button[data-href]');
       if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+
+      const rawHref = link.getAttribute('href') || link.getAttribute('data-href');
+      if (!rawHref) return;
 
       let url;
       try {
-        url = new URL(link.getAttribute('href'), window.location.href);
+        url = new URL(rawHref, window.location.href);
       } catch (_) {
         return;
       }

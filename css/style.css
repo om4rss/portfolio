@@ -294,6 +294,10 @@ button {
     font-weight: 500;
     letter-spacing: -0.02em;
     color: var(--ink);
+    background: none;
+    border: 0;
+    padding: 0;
+    text-align: left;
     width: fit-content;
     transition: color 0.2s ease-out;
 }
@@ -327,23 +331,30 @@ button {
     transition: transform 0.34s var(--ease-out), opacity 0.2s ease;
 }
 
-.side-nav a {
+.side-nav a,
+.side-nav button {
     display: inline-flex;
     align-items: center;
     width: fit-content;
+    background: none;
+    border: 0;
+    font-family: inherit;
     font-size: 15px;
     font-weight: 400;
     line-height: 1.4;
     color: var(--ink-muted);
     padding: 2px 0;
+    text-align: left;
     transition: color 0.2s ease-out;
 }
 
-.side-nav a:hover {
+.side-nav a:hover,
+.side-nav button:hover {
     color: var(--accent-text);
 }
 
-.side-nav a.active {
+.side-nav a.active,
+.side-nav button.active {
     color: var(--accent-text);
     font-weight: 500;
 }
@@ -1098,18 +1109,25 @@ footer {
         gap: 14px;
     }
 
-    .mobile-nav a {
+    .mobile-nav a,
+    .mobile-nav button {
+        background: none;
+        border: 0;
+        padding: 0;
+        font-family: inherit;
         font-size: 14px;
         font-weight: 400;
         color: var(--ink-muted);
         transition: color 0.2s ease;
     }
 
-    .mobile-nav a:hover {
+    .mobile-nav a:hover,
+    .mobile-nav button:hover {
         color: var(--accent-text);
     }
 
-    .mobile-nav a.active {
+    .mobile-nav a.active,
+    .mobile-nav button.active {
         color: var(--accent-text);
         font-weight: 500;
     }

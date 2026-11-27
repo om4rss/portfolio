@@ -61,7 +61,7 @@
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <style>@media (hover:hover) and (pointer:fine){html,body,*,*::before,*::after{cursor:none!important}}</style>
     <script>try{var t=localStorage.getItem('om4r-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-    <link rel="stylesheet" href="css/style.css?v=20261127f">
+    <link rel="stylesheet" href="css/style.css?v=20261127g">
 </head>
 <body>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -74,12 +74,12 @@
     </div>
 
     <aside class="sidebar" aria-label="Sidebar">
-        <a href="index.html" class="brand">Omar Sherif</a>
+        <button type="button" class="brand" data-href="index.html">Omar Sherif</button>
         <nav class="side-nav" aria-label="Primary Navigation">
             <span class="side-nav-dot" aria-hidden="true"></span>
-            <a href="index.html" class="active" aria-current="page">Work</a>
-            <a href="certificates.html">Certificates</a>
-            <a href="about.html">About</a>
+            <button type="button" data-href="index.html" class="active" aria-current="page">Work</button>
+            <button type="button" data-href="certificates.html">Certificates</button>
+            <button type="button" data-href="about.html">About</button>
         </nav>
         <div class="sidebar-footer">
             <div class="sidebar-meta">Cairo, EG</div>
@@ -99,12 +99,12 @@
     </div>
 
     <header class="mobile-header">
-        <a href="index.html" class="brand">Omar Sherif</a>
+        <button type="button" class="brand" data-href="index.html">Omar Sherif</button>
         <div class="mobile-right">
             <nav class="mobile-nav" aria-label="Mobile Navigation">
-                <a href="index.html" class="active" aria-current="page">Work</a>
-                <a href="certificates.html">Certs</a>
-                <a href="about.html">About</a>
+                <button type="button" data-href="index.html" class="active" aria-current="page">Work</button>
+                <button type="button" data-href="certificates.html">Certs</button>
+                <button type="button" data-href="about.html">About</button>
             </nav>
             <button type="button" class="theme-btn js-theme-toggle" aria-label="Toggle Light/Dark Theme" aria-pressed="false">
                 <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -280,6 +280,6 @@
         </footer>
     </main>
 
-    <script src="js/portfolio.js?v=20261127e" defer></script>
+    <script src="js/portfolio.js?v=20261127g" defer></script>
 </body>
 </html>
