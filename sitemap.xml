@@ -3,43 +3,61 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://om4r.pages.dev/</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://om4r.pages.dev/omar.webp</image:loc>
-      <image:title>Omar Sherif - Systems, Infrastructure and Notion Portfolio</image:title>
+      <image:title>Omar Sherif - Systems, IT Infrastructure and Notion Portfolio</image:title>
       <image:caption>Photo of Omar Sherif, Computer Science student at Ahram Canadian University</image:caption>
     </image:image>
   </url>
   <url>
+    <loc>https://om4r.pages.dev/certificates.html</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://om4r.pages.dev/about.html</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://om4r.pages.dev/pixel.html</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://om4r.pages.dev/certificate.html</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://om4r.pages.dev/llms.txt</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://om4r.pages.dev/llms-full.txt</loc>
-    <lastmod>2026-09-06</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://om4r.pages.dev/ai-catalog.json</loc>
-    <lastmod>2026-10-04</lastmod>
+    <loc>https://om4r.pages.dev/.well-known/ard.json</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://om4r.pages.dev/ai-catalog.json</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
   </url>
 </urlset>

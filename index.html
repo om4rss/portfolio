@@ -1,85 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script>
-      window.addEventListener('DOMContentLoaded', () => {
-        const injectTracking = () => {
-          if (window.gtagInitialized) return;
-          window.gtagInitialized = true;
-          
-          window.removeEventListener('pointerdown', injectTracking);
-          window.removeEventListener('scroll', injectTracking);
-          window.removeEventListener('mousemove', injectTracking);
-
-          const script = document.createElement('script');
-          script.async = true;
-          script.src = "https://www.googletagmanager.com/gtag/js?id=G-KWXNGXX7TG";
-          document.head.appendChild(script);
-          window.dataLayer = window.dataLayer || [];
-          window.gtag = function(){dataLayer.push(arguments);};
-          gtag('js', new Date());
-          gtag('config', 'G-KWXNGXX7TG');
-        };
-        window.addEventListener('pointerdown', injectTracking, { passive: true });
-        window.addEventListener('scroll', injectTracking, { passive: true });
-        window.addEventListener('mousemove', injectTracking, { passive: true });
-      });
-    </script>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Omar Sherif</title>
-    <meta name="name" content="Omar Sherif — Portfolio">
-    <meta name="description" content="Computer Science student, developer, and Notion creator building productivity systems and software tools.">
-    <meta name="keywords" content="Omar Sherif, Omar Sherif portfolio, Omar Sherif ACU, Omar Sherif Ahram Canadian University, om4rss, om4r, systems engineer, IT infrastructure, Active Directory, Notion Campus Leader, Cairo Egypt">
+    <meta name="name" content="Omar Sherif">
+    <meta name="description" content="CS student at Ahram Canadian University, Notion Campus Leader, and AWS Student Builder Group Leader into IT infrastructure, networking, and Notion.">
+    <meta name="keywords" content="Omar Sherif, Omar Sherif ACU, Ahram Canadian University, om4rss, om4r, IT infrastructure, Linux, Active Directory, Notion Campus Leader, AWS Student Builder Group Leader, Cairo Egypt">
     <meta name="author" content="Omar Sherif">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    
-    <!-- Canonical and Alternative Formats -->
+
     <link rel="canonical" href="https://om4r.pages.dev/">
+    <link rel="ard" type="application/json" href="https://om4r.pages.dev/.well-known/ard.json">
     <link rel="alternate" type="text/plain" href="https://om4r.pages.dev/llms.txt" title="LLM Knowledge Context">
     <link rel="alternate" type="text/plain" href="https://om4r.pages.dev/llms-full.txt" title="LLM Full Knowledge Context">
     <link rel="alternate" type="application/json" href="https://om4r.pages.dev/ai-catalog.json" title="AI Agent Resource Catalog">
     <link rel="ai-catalog" type="application/json" href="https://om4r.pages.dev/.well-known/ai-catalog.json">
-    
-    <!-- OpenGraph / Facebook -->
+
     <meta property="og:type" content="profile">
     <meta property="profile:first_name" content="Omar">
     <meta property="profile:last_name" content="Sherif">
     <meta property="profile:username" content="om4rss">
-    <meta property="profile:gender" content="male">
-    <meta property="og:title" content="Omar Sherif — Portfolio">
-    <meta property="og:description" content="Computer Science student, developer, and Notion creator building productivity systems and software tools.">
+    <meta property="og:title" content="Omar Sherif">
+    <meta property="og:description" content="CS student at Ahram Canadian University, Notion Campus Leader, and AWS Student Builder Group Leader.">
     <meta property="og:url" content="https://om4r.pages.dev/">
     <meta property="og:site_name" content="Omar Sherif">
     <meta property="og:image" content="https://om4r.pages.dev/omar.webp">
     <meta property="og:image:type" content="image/webp">
     <meta property="og:image:width" content="600">
     <meta property="og:image:height" content="600">
-    <meta property="og:image:alt" content="Omar Sherif - Systems & Infrastructure Portfolio">
+    <meta property="og:image:alt" content="Omar Sherif">
     <meta property="og:locale" content="en_US">
-    
-    <!-- Twitter Card -->
+
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Omar Sherif — Portfolio">
-    <meta name="twitter:description" content="Computer Science student, developer, and Notion creator building productivity systems and software tools.">
+    <meta name="twitter:title" content="Omar Sherif">
+    <meta name="twitter:description" content="CS student at Ahram Canadian University, Notion Campus Leader, and AWS Student Builder Group Leader.">
     <meta name="twitter:image" content="https://om4r.pages.dev/omar.webp">
-    <meta name="twitter:image:alt" content="Omar Sherif">
     <meta name="twitter:creator" content="@om4rss">
 
-    <!-- Schema.org JSON-LD Structured Data for Google Entity Disambiguation -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Omar Sherif",
-      "alternateName": [
-        "OM4R",
-        "Omar Does Tech"
-      ],
+      "alternateName": ["OM4R", "Omar Does Tech"],
       "url": "https://om4r.pages.dev",
-      "jobTitle": "Computer Science Student & Notion Creator",
-      "description": "Computer Science student, developer, and Notion creator building productivity systems and software tools.",
+      "jobTitle": "Computer Science Student, Notion Campus Leader, AWS Student Builder Group Leader",
+      "description": "Computer Science student at Ahram Canadian University, Notion Campus Leader, and AWS Student Builder Group Leader into IT infrastructure, networking, Linux, and Notion.",
       "sameAs": [
         "https://www.youtube.com/@OmarDoesTech",
         "https://www.notion.so/@om4r",
@@ -88,1280 +55,233 @@
       ]
     }
     </script>
-    
+
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
-    
-    <!-- Hero Image -->
-    <link rel="preload" as="image" href="omar.webp" type="image/webp" fetchpriority="high">
-    
-    <!-- External WebFont Preconnects -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
-    
-    <!-- Non-Render-Blocking Stylesheets -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" media="print" onload="this.media='all'">
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
-    </noscript>
-
-    <style>
-
-        :root {
-            --bg-base: #000000;
-            --card-bg: rgba(22, 22, 22, 0.72);
-            --card-border: rgba(255, 255, 255, 0.08);
-            --card-border-hover: rgba(237, 28, 36, 0.45);
-            --text-main: #FFFFFF;
-            --text-muted: #B5B5B5;
-            --text-dim: #A3A3A3;
-            --text-accent: #FF5A5F;
-            --hero-accent: #ED1C24;
-            --hero-accent-dim: rgba(237, 28, 36, 0.14);
-            --hero-glow: rgba(237, 28, 36, 0.3);
-            --apple-arabic: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "SF Arabic", "Amiri", sans-serif;
-            --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-            --container-w: 1120px;
-        }
-
-        * { 
-            margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; 
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background-color: var(--bg-base);
-            color: var(--text-main);
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            overflow-x: hidden;
-            line-height: 1.5;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            text-rendering: optimizeLegibility;
-        }
-
-        a, button, input, select, textarea {
-            touch-action: manipulation;
-        }
-
-        /* Apple Arabic Typography Override */
-        .arabic-text {
-            font-family: var(--apple-arabic) !important;
-            direction: rtl;
-        }
-
-        /* Ambient Glow Canvas Layer */
-        .bg-canvas {
-            position: fixed; top: 0; left: 0; width: 100vw; 
-            height: 100vh; height: 100dvh;
-            z-index: -3; overflow: hidden; pointer-events: none;
-            transform: translateZ(0);
-        }
-        .bg-glow-orb {
-            position: absolute; border-radius: 50%; filter: blur(140px);
-            opacity: 0.16; will-change: transform;
-            transform: translate3d(0, 0, 0);
-            contain: layout style paint;
-            animation: orbFloat 22s infinite alternate var(--ease-spring);
-        }
-        .orb-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: radial-gradient(circle, #ED1C24 0%, transparent 70%); }
-        .orb-2 { bottom: -10%; right: -10%; width: 55vw; height: 55vw; background: radial-gradient(circle, #2E0507 0%, transparent 70%); animation-delay: -6s; opacity: 0.25; }
-        
-        @keyframes orbFloat {
-            0% { transform: translate3d(0, 0, 0) scale(1); }
-            100% { transform: translate3d(50px, -40px, 0) scale(1.1); }
-        }
-
-        /* Top Left Floating Ayah Notification Pill */
-        .ayah-pill-container {
-            position: fixed; top: 20px; left: 24px; z-index: 2500;
-            display: flex; align-items: center;
-        }
-        .ayah-pill {
-            position: relative;
-            background: rgba(18, 18, 18, 0.85);
-            backdrop-filter: blur(24px) saturate(180%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
-            border: 1px solid var(--card-border);
-            border-radius: 100px; padding: 6px 16px;
-            display: flex; align-items: center; gap: 10px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.7);
-            transition: all 0.3s var(--ease-spring);
-            text-decoration: none; color: inherit;
-        }
-        .ayah-pill::before {
-            content: ''; position: absolute; top: -6px; bottom: -6px; left: -4px; right: -4px;
-        }
-        .ayah-pill:hover {
-            border-color: var(--card-border-hover);
-            background: rgba(255, 255, 255, 0.05);
-            transform: translateY(-2px);
-        }
-        .ayah-pill .ayah-tag {
-            font-size: 0.65rem; font-weight: 700; color: var(--text-accent);
-            text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 4px;
-        }
-        .ayah-pill .arabic-text {
-            font-size: 0.92rem; color: #FFFFFF; font-weight: 500;
-        }
-        .ayah-pill .ayah-ref {
-            font-size: 0.7rem; color: var(--text-muted); font-weight: 600;
-        }
-
-        /* Glass Segmented Dock Navigation */
-        nav {
-            position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateZ(0);
-            z-index: 2000; width: max-content;
-        }
-        .nav-dock {
-            position: relative;
-            background: rgba(18, 18, 18, 0.85);
-            backdrop-filter: blur(30px) saturate(200%);
-            -webkit-backdrop-filter: blur(30px) saturate(200%);
-            border: 1px solid var(--card-border);
-            border-radius: 100px; padding: 4px;
-            display: flex; align-items: center; gap: 4px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
-        }
-        .nav-indicator {
-            position: absolute; top: 4px; bottom: 4px; left: 0; width: 0;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 100px;
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 4px 15px rgba(0, 0, 0, 0.5);
-            transition: all 0.35s var(--ease-spring);
-            pointer-events: none; z-index: 1;
-        }
-        .nav-item {
-            position: relative; z-index: 2;
-            color: var(--text-muted); text-decoration: none;
-            font-size: 0.8rem; font-weight: 600; padding: 8px 18px;
-            border-radius: 50px; transition: color 0.3s var(--ease-spring);
-            display: flex; align-items: center; gap: 8px;
-        }
-        .nav-item::before {
-            content: ''; position: absolute; top: -5px; bottom: -5px; left: 0; right: 0;
-        }
-        .nav-item:hover, .nav-item:focus-visible { color: #FFFFFF; outline: none; }
-        .nav-item.active { color: #FFFFFF; }
-
-        /* Route Switcher Button */
-        .version-toggle-container {
-            position: fixed; top: 20px; right: 30px; z-index: 2500;
-        }
-        .pixel-route-btn {
-            background: rgba(18, 18, 18, 0.85);
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--card-border); border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            width: 44px; height: 44px; text-decoration: none; color: var(--text-main);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            transition: all 0.3s var(--ease-spring);
-        }
-        .pixel-route-btn:hover {
-            transform: translateY(-2px) scale(1.08); border-color: var(--card-border-hover);
-            color: var(--text-accent); background: rgba(237, 28, 36, 0.1);
-        }
-
-        /* Layout Container */
-        main { max-width: var(--container-w); margin: 0 auto; padding: 0 24px; }
-        section { padding: 4rem 0; position: relative; z-index: 1; overflow: visible; }
-        
-        .section-heading { text-align: center; margin-bottom: 2.2rem; }
-        .section-subtitle {
-            font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
-            color: var(--text-accent); margin-bottom: 6px; display: block;
-        }
-        h2 {
-            font-size: 2.4rem; font-weight: 800; letter-spacing: -0.04em;
-            background: linear-gradient(180deg, #FFFFFF 0%, #A0A0A0 100%);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 75vh; min-height: 75dvh; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; text-align: center;
-            padding-top: 4.5rem;
-        }
-        .avatar-box { position: relative; width: 140px; height: 140px; margin-bottom: 1.6rem; }
-        .hero-avatar {
-            width: 140px; height: 140px; border-radius: 50%;
-            border: 2px solid rgba(237, 28, 36, 0.35); object-fit: cover;
-            position: relative; z-index: 2; box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-        }
-        .avatar-glow {
-            position: absolute; top: 50%; left: 50%; transform: translate3d(-50%, -50%, 0);
-            width: 145%; height: 145%; border-radius: 50%;
-            background: radial-gradient(circle, var(--hero-glow) 0%, transparent 70%);
-            z-index: 1; animation: auraPulse 4s infinite ease-in-out;
-            will-change: transform, opacity;
-            contain: layout style paint;
-        }
-        @keyframes auraPulse {
-            0%, 100% { opacity: 0.35; transform: translate3d(-50%, -50%, 0) scale(1); }
-            50% { opacity: 0.8; transform: translate3d(-50%, -50%, 0) scale(1.12); }
-        }
-
-        .hero h1 {
-            font-size: 4.2rem; font-weight: 900; letter-spacing: -0.05em; line-height: 1.1;
-            margin-bottom: 0.8rem; min-height: 1.15em; display: flex; align-items: center; justify-content: center;
-        }
-        .typewriter-wrapper {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-        #typewriter {
-            display: inline-block;
-            background: linear-gradient(180deg, #FFFFFF 0%, #E0E0E0 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            min-height: 1em;
-        }
-        .typewriter-caret {
-            display: inline-block;
-            width: 3.5px;
-            height: 0.85em;
-            background-color: var(--text-accent);
-            margin-left: 6px;
-            border-radius: 2px;
-            box-shadow: 0 0 12px rgba(255, 90, 95, 0.7);
-            animation: blinkCaret 0.8s infinite ease-in-out;
-            vertical-align: middle;
-        }
-        @keyframes blinkCaret {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        .hero p { max-width: 580px; font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem; font-weight: 400; }
-        
-        .hero-actions { display: flex; gap: 1rem; }
-        .btn {
-            padding: 12px 30px; border-radius: 100px; font-weight: 700; text-decoration: none;
-            font-size: 0.92rem; transition: all 0.35s var(--ease-spring); display: inline-flex;
-            align-items: center; justify-content: center; cursor: pointer;
-        }
-        .btn-primary { 
-            background: #b91c1c; 
-            color: #FFFFFF; 
-            box-shadow: 0 10px 25px rgba(185, 28, 28, 0.35); 
-        }
-        .btn-primary:hover { transform: translateY(-3px) scale(1.02); background: #dc2626; }
-        .btn-glass {
-            background: rgba(255, 255, 255, 0.04); 
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #FFFFFF; 
-            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-        }
-        .btn-glass:hover { 
-            transform: translateY(-3px) scale(1.02); 
-            background: rgba(255, 255, 255, 0.08); 
-            border-color: rgba(255, 255, 255, 0.25); 
-        }
-
-        /* Glass Surface Card Engine */
-        .glass-panel {
-            background: var(--card-bg);
-            backdrop-filter: blur(40px) saturate(180%);
-            -webkit-backdrop-filter: blur(40px) saturate(180%);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            transition: transform 0.35s var(--ease-spring), border-color 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-spring);
-            position: relative; overflow: hidden;
-            
-            isolation: isolate;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            outline: 1px solid transparent;
-            will-change: transform;
-            transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0);
-        }
-        .glass-panel::after {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.06) 0%, transparent 60%);
-            pointer-events: none; opacity: 0; transition: opacity 0.35s;
-        }
-        .glass-panel:hover::after { opacity: 1; }
-        .glass-panel:hover {
-            border-color: var(--card-border-hover);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 20px rgba(237, 28, 36, 0.1);
-        }
-
-        /* Bento Grid Layout */
-        .bento-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; margin-bottom: 2rem; }
-        .col-5 { grid-column: span 5; }
-        .col-6 { grid-column: span 6; }
-        .col-7 { grid-column: span 7; }
-
-        /* Bento Highlight Cards */
-        .highlight-card { padding: 1.4rem; height: 100%; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; color: inherit; }
-        .highlight-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
-        .highlight-title { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; color: #FFFFFF; }
-        .highlight-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
-        .highlight-desc { font-size: 0.86rem; color: var(--text-muted); line-height: 1.45; }
-        .stat-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,0.04); font-size: 0.72rem; font-weight: 600; color: #FFFFFF; margin-top: 0.6rem; width: fit-content; border: 1px solid rgba(255,255,255,0.06); }
-
-        /* About & Tech Stack Bento Section */
-        .bento-about { padding: 1.8rem; display: flex; flex-direction: column; justify-content: center; }
-        .bento-stack { padding: 1.8rem; contain: layout; }
-
-        .bento-about h3, .bento-stack h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.8rem; letter-spacing: -0.02em; color: #FFFFFF; }
-        .bento-about p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.6; }
-
-        /* Skill Tag Grouping */
-        .stack-group { margin-bottom: 0.9rem; }
-        .stack-group:last-child { margin-bottom: 0; }
-        .stack-group-title { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-dim); margin-bottom: 6px; }
-        .skills-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-        .skill-tag {
-            padding: 6px 14px; border-radius: 100px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            font-size: 0.8rem; font-weight: 500; color: var(--text-muted);
-            display: inline-flex; align-items: center; cursor: default;
-            transition: background 0.3s var(--ease-spring), color 0.3s var(--ease-spring), border-color 0.3s var(--ease-spring), transform 0.3s var(--ease-spring);
-            white-space: nowrap; flex-shrink: 0;
-        }
-        .icon-reveal {
-            display: inline-flex; align-items: center; justify-content: center;
-            width: 0; opacity: 0; margin-right: 0;
-            transition: width 0.3s var(--ease-spring), opacity 0.25s ease, margin-right 0.3s var(--ease-spring);
-            overflow: hidden; height: 16px; flex-shrink: 0;
-        }
-        .icon-reveal img { width: 16px; height: 16px; filter: brightness(0) invert(1); flex-shrink: 0; }
-        
-        .skill-tag:hover {
-            background: rgba(237, 28, 36, 0.12); color: #FFFFFF;
-            border-color: rgba(237, 28, 36, 0.35); transform: translateY(-2px);
-        }
-        .skill-tag:hover .icon-reveal {
-            width: 16px; opacity: 1; margin-right: 6px;
-        }
-
-        /* Mirrored Dual Deck Layout */
-        .dual-decks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 1rem; overflow: visible; }
-        .deck-column { display: flex; flex-direction: column; position: relative; padding: 0 16px; overflow: visible; }
-        .deck-header { font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; color: #FFFFFF; }
-        
-        .stack-area { position: relative; min-height: 440px; width: 100%; display: flex; justify-content: center; align-items: center; overflow: visible; }
-        .stack-container { position: relative; width: 100%; height: 420px; touch-action: pan-y; overflow: visible; }
-        .card-slot { position: absolute !important; width: 100%; height: 100%; top: 0; transition: transform 0.45s var(--ease-spring); cursor: pointer; will-change: transform; }
-        
-        .stacked-card {
-            width: calc(100% - 50px); height: 100%; padding: 1.6rem; text-decoration: none; color: inherit;
-            background: #141414;
-            border: 1px solid var(--card-border); border-radius: 22px; display: flex; flex-direction: column;
-        }
-
-        /* Facing Stacks Architecture */
-        #notion-stack .card-slot { right: 0; left: auto; }
-        #notion-stack .stacked-card { margin-left: auto; }
-        #notion-stack .pos-0 { transform: translate3d(0, 0, 0) scale(1); z-index: 40; }
-        #notion-stack .pos-1 { transform: translate3d(-30px, 0, 0) scale(0.94); z-index: 30; }
-        #notion-stack .pos-2 { transform: translate3d(-60px, 0, 0) scale(0.88); z-index: 20; }
-        #notion-stack .pos-3 { transform: translate3d(-90px, 0, 0) scale(0.82); z-index: 10; }
-
-        #project-stack .card-slot { left: 0; right: auto; }
-        #project-stack .stacked-card { margin-right: auto; }
-        #project-stack .pos-0 { transform: translate3d(0, 0, 0) scale(1); z-index: 40; }
-        #project-stack .pos-1 { transform: translate3d(30px, 0, 0) scale(0.94); z-index: 30; }
-        #project-stack .pos-2 { transform: translate3d(60px, 0, 0) scale(0.88); z-index: 20; }
-        #project-stack .pos-3 { transform: translate3d(90px, 0, 0) scale(0.82); z-index: 10; }
-        
-        /* Navigation Arrows */
-        .stack-nav-btn {
-            position: absolute; top: 50%; transform: translateY(-50%);
-            width: 44px; height: 44px; border-radius: 50%;
-            background: rgba(24, 24, 24, 0.95); backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.16); color: #FFFFFF;
-            font-size: 0.95rem; display: flex; align-items: center; justify-content: center;
-            cursor: pointer; z-index: 300;
-            transition: all 0.3s var(--ease-spring);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.7);
-        }
-        .stack-nav-btn:hover { background: rgba(237, 28, 36, 0.2); border-color: var(--hero-accent); color: var(--text-accent); transform: translateY(-50%) scale(1.12); }
-        .stack-nav-left { left: -18px; }
-        .stack-nav-right { right: -18px; }
-        
-        .card-img { width: 100%; height: 175px; object-fit: cover; border-radius: 14px; margin-bottom: 0.9rem; border: 1px solid var(--card-border); }
-        .popular-badge {
-            background: var(--hero-accent-dim); border: 1px solid rgba(237, 28, 36, 0.35);
-            color: #FFFFFF; padding: 3px 10px; border-radius: 100px;
-            font-size: 0.65rem; font-weight: 700; width: fit-content; margin-bottom: 0.5rem;
-            text-transform: uppercase; letter-spacing: 1px;
-        }
-
-        /* Filterable Certifications */
-        .cert-filter-bar {
-            display: flex; 
-            width: max-content; 
-            position: relative; 
-            background: rgba(18, 18, 18, 0.85);
-            backdrop-filter: blur(24px) saturate(180%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
-            border: 1px solid var(--card-border);
-            border-radius: 100px; padding: 4px; gap: 2px;
-            margin: 0 auto 2rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-        }
-        .filter-indicator {
-            position: absolute; top: 4px; bottom: 4px; left: 0; width: 0;
-            background: var(--hero-accent-dim);
-            border: 1px solid rgba(237, 28, 36, 0.45);
-            border-radius: 100px;
-            transition: all 0.35s var(--ease-spring);
-            pointer-events: none; z-index: 1;
-        }
-        .filter-btn {
-            position: relative; z-index: 2;
-            padding: 7px 18px; border-radius: 100px; background: transparent;
-            border: none; font-size: 0.82rem; font-weight: 600; color: var(--text-muted);
-            cursor: pointer; transition: color 0.3s var(--ease-spring);
-        }
-        .filter-btn::before {
-            content: ''; position: absolute; top: -6px; bottom: -6px; left: 0; right: 0;
-        }
-        .filter-btn:hover, .filter-btn.active {
-            color: #FFFFFF;
-        }
-        .filter-btn.active {
-            color: #FFFFFF;
-        }
-
-        .certs-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-            gap: 12px; align-items: stretch;
-        }
-
-        /* Fluid Scale & Opacity Micro Cross-Fade Transitions */
-        .cert-card {
-            display: flex; align-items: center; gap: 1rem; padding: 1.1rem;
-            text-decoration: none; color: inherit; height: 100%; min-height: 82px;
-            transition: opacity 0.25s var(--ease-spring), transform 0.25s var(--ease-spring), border-color 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-spring);
-            opacity: 1; transform: scale(1);
-            will-change: opacity, transform;
-        }
-        .cert-card.hidden {
-            display: none !important;
-        }
-        .cert-card.filtering-out {
-            opacity: 0;
-            transform: scale(0.92);
-        }
-        .cert-card.filtering-in {
-            opacity: 0;
-            transform: scale(0.92);
-        }
-        .cert-icon {
-            width: 42px; height: 42px; border-radius: 12px; display: flex;
-            align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0;
-            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
-            color: #FFFFFF;
-        }
-        .cert-info h3 { font-size: 0.88rem; font-weight: 600; line-height: 1.3; color: #FFFFFF; }
-        .cert-info p { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
-
-        /* Contact Section */
-        .contact-box { text-align: center; padding: 3.5rem 2rem; max-width: 750px; margin: 0 auto; }
-        .social-links { display: flex; justify-content: center; gap: 1.2rem; margin-top: 1.8rem; }
-        .social-icon {
-            width: 54px; height: 54px; border-radius: 50%;
-            background: rgba(255,255,255,0.04); border: 1px solid var(--card-border);
-            display: flex; align-items: center; justify-content: center;
-            color: #FFFFFF; font-size: 1.35rem;
-            transition: all 0.3s var(--ease-spring);
-            text-decoration: none;
-        }
-        .social-icon:hover { background: var(--hero-accent); color: #FFFFFF; transform: scale(1.1); box-shadow: 0 10px 25px rgba(237, 28, 36, 0.4); }
-
-        footer { text-align: center; color: var(--text-dim); padding: 2.5rem 0; font-size: 0.85rem; }
-
-        /* Responsiveness */
-        @media (max-width: 900px) {
-            .bg-glow-orb {
-                animation: none !important;
-                filter: blur(60px) !important;
-                opacity: 0.12 !important;
-            }
-            .avatar-glow {
-                animation: none !important;
-            }
-            .col-5, .col-6, .col-7 { grid-column: span 12; }
-            .dual-decks-grid { grid-template-columns: 1fr; gap: 48px; }
-            .deck-column { padding: 0; }
-            .version-toggle-container { top: auto; bottom: 20px; right: 20px; }
-            .ayah-pill-container { display: none; }
-            .hero h1 { font-size: 3rem; }
-            .stacked-card { width: calc(100% - 30px); padding: 1.3rem; }
-            .stack-nav-btn { display: none; }
-            .nav-item span { display: none; }
-            .nav-item { padding: 8px 12px; }
-            .cert-filter-bar { width: 100%; justify-content: flex-start; overflow-x: auto; border-radius: 18px; margin: 0 0 2rem; }
-            .filter-indicator { display: none; }
-            .filter-btn.active { background: var(--hero-accent-dim); }
-        }
-
-        /* Below-the-fold rendering optimization */
-        #about { content-visibility: auto; contain-intrinsic-size: auto 600px; }
-        #certs { content-visibility: auto; contain-intrinsic-size: auto 750px; }
-        #contact { content-visibility: auto; contain-intrinsic-size: auto 300px; }
-    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=block">
+    <style>@media (hover:hover) and (pointer:fine){html,body,*,*::before,*::after{cursor:none!important}}</style>
+    <script src="js/theme-init.js?v=20261127c"></script>
+    <link rel="stylesheet" href="css/style.css?v=20261127c">
 </head>
 <body>
+    <a href="#main" class="skip-link">Skip to content</a>
 
-    <div class="bg-canvas">
-        <div class="bg-glow-orb orb-1"></div>
-        <div class="bg-glow-orb orb-2"></div>
+    <div class="amd-cursor" id="amd-cursor" aria-hidden="true">
+        <div class="amd-cursor-inner">
+            <span class="amd-cursor-dot"></span>
+            <span class="amd-cursor-label"></span>
+        </div>
     </div>
 
-    <!-- Top Left Floating Ayah Pill Notification -->
-    <div class="ayah-pill-container">
-        <a href="https://quran.com/al-qamar/10-55" target="_blank" rel="noopener" class="ayah-pill" aria-label="Quran Ayah 54:10">
-            <span class="ayah-tag"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="margin-right: 2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>Ayah</span>
+    <aside class="sidebar" aria-label="Sidebar">
+        <a href="index.html" class="brand">Omar Sherif</a>
+        <nav class="side-nav" aria-label="Primary Navigation">
+            <span class="side-nav-dot" aria-hidden="true"></span>
+            <a href="index.html" class="active" aria-current="page">Work</a>
+            <a href="certificates.html">Certificates</a>
+            <a href="about.html">About</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-meta">Cairo, EG</div>
+        </div>
+    </aside>
+
+    <div class="top-utility">
+        <a href="https://quran.com/al-qamar/10-55" target="_blank" rel="noopener noreferrer" class="ayah-link" aria-label="Read Quran 54:10" data-cursor="read Quran 54:10">
+            <span class="red-square" aria-hidden="true"></span>
             <span class="arabic-text">فَدَعَا رَبَّهُ أَنِّي مَغْلُوبٌ فَانْتَصِرْ</span>
             <span class="ayah-ref">[54:10]</span>
         </a>
+        <button type="button" class="theme-btn" id="theme-toggle-btn" data-theme-storage="om4r-theme" aria-label="Toggle Light/Dark Theme" aria-pressed="false" data-cursor="Switch theme">
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
     </div>
 
-    <!-- Route Switcher -->
-    <div class="version-toggle-container">
-        <a href="pixel.html" class="pixel-route-btn" aria-label="Switch to Pixel Version" title="Pixel Version">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-        </a>
-    </div>
-
-    <!-- Navigation Header -->
-    <nav aria-label="Main Navigation">
-        <div class="nav-dock">
-            <div class="nav-indicator"></div>
-            <a href="#home" class="nav-item active" aria-label="Home"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></a>
-            <a href="#about" class="nav-item" aria-label="About"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg><span>About</span></a>
-            <a href="#projects" class="nav-item" aria-label="Projects & Notion"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg><span>Projects</span></a>
-            <a href="#certs" class="nav-item" aria-label="Skills and Certs"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg><span>Skills</span></a>
-            <a href="#contact" class="nav-item" aria-label="Contact"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg><span>Contact</span></a>
+    <header class="mobile-header">
+        <a href="index.html" class="brand">Omar Sherif</a>
+        <div class="mobile-right">
+            <nav class="mobile-nav" aria-label="Mobile Navigation">
+                <a href="index.html" class="active" aria-current="page">Work</a>
+                <a href="certificates.html">Certs</a>
+                <a href="about.html">About</a>
+            </nav>
+            <button type="button" class="theme-btn js-theme-toggle" aria-label="Toggle Light/Dark Theme" aria-pressed="false">
+                <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            </button>
         </div>
-    </nav>
+    </header>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="hero" id="home">
-            <div class="avatar-box">
-                <div class="avatar-glow"></div>
-                <picture>
-                    <source srcset="omar.webp" type="image/webp">
-                    <img src="omar.webp" alt="Omar Sherif - Systems & Infrastructure Specialist" class="hero-avatar" width="140" height="140" fetchpriority="high" decoding="async">
-                </picture>
-            </div>
-            <h1><span class="typewriter-wrapper"><span id="typewriter">Omar Sherif.</span><span class="typewriter-caret" aria-hidden="true"></span></span></h1>
-            <p>Computer Science student @ Ahram Canadian University (ACU).<br>Interested in systems, IT infrastructure, networking, and cybersecurity.</p>
-            <div class="hero-actions">
-                <a href="#projects" class="btn btn-primary">View Projects</a>
-                <a href="#contact" class="btn btn-glass">Get in Touch</a>
-            </div>
-        </section>
+    <main id="main">
+        <div class="page-content">
+            <a href="https://quran.com/al-qamar/10-55" target="_blank" rel="noopener noreferrer" class="mobile-ayah" aria-label="Read Quran 54:10">
+                <span class="red-square" aria-hidden="true"></span>
+                <span class="arabic-text">فَدَعَا رَبَّهُ أَنِّي مَغْلُوبٌ فَانْتَصِرْ</span>
+                <span class="ayah-ref">[54:10]</span>
+            </a>
 
-        <!-- Bento Top Row -->
-        <div class="bento-grid">
-            <div class="col-6">
-                <div class="glass-panel highlight-card">
-                    <div>
-                        <div class="highlight-header">
-                            <div class="highlight-title">Notion Campus Leader</div>
-                            <div class="highlight-icon">
-                                <img src="icons/notion.svg" alt="Notion" width="18" height="18" loading="lazy" decoding="async">
-                            </div>
-                        </div>
-                        <div class="highlight-desc">
-                            Helping ACU students learn, build and work better with Notion through workshops, systems and resources.
-                        </div>
-                    </div>
-                    <div class="stat-pill">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color: #FFFFFF;"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-5-7L2 6v2h19V6l-9-3z"/></svg> Ahram Canadian University
+            <h1>Omar Sherif is a CS student into IT infrastructure, networking, and Notion.</h1>
+
+            <div class="intro-grid">
+                <div>
+                    <div class="intro-label">Currently</div>
+                    <div class="intro-lines">
+                        <p class="intro-copy">CS @ Ahram Canadian University</p>
+                        <p class="intro-copy">Notion Campus Leader</p>
+                        <p class="intro-copy">AWS Student Builder Group Leader</p>
                     </div>
                 </div>
-            </div>
-
-            <div class="col-6">
-                <a href="https://discord.com/invite/notion-community-967943233105702922" target="_blank" rel="noopener" class="glass-panel highlight-card" aria-label="Notion Discord Community with 11,000+ members">
-                    <div>
-                        <div class="highlight-header">
-                            <div class="highlight-title">Notion Community Lead</div>
-                            <div class="highlight-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></div>
-                        </div>
-                        <div class="highlight-desc">
-                            Building and cultivating vibrant digital spaces for creators, systems thinkers and productivity builders worldwide.
-                        </div>
-                    </div>
-                    <div class="stat-pill">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="color: #FFFFFF;"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> 11,000+ Members
-                    </div>
-                </a>
-            </div>
-        </div>
-
-        <!-- Bento Bottom Row: About + Tech Stack -->
-        <section id="about" style="padding: 0;">
-            <div class="section-heading">
-                <span class="section-subtitle">Overview</span>
-                <h2>Who I Am & What I Use</h2>
-            </div>
-            <div class="bento-grid">
-                <div class="glass-panel bento-about col-5">
-                    <h3>About Me</h3>
-                    <p>
-                        I focus on systems engineering, IT infrastructure, AD DS environments, and advanced productivity architectures with Notion. 
-                        Driven by minimal design, terminal-driven workflows, and rock-solid reliability.
+                <div>
+                    <div class="intro-label">Community</div>
+                    <p class="intro-copy">
+                        Community Lead for an <a href="https://discord.com/invite/notion-community-967943233105702922" target="_blank" rel="noopener noreferrer">11,000+ member Notion Discord</a>, running workshops at ACU, and sharing tech videos on <a href="https://www.youtube.com/@OmarDoesTech" target="_blank" rel="noopener noreferrer">YouTube</a>.
                     </p>
                 </div>
+            </div>
 
-                <div class="glass-panel bento-stack col-7">
-                    <h3>Tech Stack</h3>
-                    
-                    <div class="stack-group">
-                        <div class="stack-group-title">Languages & Systems</div>
-                        <div class="skills-row">
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/c.svg" alt="C" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> C</div>
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/cplusplus.svg" alt="C++" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> C++</div>
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/python.svg" alt="Python" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> Python</div>
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/linux.svg" alt="Linux" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> Fedora Linux</div>
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/windows.svg" alt="Windows" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> Active Directory</div>
+            <div class="work-grid">
+                <a href="https://www.notion.so/marketplace/templates/msb" target="_blank" rel="noopener noreferrer" class="work-item" data-cursor="View project" aria-label="Minimal Second Brain Notion Template">
+                    <div class="work-frame">
+                        <picture>
+                            <source srcset="minimal.webp" type="image/webp">
+                            <img src="minimal.webp" alt="Minimal Second Brain" class="photo media-fade" width="480" height="300" fetchpriority="high" decoding="async">
+                        </picture>
+                    </div>
+                    <div class="work-caption">
+                        <span class="work-title">Minimal Second Brain</span>
+                        <span class="work-slash">/</span>
+                        <span class="work-meta">Notion</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/om4rss/esp32nexusr1" target="_blank" rel="noopener noreferrer" class="work-item" data-cursor="View project" aria-label="Voice-Controlled ESP32 Robot on GitHub">
+                    <div class="work-frame">
+                        <div class="tile-stage">
+                            <div class="tile-top">
+                                <span>ESP32 | L298N | Gemini</span>
+                                <span class="red-square" aria-hidden="true"></span>
+                            </div>
+                            <div class="tile-center" aria-hidden="true">
+                                <span class="tile-node">Voice</span>
+                                <span class="tile-line"></span>
+                                <span class="tile-node">Python</span>
+                                <span class="tile-line"></span>
+                                <span class="tile-node">ESP32</span>
+                            </div>
+                            <div class="tile-bottom">A 2WD robotic car built with an ESP32 and a Python voice server.</div>
                         </div>
                     </div>
+                    <div class="work-caption">
+                        <span class="work-title">Voice-Controlled ESP32 Robot</span>
+                        <span class="work-slash">/</span>
+                        <span class="work-meta">Hardware</span>
+                    </div>
+                </a>
 
-                    <div class="stack-group">
-                        <div class="stack-group-title">Creative Suite</div>
-                        <div class="skills-row">
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/adobepremierepro.svg" alt="Premiere" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> Premiere Pro</div>
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/adobephotoshop.svg" alt="Photoshop" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> Photoshop</div>
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/adobeillustrator.svg" alt="Illustrator" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> Illustrator</div>
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/davinciresolve.svg" alt="Resolve" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> DaVinci Resolve</div>
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/figma.svg" alt="Figma" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> Figma</div>
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/blender.svg" alt="Blender" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> Blender</div>
+                <a href="https://www.notion.com/templates/simplehabits" target="_blank" rel="noopener noreferrer" class="work-item" data-cursor="View project" aria-label="Simple Habit Tracker Notion Template">
+                    <div class="work-frame">
+                        <picture>
+                            <source srcset="simple.webp" type="image/webp">
+                            <img src="simple.webp" alt="Simple Habit Tracker" class="photo media-fade" width="480" height="300" loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                    <div class="work-caption">
+                        <span class="work-title">Simple Habit Tracker</span>
+                        <span class="work-slash">/</span>
+                        <span class="work-meta">Notion</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/om4rss/caffeine" target="_blank" rel="noopener noreferrer" class="work-item" data-cursor="View project" aria-label="Caffeine Utility on GitHub">
+                    <div class="work-frame">
+                        <div class="tile-stage">
+                            <div class="tile-top">
+                                <span>Win32 | C++</span>
+                                <span class="red-square" aria-hidden="true"></span>
+                            </div>
+                            <div class="tile-center">
+                                <span class="tile-node">
+                                    <img src="caffeine.ico" alt="" class="caffeine-mark" width="24" height="24" loading="lazy" decoding="async" aria-hidden="true">
+                                    <span>Caffeine</span>
+                                </span>
+                            </div>
+                            <div class="tile-bottom">Keeps a Windows PC awake while tasks or downloads finish.</div>
                         </div>
                     </div>
+                    <div class="work-caption">
+                        <span class="work-title">Caffeine</span>
+                        <span class="work-slash">/</span>
+                        <span class="work-meta">Windows</span>
+                    </div>
+                </a>
 
-                    <div class="stack-group">
-                        <div class="stack-group-title">Tools & DevOps</div>
-                        <div class="skills-row">
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/visualstudiocode.svg" alt="VSCode" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> VS Code</div>
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/clion.svg" alt="CLion" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> CLion</div>
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/pycharm.svg" alt="PyCharm" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> PyCharm</div>
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/git.svg" alt="Git" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> Git</div>
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/github.svg" alt="GitHub" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> GitHub</div>
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/docker.svg" alt="Docker" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> Docker</div>
+                <a href="https://app.notion.com/templates/academicos" target="_blank" rel="noopener noreferrer" class="work-item" data-cursor="View project" aria-label="Academic OS Notion Template">
+                    <div class="work-frame">
+                        <picture>
+                            <source srcset="academicos.webp" type="image/webp">
+                            <img src="academicos.webp" alt="Academic OS" class="photo media-fade" width="480" height="300" loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                    <div class="work-caption">
+                        <span class="work-title">Academic OS</span>
+                        <span class="work-slash">/</span>
+                        <span class="work-meta">Notion</span>
+                    </div>
+                </a>
+
+                <a href="https://github.com/om4rss" target="_blank" rel="noopener noreferrer" class="work-item" data-cursor="View website" aria-label="GitHub Repositories">
+                    <div class="work-frame">
+                        <div class="tile-stage">
+                            <div class="tile-top">
+                                <span>github.com/om4rss</span>
+                                <span class="red-square" aria-hidden="true"></span>
+                            </div>
+                            <div class="tile-center" aria-hidden="true">
+                                <span class="tile-node">C / C++</span>
+                                <span class="tile-node">Python</span>
+                                <span class="tile-node">Linux</span>
+                            </div>
+                            <div class="tile-bottom">Code for projects, lab notes, and hardware experiments.</div>
                         </div>
                     </div>
-
-                    <div class="stack-group">
-                        <div class="stack-group-title">Productivity & Architecture</div>
-                        <div class="skills-row">
-                            <div class="skill-tag"><span class="icon-reveal"><img src="icons/notion.svg" alt="Notion" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true"></span> Notion</div>
-                        </div>
+                    <div class="work-caption">
+                        <span class="work-title">GitHub Repositories</span>
+                        <span class="work-slash">/</span>
+                        <span class="work-meta">Code</span>
                     </div>
+                </a>
+            </div>
+
+            <a href="https://www.notion.so/marketplace/profiles/om4r" target="_blank" rel="noopener noreferrer" class="archive-row" data-cursor="View website" aria-label="Notion Marketplace">
+                <div class="archive-left">
+                    <img src="icons/notion.svg" alt="" class="archive-icon" width="16" height="16" loading="lazy" decoding="async" aria-hidden="true">
+                    <span class="archive-title">Notion Marketplace</span>
+                    <span class="work-slash">/</span>
+                    <span class="work-meta">Templates</span>
                 </div>
+                <span class="archive-arrow" aria-hidden="true">↗</span>
+            </a>
+        </div>
+
+        <footer>
+            <div class="footer-left">
+                <span class="red-square" aria-hidden="true"></span>
+                <span>Omar Sherif</span>
             </div>
-        </section>
-
-        <!-- Mirrored Dual Deck Section -->
-        <section id="projects">
-            <div class="section-heading">
-                <span class="section-subtitle">Projects</span>
-                <h2>Work & Projects</h2>
+            <div class="footer-links">
+                <button type="button" id="copy-email-btn" class="footer-link" data-cursor="Copy email" aria-label="Copy email address contact@omardoestech.com">Email</button>
+                <a href="https://www.linkedin.com/in/om4rs/" target="_blank" rel="noopener noreferrer" class="footer-link" data-cursor="Open link">LinkedIn</a>
+                <a href="https://github.com/om4rss" target="_blank" rel="noopener noreferrer" class="footer-link" data-cursor="Open link">GitHub</a>
+                <a href="https://www.notion.so/marketplace/profiles/om4r" target="_blank" rel="noopener noreferrer" class="footer-link" data-cursor="Open link">Notion</a>
+                <a href="https://www.youtube.com/@OmarDoesTech" target="_blank" rel="noopener noreferrer" class="footer-link" data-cursor="Open link">YouTube</a>
             </div>
-            
-            <div class="dual-decks-grid">
-                <!-- Deck 1: Notion Ecosystem -->
-                <div class="deck-column">
-                    <div class="deck-header"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg> Notion Workspaces</div>
-                    <div class="stack-area">
-                        <button type="button" class="stack-nav-btn stack-nav-left" id="notion-prev-btn" aria-label="Previous Notion Template"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
-                        <div class="stack-container" id="notion-stack">
-                            <div class="card-slot pos-0">
-                                <a href="https://www.notion.so/marketplace/templates/msb" target="_blank" rel="noopener" class="glass-panel stacked-card" aria-label="Minimal Second Brain Notion Template">
-                                    <span class="popular-badge">Flagship</span>
-                                    <picture>
-                                        <source srcset="minimal.webp" type="image/webp">
-                                        <img src="minimal.webp" alt="Minimal Second Brain" class="card-img" width="400" height="175" loading="lazy" decoding="async">
-                                    </picture>
-                                    <h3>Minimal Second Brain</h3>
-                                    <p>A clean, interconnected Notion system for organizing personal projects, notes, and tasks.</p>
-                                </a>
-                            </div>
-                            <div class="card-slot pos-1">
-                                <a href="https://www.notion.com/templates/simplehabits" target="_blank" rel="noopener" class="glass-panel stacked-card" aria-label="Simple Habit Tracker Notion Template">
-                                    <span class="popular-badge">Most Popular</span>
-                                    <picture>
-                                        <source srcset="simple.webp" type="image/webp">
-                                        <img src="simple.webp" alt="Simple Habit Tracker" class="card-img" width="400" height="175" loading="lazy" decoding="async">
-                                    </picture>
-                                    <h3>Simple Habit Tracker</h3>
-                                    <p>A minimalist habit tracker designed to build daily consistency with clear progress metrics.</p>
-                                </a>
-                            </div>
-                            <div class="card-slot pos-2">
-                                <a href="https://app.notion.com/templates/academicos" target="_blank" rel="noopener" class="glass-panel stacked-card" aria-label="Academic OS Notion Template">
-                                    <span class="popular-badge">Student Special</span>
-                                    <picture>
-                                        <source srcset="academicos.webp" type="image/webp">
-                                        <img src="academicos.webp" alt="Academic OS" class="card-img" width="400" height="175" loading="lazy" decoding="async">
-                                    </picture>
-                                    <h3>Academic OS</h3>
-                                    <p>An all-in-one Notion workspace designed for university students to track courses, assignments, and exam schedules.</p>
-                                </a>
-                            </div>
-                            <div class="card-slot pos-3">
-                                <a href="https://www.notion.so/marketplace/profiles/om4r" target="_blank" rel="noopener" class="glass-panel stacked-card" aria-label="Notion Marketplace Store">
-                                    <div style="width:42px; height:42px; border-radius:12px; background:rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:center; margin-bottom:0.8rem; border: 1px solid var(--card-border); color: #FFFFFF;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4v2h16V4zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6h1zm-9 4H6v-4h6v4z"/></svg></div>
-                                    <h3>Marketplace Store</h3>
-                                    <p>Browse my collection of academic and productivity Notion templates.</p>
-                                </a>
-                            </div>
-                        </div>
-                        <button type="button" class="stack-nav-btn stack-nav-right" id="notion-next-btn" aria-label="Next Notion Template"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
-                    </div>
-                </div>
-
-                <!-- Deck 2: Technical & Hardware Projects -->
-                <div class="deck-column">
-                    <div class="deck-header"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 2v3h6V2h2v3h2c1.1 0 2 .9 2 2v2h3v2h-3v6h3v2h-3v2c0 1.1-.9 2-2 2h-2v3h-2v-3H9v3H7v-3H5c-1.1 0-2-.9-2-2v-2H0v-2h3v-6H0V9h3V7c0-1.1.9-2 2-2h2V2h2zm8 15V7H7v10h10zm-4-8h2v2h-2V9zm0 4h2v2h-2v-2zm-4-4h2v2H9V9zm0 4h2v2H9v-2z"/></svg> Technical Projects</div>
-                    <div class="stack-area">
-                        <button type="button" class="stack-nav-btn stack-nav-left" id="proj-prev-btn" aria-label="Previous Technical Project"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
-                        <div class="stack-container" id="project-stack">
-                            <div class="card-slot pos-0">
-                                <a href="https://github.com/om4rss/esp32nexusr1" target="_blank" rel="noopener" class="glass-panel stacked-card" aria-label="Voice-Controlled ESP32 Robot on GitHub">
-                                    <span class="popular-badge">Robotics & AI</span>
-                                    <div style="width:42px; height:42px; border-radius:12px; background:rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:center; margin-bottom:0.8rem; border: 1px solid var(--card-border); color: #FFFFFF;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7.5 13A2.5 2.5 0 0 0 5 15.5 2.5 2.5 0 0 0 7.5 18a2.5 2.5 0 0 0 2.5-2.5A2.5 2.5 0 0 0 7.5 13m9 0a2.5 2.5 0 0 0-2.5 2.5 2.5 2.5 0 0 0 2.5 2.5 2.5 2.5 0 0 0 2.5-2.5 2.5 2.5 0 0 0-2.5-2.5z"/></svg></div>
-                                    <h3>Voice-Controlled ESP32 Robot</h3>
-                                    <p>A 2WD robotic car built with an ESP32, L298N driver, and a Python server that processes voice commands using Gemini.</p>
-                                </a>
-                            </div>
-                            <div class="card-slot pos-1">
-                                <a href="https://github.com/om4rss/caffeine" target="_blank" rel="noopener" class="glass-panel stacked-card" aria-label="Caffeine System Utility on GitHub">
-                                    <span class="popular-badge">System Utility</span>
-                                    <div style="width:42px; height:42px; border-radius:12px; background:rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:center; margin-bottom:0.8rem; border: 1px solid var(--card-border);">
-                                        <img src="caffeine.ico" alt="Caffeine Icon" width="22" height="22" loading="lazy" decoding="async" style="filter: brightness(0) invert(1);">
-                                    </div>
-                                    <h3>Caffeine</h3>
-                                    <p>A lightweight native C++ utility for Windows that prevents your computer from sleeping during long tasks or downloads.</p>
-                                </a>
-                            </div>
-                            <div class="card-slot pos-2">
-                                <a href="https://github.com/om4rss" target="_blank" rel="noopener" class="glass-panel stacked-card" aria-label="GitHub Profile and Repositories">
-                                    <div style="width:42px; height:42px; border-radius:12px; background:rgba(255,255,255,0.06); display:flex; align-items:center; justify-content:center; margin-bottom:0.8rem; border: 1px solid var(--card-border); color: #FFFFFF;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div>
-                                    <h3>GitHub Repositories</h3>
-                                    <p>Browse my open-source projects, system utilities, and hardware experiments on GitHub.</p>
-                                </a>
-                            </div>
-                        </div>
-                        <button type="button" class="stack-nav-btn stack-nav-right" id="proj-next-btn" aria-label="Next Technical Project"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Filterable Certifications Section -->
-        <section id="certs">
-            <div class="section-heading">
-                <span class="section-subtitle">Credentials</span>
-                <h2>Verified Certifications</h2>
-            </div>
-            
-            <div class="cert-filter-bar">
-                <div class="filter-indicator"></div>
-                <button type="button" class="filter-btn active" data-filter="all">All (21)</button>
-                <button type="button" class="filter-btn" data-filter="sysadmin">SysAdmin & Infra</button>
-                <button type="button" class="filter-btn" data-filter="cyber">Cybersecurity</button>
-                <button type="button" class="filter-btn" data-filter="ai">AI & Compute</button>
-                <button type="button" class="filter-btn" data-filter="dev">Dev & Tools</button>
-                <button type="button" class="filter-btn" data-filter="notion">Notion</button>
-                <button type="button" class="filter-btn" data-filter="lang">Languages</button>
-            </div>
-
-            <div class="certs-grid" id="certs-grid">
-
-                <!-- Cisco -->
-                <a href="https://www.credly.com/badges/1c25a57d-ee63-4607-9ed8-e4c1d209c5c4/public_url" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="sysadmin" data-company="Cisco" aria-label="Cisco Computer Hardware Basics Certification">
-                    <div class="cert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 16H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V8h10v2z"/></svg></div>
-                    <div class="cert-info"><h3>Computer Hardware Basics</h3><p>Cisco Academy</p></div>
-                </a>
-                <a href="https://www.credly.com/badges/48fcc13c-fc09-4a24-9d79-f3630b23a173/public_url" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="cyber" data-company="Cisco" aria-label="Cisco Endpoint Security Certification">
-                    <div class="cert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 2.18l7 3.12v4.7c0 4.67-3.13 8.96-7 10.02V3.18z"/></svg></div>
-                    <div class="cert-info"><h3>Endpoint Security</h3><p>Cisco Academy</p></div>
-                </a>
-                <a href="https://www.credly.com/badges/ea95911d-8a0f-439f-ab19-a15cbe9d4ccc/public_url" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="cyber" data-company="Cisco" aria-label="Cisco Introduction to Cybersecurity Certification">
-                    <div class="cert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
-                    <div class="cert-info"><h3>Introduction to Cybersecurity</h3><p>Cisco Academy</p></div>
-                </a>
-                <a href="https://www.credly.com/badges/8500fb4b-3d21-4def-a6a6-7756efa7a85a/public_url" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="ai" data-company="Cisco" aria-label="Cisco Introduction to IoT Certification">
-                    <div class="cert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 2.85 1.2 5.41 3.12 7.23l1.43-1.43c-1.55-1.46-2.55-3.52-2.55-5.8 0-4.41 3.59-8 8-8s8 3.59 8 8c0 2.28-.99 4.34-2.55 5.8l1.43 1.43C20.8 17.41 22 14.85 22 12c0-5.52-4.48-10-10-10zm0 4c-3.31 0-6 2.69-6 6 0 1.77.77 3.36 2 4.46l1.43-1.43A3.988 3.988 0 0 1 8 12c0-2.21 1.79-4 4-4s4 1.79 4 4c0 1.16-.5 2.2-1.43 3.03l1.43 1.43c1.23-1.1 2-2.69 2-4.46 0-3.31-2.69-6-6-6zm0 4c-1.1 0-2 .9-2 2 0 .74.4 1.38 1 1.72V22h2v-6.28c.6-.34 1-.98 1-1.72 0-1.1-.9-2-2-2z"/></svg></div>
-                    <div class="cert-info"><h3>Introduction to IoT</h3><p>Cisco Academy</p></div>
-                </a>
-                <a href="https://www.credly.com/badges/a30c7ec2-d20d-4214-9685-ce94268993f5/public_url" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="ai" data-company="Cisco" aria-label="Cisco Introduction to Modern AI Certification">
-                    <div class="cert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/>
-  <path d="M19 3v4"/>
-  <path d="M21 5h-4"/>
-</svg></div>
-                    <div class="cert-info"><h3>Introduction to Modern AI</h3><p>Cisco Academy</p></div>
-                </a>
-                <a href="https://www.credly.com/badges/d2dae157-4291-4d9b-90f5-77e2727bbef2/public_url" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="sysadmin" data-company="Cisco" aria-label="Cisco Networking Devices and Configuration Certification">
-                    <div class="cert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <rect x="16" y="16" width="6" height="6" rx="1"/>
-  <rect x="2" y="16" width="6" height="6" rx="1"/>
-  <rect x="9" y="2" width="6" height="6" rx="1"/>
-  <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/>
-  <path d="M12 12V8"/>
-</svg></div>
-                    <div class="cert-info"><h3>Networking Devices & Config</h3><p>Cisco Academy</p></div>
-                </a>
-                <a href="https://www.credly.com/badges/0ed88f1b-8be9-4a24-9d79-f3630b23a173/public_url" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="sysadmin" data-company="Cisco" aria-label="Cisco Operating Systems Basics Certification">
-                    <div class="cert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <polyline points="4 17 10 11 4 5"/>
-  <line x1="12" x2="20" y1="19" y2="19"/>
-</svg></div>
-                    <div class="cert-info"><h3>Operating Systems Basics</h3><p>Cisco Academy</p></div>
-                </a>
-
-                <!-- EF SET -->
-                <a href="https://cert.efset.org/en/FSfjU3" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="lang" data-company="EF SET" aria-label="EF SET English Certificate 78/100 C2 Proficient">
-                    <div class="cert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <circle cx="12" cy="12" r="10"/>
-  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
-  <path d="M2 12h20"/>
-</svg></div>
-                    <div class="cert-info"><h3>EF SET 78/100 (C2 Proficient)</h3><p>EF SET</p></div>
-                </a>
-
-                <!-- Google -->
-                <a href="https://edu.google.accredible.com/0050227f-a195-495a-a2b4-9acfd849f131#acc.Ui4IORL2" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="ai" data-company="Google" aria-label="Google Gemini Certified University Student">
-                    <div class="cert-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-                            <path fill="#FFFFFF" d="M12 0C12 6.627 6.627 12 0 12c6.627 0 12 5.373 12 12 0-6.627 5.373-12 12-12-6.627 0-12-5.373-12-12z"/>
-                        </svg>
-                    </div>
-                    <div class="cert-info"><h3>Gemini Certified University Student</h3><p>Google for Education</p></div>
-                </a>
-                <a href="https://www.coursera.org/account/accomplishments/specialization/certificate/A4LJNM9B9I8R" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="ai" data-company="Google" aria-label="Google AI Professional Certificate">
-                    <div class="cert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-  <path d="M21.35 11.1h-9.17v2.98h5.33c-.23 1.25-.97 2.31-2.07 3.03v2.52h3.35c1.96-1.81 3.09-4.47 3.09-7.53 0-.67-.06-1.32-.18-1.94z"/>
-  <path d="M12.18 21c2.78 0 5.12-.92 6.83-2.5l-3.35-2.52c-.92.62-2.1.99-3.48.99-2.67 0-4.93-1.8-5.74-4.22H2.98v2.6C4.69 18.79 8.16 21 12.18 21z"/>
-  <path d="M6.44 12.75c-.21-.62-.33-1.28-.33-1.97s.12-1.35.33-1.97V6.21H2.98C2.31 7.55 1.93 9.07 1.93 10.78s.38 3.23 1.05 4.57l3.46-2.6z"/>
-  <path d="M12.18 4.77c1.51 0 2.87.52 3.94 1.54l2.95-2.95C17.3 1.62 14.96.78 12.18.78 8.16.78 4.69 2.99 2.98 6.21l3.46 2.6c.81-2.42 3.07-4.22 5.74-4.22z"/>
-</svg></div>
-                    <div class="cert-info"><h3>Google AI Professional Certificate</h3><p>Google</p></div>
-                </a>
-                <a href="https://www.coursera.org/account/accomplishments/certificate/HMI0XKH8WBD5" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="dev" data-company="Google" aria-label="Google Introduction to Git and GitHub Certificate">
-                    <div class="cert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"/></svg></div>
-                    <div class="cert-info"><h3>Introduction to Git and GitHub</h3><p>Google</p></div>
-                </a>
-                <a href="https://www.coursera.org/account/accomplishments/verify/15YMGULD9GH3" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="sysadmin" data-company="Google" aria-label="Google Technical Support Fundamentals Certificate">
-                    <div class="cert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1a9 9 0 0 0-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7a9 9 0 0 0-9-9z"/></svg></div>
-                    <div class="cert-info"><h3>Technical Support Fundamentals</h3><p>Google</p></div>
-                </a>
-
-                <!-- HackerRank -->
-                <a href="https://www.hackerrank.com/certificates/89f4c8e0456d" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="dev" data-company="HackerRank" aria-label="HackerRank Python Basic Certificate">
-                    <div class="cert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></div>
-                    <div class="cert-info"><h3>Python (Basic)</h3><p>HackerRank</p></div>
-                </a>
-
-                <!-- IBM -->
-                <a href="https://courses.cognitiveclass.ai/certificates/52b46ee682bb4f268e0a64bd71d82c4b" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="ai" data-company="IBM" aria-label="IBM Accelerating Deep Learning with GPUs Certificate">
-                    <div class="cert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <rect x="4" y="4" width="16" height="12" rx="2"/>
-  <circle cx="9" cy="10" r="2.5"/>
-  <circle cx="15" cy="10" r="2.5"/>
-  <path d="M4 16v4"/>
-  <path d="M8 16v2"/>
-  <path d="M12 16v2"/>
-  <path d="M16 16v2"/>
-  <path d="M20 16v4"/>
-  <path d="M2 8v8"/>
-</svg></div>
-                    <div class="cert-info"><h3>Accelerating DL with GPUs</h3><p>IBM | Cognitive Class</p></div>
-                </a>
-                <a href="https://courses.cognitiveclass.ai/certificates/user/certificates" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="dev" data-company="IBM" aria-label="IBM Docker Essentials Certificate">
-                    <div class="cert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg></div>
-                    <div class="cert-info"><h3>Docker Essentials</h3><p>IBM | Cognitive Class</p></div>
-                </a>
-                <a href="itibm.pdf" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="sysadmin" data-company="IBM" aria-label="IBM IT Fundamentals Certificate">
-                    <div class="cert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 1h16c1.1 0 2 .9 2 2v4c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V3c0-1.1.9-2 2-2zm0 8h16c1.1 0 2 .9 2 2v4c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2v-4c0-1.1.9-2 2-2zm0 8h16c1.1 0 2 .9 2 2v4c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2v-4c0-1.1.9-2 2-2zM6 5h2v-2H6v2zm0 8h2v-2H6v2zm0 8h2v-2H6v2z"/></svg></div>
-                    <div class="cert-info"><h3>IT Fundamentals</h3><p>IBM</p></div>
-                </a>
-
-                <!-- Microsoft -->
-                <a href="certificate.html" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="sysadmin" data-company="Microsoft" aria-label="Microsoft Applied Skills Administer Active Directory Domain Services">
-                    <div class="cert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.4 24H0V12.6h11.4V24zM24 24H12.6V12.6H24V24zM11.4 11.4H0V0h11.4v11.4zm12.6 0H12.6V0H24v11.4z"/></svg></div>
-                    <div class="cert-info"><h3>Administer AD DS</h3><p>Microsoft Applied Skills</p></div>
-                </a>
-
-                <!-- Notion -->
-                <a href="https://verify.skilljar.com/c/r448pjhf3cb8" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="notion" data-company="Notion" data-rank="1" aria-label="Notion Essentials Badge">
-                    <div class="cert-icon">
-                        <img src="icons/notion.svg" alt="Notion" width="20" height="20" loading="lazy" aria-hidden="true">
-                    </div>
-                    <div class="cert-info"><h3>Notion Essentials</h3><p>Notion Academy</p></div>
-                </a>
-                <a href="https://verify.skilljar.com/c/ixzcha7b5vuw" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="notion" data-company="Notion" data-rank="2" aria-label="Notion Workflows Badge">
-                    <div class="cert-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="3" y="3" width="6" height="6" rx="1.5"></rect>
-                            <rect x="15" y="15" width="6" height="6" rx="1.5"></rect>
-                            <path d="M6 9v3a3 3 0 0 0 3 3h6"></path>
-                            <path d="M18 9v6"></path>
-                            <polyline points="15 12 18 15 21 12"></polyline>
-                        </svg>
-                    </div>
-                    <div class="cert-info"><h3>Notion Workflows</h3><p>Notion Academy</p></div>
-                </a>
-                <a href="https://verify.skilljar.com/c/5a38h8bb583z" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="notion" data-company="Notion" data-rank="3" aria-label="Notion Advanced Badge">
-                    <div class="cert-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                        </svg>
-                    </div>
-                    <div class="cert-info"><h3>Notion Advanced</h3><p>Notion Academy</p></div>
-                </a>
-                <a href="https://verify.skilljar.com/c/mnpiybjgn4hq" target="_blank" rel="noopener" class="glass-panel cert-card" data-category="notion" data-company="Notion" data-rank="4" aria-label="Notion AI Badge">
-                    <div class="cert-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="#FFFFFF" />
-                            <path d="M19 2L20.2 5.8L24 7L20.2 8.2L19 12L17.8 8.2L14 7L17.8 5.8L19 2Z" fill="#FFFFFF" opacity="0.85"/>
-                        </svg>
-                    </div>
-                    <div class="cert-info"><h3>Notion AI</h3><p>Notion Academy</p></div>
-                </a>
-            </div></section>
-
-        <!-- Contact Section -->
-        <section id="contact">
-            <div class="glass-panel contact-box">
-                <h2>Let's Connect</h2>
-                <p style="color: var(--text-muted); margin-top: 8px;">Always happy to chat about IT, hardware, Notion setups or upcoming projects!</p>
-                <div class="social-links">
-                    <a href="mailto:contact@omardoestech.com" class="social-icon" aria-label="Email Omar"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
-                    <a href="https://www.linkedin.com/in/om4rs/" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn Profile"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.69 1.69 0 0 0 1.7-1.68 1.7 1.7 0 0 0-1.7-1.69 1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.07v8.37h2.78z"/></svg></a>
-                    <a href="https://github.com/om4rss" target="_blank" rel="noopener" class="social-icon" aria-label="GitHub Profile"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-                    <a href="https://buymeacoffee.com/imomar" target="_blank" rel="noopener" class="social-icon" aria-label="Buy Omar a coffee"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4v-2z"/></svg></a>
-                </div>
-            </div>
-        </section>
+            <span id="copy-status" class="sr-only" aria-live="polite"></span>
+        </footer>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Omar Sherif. All rights reserved.</p>
-    </footer>
-
-    <script>
-        const navIndicator = document.querySelector('.nav-indicator');
-        const filterIndicator = document.querySelector('.filter-indicator');
-
-        let navGliderRaf = null;
-        function updateNavGlider(activeItem) {
-            if (!navIndicator || !activeItem) return;
-            if (navGliderRaf) cancelAnimationFrame(navGliderRaf);
-            navGliderRaf = requestAnimationFrame(() => {
-                const left = activeItem.offsetLeft;
-                const width = activeItem.offsetWidth;
-                navIndicator.style.left = `${left}px`;
-                navIndicator.style.width = `${width}px`;
-                navGliderRaf = null;
-            });
-        }
-
-        let filterGliderRaf = null;
-        function updateFilterGlider(activeBtn) {
-            if (!filterIndicator || !activeBtn) return;
-            if (filterGliderRaf) cancelAnimationFrame(filterGliderRaf);
-            filterGliderRaf = requestAnimationFrame(() => {
-                const left = activeBtn.offsetLeft;
-                const width = activeBtn.offsetWidth;
-                filterIndicator.style.left = `${left}px`;
-                filterIndicator.style.width = `${width}px`;
-                filterGliderRaf = null;
-            });
-        }
-
-        function refreshAllGliders() {
-            const activeNav = document.querySelector('.nav-dock a.active');
-            const activeFilter = document.querySelector('.filter-btn.active');
-            
-            // Batch all layout reads first to avoid layout thrashing
-            const navLeft = activeNav ? activeNav.offsetLeft : 0;
-            const navWidth = activeNav ? activeNav.offsetWidth : 0;
-            const filterLeft = activeFilter ? activeFilter.offsetLeft : 0;
-            const filterWidth = activeFilter ? activeFilter.offsetWidth : 0;
-
-            // Batch all layout writes
-            if (navIndicator && activeNav) {
-                navIndicator.style.left = `${navLeft}px`;
-                navIndicator.style.width = `${navWidth}px`;
-            }
-            if (filterIndicator && activeFilter) {
-                filterIndicator.style.left = `${filterLeft}px`;
-                filterIndicator.style.width = `${filterWidth}px`;
-            }
-        }
-
-        // Schedule glider alignment cleanly after initial paint without triggering forced reflow during parse
-        if (document.readyState === 'complete') {
-            requestAnimationFrame(refreshAllGliders);
-        } else {
-            window.addEventListener('load', () => requestAnimationFrame(refreshAllGliders), { once: true });
-        }
-
-        let isNavClickScrolling = false;
-        let navClickTimeout = null;
-
-        const navDock = document.querySelector('.nav-dock');
-        const navDockLinks = document.querySelectorAll('.nav-dock a');
-        if (navDock) {
-            navDock.addEventListener('click', (e) => {
-                const link = e.target.closest('a');
-                if (!link) return;
-                isNavClickScrolling = true;
-                navDockLinks.forEach(l => l.classList.remove('active'));
-                link.classList.add('active');
-                updateNavGlider(link);
-
-                if (navClickTimeout) clearTimeout(navClickTimeout);
-                navClickTimeout = setTimeout(() => {
-                    isNavClickScrolling = false;
-                }, 800);
-            });
-        }
-
-        const sections = document.querySelectorAll('section[id]');
-        const sectionObserver = new IntersectionObserver((entries) => {
-            if (isNavClickScrolling) return;
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const id = entry.target.getAttribute('id');
-                    navDockLinks.forEach(a => {
-                        const isMatch = a.getAttribute('href') === `#${id}`;
-                        a.classList.toggle('active', isMatch);
-                        if (isMatch) updateNavGlider(a);
-                    });
-                }
-            });
-        }, { root: null, rootMargin: '-30% 0px -60% 0px', threshold: 0 });
-        sections.forEach(sec => sectionObserver.observe(sec));
-
-        let ticking = false;
-        const interactives = document.querySelectorAll('.glass-panel');
-
-        function resetGlassCard(el) {
-            el.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0)`;
-            el.style.setProperty('--mouse-x', '50%');
-            el.style.setProperty('--mouse-y', '50%');
-        }
-
-        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-            interactives.forEach(el => {
-                let cardRect = null;
-
-                const updateRect = () => {
-                    cardRect = el.getBoundingClientRect();
-                };
-
-                el.addEventListener('pointerenter', updateRect, { passive: true });
-                const invalidateRect = () => { cardRect = null; };
-                window.addEventListener('scroll', invalidateRect, { passive: true });
-                window.addEventListener('resize', invalidateRect, { passive: true });
-
-                el.addEventListener('mousemove', (e) => {
-                    if (!cardRect) updateRect();
-                    const clientX = e.clientX;
-                    const clientY = e.clientY;
-
-                    if (!ticking) {
-                        window.requestAnimationFrame(() => {
-                            if (!cardRect) return;
-                            const x = clientX - cardRect.left;
-                            const y = clientY - cardRect.top;
-                            
-                            el.style.setProperty('--mouse-x', `${x}px`);
-                            el.style.setProperty('--mouse-y', `${y}px`);
-                            
-                            const rotateX = -((y - (cardRect.height / 2)) / 30);
-                            const rotateY = ((x - (cardRect.width / 2)) / 30);
-                            el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(0)`;
-                            ticking = false;
-                        });
-                        ticking = true;
-                    }
-                }, { passive: true });
-
-                el.addEventListener('mouseleave', () => resetGlassCard(el), { passive: true });
-                el.addEventListener('pointerleave', () => resetGlassCard(el), { passive: true });
-            });
-
-            document.addEventListener('visibilitychange', () => {
-                if (document.hidden) {
-                    interactives.forEach(resetGlassCard);
-                }
-            });
-        }
-
-        const filterBar = document.querySelector('.cert-filter-bar');
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const certGrid = document.getElementById('certs-grid');
-        const certCards = Array.from(document.querySelectorAll('.cert-card'));
-
-        function sortCertsByCompany() {
-            certCards.sort((a, b) => {
-                const compA = (a.getAttribute('data-company') || '').toLowerCase();
-                const compB = (b.getAttribute('data-company') || '').toLowerCase();
-                if (compA !== compB) return compA.localeCompare(compB);
-                
-                const rankA = parseInt(a.getAttribute('data-rank') || '99', 10);
-                const rankB = parseInt(b.getAttribute('data-rank') || '99', 10);
-                if (rankA !== rankB) return rankA - rankB;
-
-                const titleA = a.querySelector('h3').textContent.toLowerCase();
-                const titleB = b.querySelector('h3').textContent.toLowerCase();
-                return titleA.localeCompare(titleB);
-            });
-            const fragment = document.createDocumentFragment();
-            certCards.forEach(card => fragment.appendChild(card));
-            certGrid.appendChild(fragment);
-        }
-
-        // Pre-sorted directly in HTML, no need for initial DOM re-ordering
-        window.addEventListener('resize', refreshAllGliders, { passive: true });
-
-        let filterTimeout = null;
-        if (filterBar) {
-            filterBar.addEventListener('click', (e) => {
-                const btn = e.target.closest('.filter-btn');
-                if (!btn || btn.classList.contains('active')) return;
-
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                updateFilterGlider(btn);
-                
-                const filter = btn.getAttribute('data-filter');
-                if (filterTimeout) clearTimeout(filterTimeout);
-
-                certCards.forEach(card => {
-                    const category = card.getAttribute('data-category');
-                    const isMatch = (filter === 'all' || category === filter);
-                    if (!isMatch && !card.classList.contains('hidden')) {
-                        card.classList.add('filtering-out');
-                    }
-                });
-
-                filterTimeout = setTimeout(() => {
-                    if (filter === 'all') {
-                        sortCertsByCompany();
-                    }
-
-                    certCards.forEach(card => {
-                        const category = card.getAttribute('data-category');
-                        const isMatch = (filter === 'all' || category === filter);
-
-                        card.classList.remove('filtering-out');
-
-                        if (isMatch) {
-                            card.classList.remove('hidden');
-                            card.classList.add('filtering-in');
-                            requestAnimationFrame(() => {
-                                requestAnimationFrame(() => {
-                                    card.classList.remove('filtering-in');
-                                });
-                            });
-                        } else {
-                            card.classList.add('hidden');
-                        }
-                    });
-                }, 160);
-            });
-        }
-
-
-
-        function createDeckController(containerId, prevBtnId, nextBtnId) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            const slots = Array.from(container.querySelectorAll('.card-slot'));
-            let currentIndex = 0;
-
-            function updateStack() {
-                slots.forEach((slot, index) => {
-                    slot.className = 'card-slot';
-                    let position = (index - currentIndex + slots.length) % slots.length;
-                    slot.classList.add(`pos-${position}`);
-                });
-            }
-            updateStack();
-
-            container.addEventListener('click', (e) => {
-                const slot = e.target.closest('.card-slot');
-                if (slot && !slot.classList.contains('pos-0')) {
-                    e.preventDefault();
-                    currentIndex = slots.indexOf(slot);
-                    updateStack();
-                }
-            });
-
-            let startX = 0, startTime = 0;
-            container.addEventListener('touchstart', (e) => {
-                startX = e.touches[0].clientX; startTime = Date.now();
-            }, { passive: true });
-
-            container.addEventListener('touchend', (e) => {
-                const diffX = startX - e.changedTouches[0].clientX;
-                const velocity = Math.abs(diffX) / (Date.now() - startTime);
-                if (Math.abs(diffX) > 40 || velocity > 0.3) {
-                    currentIndex = diffX > 0 ? (currentIndex + 1) % slots.length : (currentIndex - 1 + slots.length) % slots.length;
-                    updateStack();
-                }
-            });
-
-            document.getElementById(nextBtnId)?.addEventListener('click', () => {
-                currentIndex = (currentIndex + 1) % slots.length; updateStack();
-            });
-            document.getElementById(prevBtnId)?.addEventListener('click', () => {
-                currentIndex = (currentIndex - 1 + slots.length) % slots.length; updateStack();
-            });
-        }
-
-        createDeckController('notion-stack', 'notion-prev-btn', 'notion-next-btn');
-        createDeckController('project-stack', 'proj-prev-btn', 'proj-next-btn');
-
-        // Authentic Typewriter Effect (Performance & LCP Optimized)
-        const typewriterEl = document.getElementById('typewriter');
-        if (typewriterEl) {
-            const targetText = 'Omar Sherif.';
-            const startTypewriter = () => {
-                let idx = 0;
-                typewriterEl.textContent = '';
-                
-                function typeNextChar() {
-                    if (idx < targetText.length) {
-                        typewriterEl.textContent += targetText.charAt(idx);
-                        idx++;
-                        // Natural human typing rhythm (45ms to 95ms variance)
-                        const delay = targetText.charAt(idx - 1) === ' ' ? 110 : (55 + Math.random() * 40);
-                        setTimeout(typeNextChar, delay);
-                    }
-                }
-                typeNextChar();
-            };
-
-            // Start smoothly on page load so LCP / first paint is immediately recorded
-            if (document.readyState === 'complete') {
-                setTimeout(startTypewriter, 180);
-            } else {
-                window.addEventListener('load', () => setTimeout(startTypewriter, 180));
-            }
-        }
-    </script>
+    <script src="js/portfolio.js?v=20261127c" defer></script>
 </body>
 </html>

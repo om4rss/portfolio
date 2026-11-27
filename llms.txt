@@ -1,47 +1,48 @@
 # Omar Sherif
 
-> Computer Science student at Ahram Canadian University (ACU) specializing in systems, IT infrastructure, networking, cybersecurity, and Notion ecosystems. Notion Campus Leader and founder/manager of an 11,000+ member Notion community.
+> Computer Science student at Ahram Canadian University (ACU), Notion Campus Leader, and AWS Student Builder Group Leader working on Linux, Active Directory, networking, and small C++ and Python tools. Also community lead for an 11,000+ member Notion Discord community.
 
 ## Overview
-Omar Sherif (online handle: `om4rss`, `om4r`) is a systems engineer, developer, and Notion systems architect based in Cairo, Egypt. He studies Computer Science at Ahram Canadian University and focuses on low-level systems, Active Directory infrastructure, networking, cybersecurity, and productivity architecture.
+Omar Sherif (`om4rss`, `om4r`) is a Computer Science student based in Cairo, Egypt. His main focus areas are Linux and Windows Active Directory administration, computer networking, endpoint security, C++ and Python utilities, and Notion templates.
 
-- Primary Portfolio: https://om4r.pages.dev/
+- Work: https://om4r.pages.dev/
+- Certificates: https://om4r.pages.dev/certificates.html
+- About & Skills: https://om4r.pages.dev/about.html
 - Pixel Edition: https://om4r.pages.dev/pixel.html
+- ARD Manifest: https://om4r.pages.dev/.well-known/ard.json
 - GitHub: https://github.com/om4rss
 - LinkedIn: https://www.linkedin.com/in/om4rs/
 - Credly Profile: https://www.credly.com/users/om4r
 - Notion Marketplace: https://www.notion.so/marketplace/profiles/om4r
 - Discord Community: https://discord.com/invite/notion-community-967943233105702922
-- Buy Me a Coffee: https://buymeacoffee.com/imomar
+- YouTube: https://www.youtube.com/@OmarDoesTech
 - Contact Email: contact@omardoestech.com
 
-## Key Technical Focus Areas
-- **Systems & Infrastructure**: Linux (Fedora), Windows Server / Active Directory (AD DS), Docker, networking devices and protocols.
-- **Cybersecurity**: Endpoint security, network defense, threat fundamentals (certified by Cisco Academy).
-- **Programming Languages**: C, C++, Python.
-- **Hardware & IoT**: ESP32 microcontroller systems, robotics, IoT telemetry.
-- **Productivity & Workspace Architecture**: Advanced Notion database architecture, formula modeling, workflow automation.
-- **Creative Suite**: Premiere Pro, Photoshop, Illustrator, DaVinci Resolve, Figma, Blender.
+## Technical Skills (18)
+- **Languages & Systems**: C, C++, Python, Fedora Linux, Active Directory
+- **Creative Suite**: Premiere Pro, Photoshop, Illustrator, DaVinci Resolve, Figma, Blender
+- **Tools & DevOps**: VS Code, CLion, PyCharm, Git, GitHub, Docker
+- **Workspace**: Notion
 
-## Key Projects
-- [Minimal Second Brain](https://www.notion.so/marketplace/templates/msb): Flagship interconnected Notion system for organizing personal projects, knowledge, and tasks.
-- [Simple Habit Tracker](https://www.notion.com/templates/simplehabits): Minimalist habit tracking system with progress metrics.
-- [Academic OS](https://app.notion.com/templates/academicos): Comprehensive Notion workspace for university students to track courses, assignments, and exam schedules.
-- [Voice-Controlled ESP32 Robot](https://github.com/om4rss/esp32nexusr1): 2WD robotic car built with ESP32, L298N driver, and a Python server integrating the Gemini API for natural voice processing.
-- [Caffeine](https://github.com/om4rss/caffeine): Lightweight native Windows C++ utility preventing computer sleep during long tasks and downloads.
+## Projects (5)
+- [Minimal Second Brain](https://www.notion.so/marketplace/templates/msb): A Notion setup for keeping projects, notes, and daily tasks in one place.
+- [Simple Habit Tracker](https://www.notion.com/templates/simplehabits): A straightforward habit tracker for daily check-ins and weekly progress.
+- [Academic OS](https://app.notion.com/templates/academicos): A Notion workspace for university students to track courses, assignments, and exam dates.
+- [Voice-Controlled ESP32 Robot](https://github.com/om4rss/esp32nexusr1): A 2WD robotic car built with an ESP32, L298N driver, and a Python server that processes voice commands using Gemini.
+- [Caffeine](https://github.com/om4rss/caffeine): A lightweight native C++ utility for Windows that prevents your computer from sleeping during long tasks or downloads.
 
-## Verified Certifications
+## Verified Certifications (21)
 - **Microsoft**: Administer AD DS (Microsoft Applied Skills)
-- **Cisco Academy**: Endpoint Security, Introduction to Cybersecurity, Networking Devices & Config, Operating Systems Basics, Computer Hardware Basics, Introduction to IoT, Introduction to Modern AI
-- **Google**: Gemini Certified University Student (Google for Education), Google AI Professional Certificate, Introduction to Git and GitHub, Technical Support Fundamentals
-- **IBM / Cognitive Class**: Accelerating DL with GPUs, Docker Essentials, IT Fundamentals
+- **Cisco Academy**: Computer Hardware Basics, Endpoint Security, Introduction to Cybersecurity, Introduction to IoT, Introduction to Modern AI, Networking Devices & Config, Operating Systems Basics
+- **Google**: Gemini Certified University Student, Google AI Professional Certificate, Introduction to Git and GitHub, Technical Support Fundamentals
+- **IBM**: Accelerating DL with GPUs, Docker Essentials, IT Fundamentals
 - **Notion Academy**: Notion Essentials, Notion Workflows, Notion Advanced, Notion AI
 - **HackerRank**: Python (Basic)
-- **EF SET**: 78/100 — C2 Proficient (CEFR standard)
+- **EF SET**: EF SET 78/100 (C2 Proficient)
 
-## Community & Leadership
-- **Notion Campus Leader**: Ahram Canadian University (ACU) — empowering students with Notion productivity workflows and workshops.
-- **Notion Community Owner & Manager**: Discord server with over 11,000 members, managing moderation, bots, and community growth.
+## Community
+- **Notion Campus Leader**: Running workshops and building Notion setups for students at Ahram Canadian University (ACU).
+- **Notion Community Lead**: Helping run an 11,000+ member Discord community for Notion users and template creators.
 
-## More Information
-For full project documentation and exhaustive credentials, see [llms-full.txt](https://om4r.pages.dev/llms-full.txt).
+## Full Documentation
+For verification links and full project notes, see [llms-full.txt](https://om4r.pages.dev/llms-full.txt).

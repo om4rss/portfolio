@@ -4,18 +4,20 @@
     "displayName": "Omar Sherif",
     "identifier": "did:web:om4r.pages.dev",
     "documentationUrl": "https://om4r.pages.dev/llms-full.txt",
+    "ardManifestUrl": "https://om4r.pages.dev/.well-known/ard.json",
     "logoUrl": "https://om4r.pages.dev/omar.webp"
   },
   "entries": [
     {
       "identifier": "urn:air:om4r.pages.dev:knowledge:portfolio",
       "displayName": "Omar Sherif Portfolio & LLM Context",
-      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "type": "text/markdown",
       "url": "https://om4r.pages.dev/llms.txt",
-      "description": "Structured context and knowledge catalog about Omar Sherif, systems engineer, CS student at ACU, and Notion creator.",
+      "description": "Context about Omar Sherif, Computer Science student at ACU, Notion Campus Leader, and AWS Student Builder Group Leader.",
       "tags": [
         "portfolio",
-        "systems-engineering",
+        "systems",
+        "it-infrastructure",
         "networking",
         "cybersecurity",
         "notion"
@@ -29,20 +31,22 @@
         "What Notion templates and systems projects has Omar Sherif built?",
         "Show certifications and experience of Omar Sherif"
       ],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "identifier": "urn:air:om4r.pages.dev:knowledge:credentials",
-      "displayName": "Omar Sherif Full LLM Credentials Context",
-      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "displayName": "Omar Sherif Full Technical & Credentials Context",
+      "type": "text/markdown",
       "url": "https://om4r.pages.dev/llms-full.txt",
-      "description": "Comprehensive knowledge base and verified credentials listing for Omar Sherif across Cisco, Microsoft, Google, and IBM certifications.",
+      "description": "Complete reference covering Omar Sherif's projects and all 21 verified credentials across Microsoft, Cisco, Google, IBM, Notion Academy, HackerRank, and EF SET.",
       "tags": [
         "certifications",
         "credentials",
         "cisco",
         "microsoft-ad-ds",
-        "google-cloud"
+        "google",
+        "ibm",
+        "notion"
       ],
       "capabilities": [
         "CredentialVerification",
@@ -53,7 +57,7 @@
         "What verified credentials does Omar Sherif hold?",
         "List all IT infrastructure and cybersecurity certifications for Omar Sherif"
       ],
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ]
 }

@@ -1,5 +1,5 @@
 # robots.txt for https://om4r.pages.dev/
-# Portfolio of Omar Sherif - Systems, Infrastructure & Notion Specialist
+# Portfolio of Omar Sherif - Systems, IT Infrastructure & Notion Creator
 
 User-agent: *
 Allow: /
@@ -23,7 +23,7 @@ Allow: /
 User-agent: YandexBot
 Allow: /
 
-# AI & LLM Search Crawlers (GEO / Generative Engine Optimization)
+# AI Crawlers
 User-agent: GPTBot
 Allow: /
 
@@ -44,3 +44,4 @@ Allow: /
 
 # Discovery
 Sitemap: https://om4r.pages.dev/sitemap.xml
+Agentmap: https://om4r.pages.dev/.well-known/ard.json

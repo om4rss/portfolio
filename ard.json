@@ -1,0 +1,90 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "Omar Sherif",
+    "identifier": "om4r.pages.dev"
+  },
+  "entries": [
+    {
+      "@context": "https://schema.org",
+      "identifier": "urn:air:om4r.pages.dev:web:portfolio",
+      "displayName": "Omar Sherif | Main Portfolio",
+      "type": "text/html",
+      "description": "Primary portfolio of Omar Sherif (CS at Ahram Canadian University, Notion Campus Leader, and AWS Student Builder Group Leader) covering projects, Notion templates, skills, and verified certifications.",
+      "url": "https://om4r.pages.dev/",
+      "representativeQueries": [
+        "Who is Omar Sherif and what are his technical skills?",
+        "Show Notion templates and systems projects by Omar Sherif",
+        "List Omar Sherif's Cisco, Microsoft, Google, IBM, and Notion certifications"
+      ],
+      "trustManifest": {
+        "canonical": "https://om4r.pages.dev/",
+        "contact": "mailto:contact@omardoestech.com"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "identifier": "urn:air:om4r.pages.dev:knowledge:llms-summary",
+      "displayName": "Omar Sherif LLM Context Summary",
+      "type": "text/markdown",
+      "description": "Concise structured markdown summary of Omar Sherif's background, projects, skills, and verified certifications for fast agent ingestion.",
+      "url": "https://om4r.pages.dev/llms.txt",
+      "representativeQueries": [
+        "Summarize Omar Sherif's profile for an AI assistant",
+        "Get official links and handles for Omar Sherif (om4rss, om4r)"
+      ],
+      "trustManifest": {
+        "canonical": "https://om4r.pages.dev/llms.txt",
+        "contact": "mailto:contact@omardoestech.com"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "identifier": "urn:air:om4r.pages.dev:knowledge:llms-full",
+      "displayName": "Omar Sherif Complete Technical & Credentials Profile",
+      "type": "text/markdown",
+      "description": "Complete markdown reference detailing Omar Sherif's Notion templates, ESP32 robot, Caffeine C++ utility, and all 21 verified certifications with direct verification URLs.",
+      "url": "https://om4r.pages.dev/llms-full.txt",
+      "representativeQueries": [
+        "Verify every certification URL held by Omar Sherif",
+        "Read detailed technical specs for Caffeine and the ESP32 robot project"
+      ],
+      "trustManifest": {
+        "canonical": "https://om4r.pages.dev/llms-full.txt",
+        "contact": "mailto:contact@omardoestech.com"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "identifier": "urn:air:om4r.pages.dev:credential:microsoft-adds",
+      "displayName": "Microsoft Applied Skills | Administer AD DS",
+      "type": "text/html",
+      "description": "Verification page and embedded certificate PDF for Microsoft Applied Skills: Administer Active Directory Domain Services (AD DS).",
+      "url": "https://om4r.pages.dev/certificate.html",
+      "representativeQueries": [
+        "Verify Omar Sherif's Microsoft Active Directory Domain Services credential",
+        "View Administer AD DS certificate for Omar Sherif"
+      ],
+      "trustManifest": {
+        "canonical": "https://om4r.pages.dev/certificate.html",
+        "contact": "mailto:contact@omardoestech.com"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "identifier": "urn:air:om4r.pages.dev:web:pixel-edition",
+      "displayName": "Omar Sherif | Pixel Edition Portfolio",
+      "type": "text/html",
+      "description": "Retro pixel-themed edition of Omar Sherif's portfolio with light/dark theme toggle and matching projects, skills, and verified certifications.",
+      "url": "https://om4r.pages.dev/pixel.html",
+      "representativeQueries": [
+        "View the Pixel Edition version of Omar Sherif's portfolio",
+        "Browse Omar Sherif's projects in pixel theme"
+      ],
+      "trustManifest": {
+        "canonical": "https://om4r.pages.dev/pixel.html",
+        "contact": "mailto:contact@omardoestech.com"
+      }
+    }
+  ]
+}
