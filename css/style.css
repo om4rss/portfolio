@@ -424,6 +424,15 @@ button {
 }
 
 /* Main Content Column */
+@keyframes mainBlurIn {
+    from {
+        filter: blur(8px);
+    }
+    to {
+        filter: blur(0);
+    }
+}
+
 main {
     margin-left: 248px;
     max-width: 960px;
@@ -432,12 +441,14 @@ main {
     flex: 1;
     display: flex;
     flex-direction: column;
-    transition: opacity 0.28s var(--ease-out);
+    animation: mainBlurIn 0.45s var(--ease-out) both;
+    transition: opacity 0.45s var(--ease-out), filter 0.45s var(--ease-out);
 }
 
 main.is-swapping {
     opacity: 0;
-    transition: opacity 0.16s ease-out;
+    filter: blur(8px);
+    transition: opacity 0.18s ease-out, filter 0.18s ease-out;
 }
 
 .page-content {
@@ -1171,8 +1182,10 @@ footer {
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .amd-cursor { display: none !important; }
+    main { animation: none !important; }
     main.is-swapping {
         opacity: 1 !important;
+        filter: none !important;
     }
     *, *::before, *::after {
         transition-duration: 0.01ms !important;
