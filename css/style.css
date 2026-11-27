@@ -2,7 +2,7 @@
     font-family: 'Inter';
     font-style: normal;
     font-weight: 500 700;
-    font-display: swap;
+    font-display: optional;
     src: url('../fonts/inter-latin.woff2') format('woff2');
 }
 
@@ -470,13 +470,11 @@ main.is-swapping {
 
 .media-fade {
     opacity: 1;
-    filter: none;
-    transition: opacity 0.45s ease-in-out, filter 0.45s ease-in-out;
+    transition: opacity 0.35s ease-in-out;
 }
 
 .media-fade.is-loading {
     opacity: 0;
-    filter: blur(6px);
 }
 
 /* Typography (Rachel Chen Scale) */
