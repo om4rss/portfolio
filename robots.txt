@@ -44,4 +44,3 @@ Allow: /
 
 # Discovery
 Sitemap: https://om4r.pages.dev/sitemap.xml
-Agentmap: https://om4r.pages.dev/.well-known/ard.json

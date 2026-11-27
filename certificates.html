@@ -20,12 +20,10 @@
 
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=block">
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <style>@media (hover:hover) and (pointer:fine){html,body,*,*::before,*::after{cursor:none!important}}</style>
-    <script src="js/theme-init.js?v=20261127c"></script>
-    <link rel="stylesheet" href="css/style.css?v=20261127c">
+    <script>try{var t=localStorage.getItem('om4r-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="stylesheet" href="css/style.css?v=20261127d">
 </head>
 <body>
     <a href="#main" class="skip-link">Skip to content</a>
@@ -474,6 +472,6 @@
         </footer>
     </main>
 
-    <script src="js/portfolio.js?v=20261127c" defer></script>
+    <script src="js/portfolio.js?v=20261127d" defer></script>
 </body>
 </html>

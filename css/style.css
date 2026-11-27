@@ -1,10 +1,18 @@
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500 700;
+    font-display: swap;
+    src: url('../fonts/inter-latin.woff2') format('woff2');
+}
+
 :root {
     --bg: #FAF9F7;
     --surface: #F2F0EC;
     --surface-hover: #E9E6DF;
     --ink: #141416;
     --ink-secondary: #4C4E56;
-    --ink-muted: #6C6F78;
+    --ink-muted: #62656E;
     --border: rgba(20, 20, 22, 0.10);
     --border-strong: rgba(20, 20, 22, 0.24);
     --overlay-hover: rgba(20, 20, 22, 0.04);
@@ -116,13 +124,7 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    transition: opacity 0.42s var(--ease-out), filter 0.42s var(--ease-out), background-color 0.2s ease, color 0.2s ease;
-}
-
-html.page-entering main {
-    opacity: 0;
-    filter: blur(9px);
-    transition: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 body::after {
@@ -333,20 +335,17 @@ button {
     font-weight: 400;
     line-height: 1.4;
     color: var(--ink-muted);
-    opacity: 0.72;
     padding: 2px 0;
-    transition: color 0.2s ease-out, opacity 0.2s ease-out;
+    transition: color 0.2s ease-out;
 }
 
 .side-nav a:hover {
     color: var(--accent-text);
-    opacity: 1;
 }
 
 .side-nav a.active {
     color: var(--accent-text);
     font-weight: 500;
-    opacity: 1;
 }
 
 .sidebar-footer {
@@ -433,13 +432,12 @@ main {
     flex: 1;
     display: flex;
     flex-direction: column;
-    transition: opacity 0.55s var(--ease-out), filter 0.55s var(--ease-out);
+    transition: opacity 0.28s var(--ease-out);
 }
 
 main.is-swapping {
     opacity: 0;
-    filter: blur(8px);
-    transition: opacity 0.2s ease-out, filter 0.2s ease-out;
+    transition: opacity 0.16s ease-out;
 }
 
 .page-content {
@@ -511,11 +509,15 @@ h3 {
 
 .intro-copy a {
     color: var(--ink);
-    transition: color 0.2s ease-out;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--border-strong);
+    transition: color 0.2s ease-out, text-decoration-color 0.2s ease-out;
 }
 
 .intro-copy a:hover {
     color: var(--accent-text);
+    text-decoration-color: var(--accent-text);
 }
 
 /* Work Gallery (No Image Scale on Hover) */
@@ -579,7 +581,7 @@ h3 {
     align-items: center;
     justify-content: space-between;
     font-size: 12px;
-    color: var(--ink-muted);
+    color: var(--ink-secondary);
 }
 
 .tile-center {
@@ -1089,19 +1091,16 @@ footer {
         font-size: 14px;
         font-weight: 400;
         color: var(--ink-muted);
-        opacity: 0.72;
-        transition: color 0.2s ease, opacity 0.2s ease;
+        transition: color 0.2s ease;
     }
 
     .mobile-nav a:hover {
         color: var(--accent-text);
-        opacity: 1;
     }
 
     .mobile-nav a.active {
         color: var(--accent-text);
         font-weight: 500;
-        opacity: 1;
     }
 
     .mobile-ayah {
@@ -1172,10 +1171,8 @@ footer {
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .amd-cursor { display: none !important; }
-    html.page-entering main,
     main.is-swapping {
         opacity: 1 !important;
-        filter: none !important;
     }
     *, *::before, *::after {
         transition-duration: 0.01ms !important;

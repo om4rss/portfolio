@@ -760,7 +760,7 @@
 
       const exitDelay = reduceMotion
         ? Promise.resolve()
-        : new Promise((resolve) => window.setTimeout(resolve, 200));
+        : new Promise((resolve) => window.setTimeout(resolve, 160));
       const [pageData] = await Promise.all([fetchPageData(url), exitDelay]);
       if (token !== navToken) return;
 
