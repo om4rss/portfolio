@@ -823,6 +823,62 @@ h3 {
     color: var(--ink);
 }
 
+.project-diagram {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 16px;
+}
+
+.project-diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--font-body);
+}
+
+.diagram-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    fill: var(--ink-muted);
+}
+
+.diagram-box {
+    fill: var(--bg);
+    stroke: var(--border-strong);
+    stroke-width: 1;
+}
+
+.diagram-box-accent {
+    fill: var(--bg);
+    stroke: var(--accent);
+    stroke-width: 1.25;
+}
+
+.diagram-title {
+    font-size: 11.5px;
+    font-weight: 600;
+    fill: var(--ink);
+}
+
+.diagram-sub {
+    font-size: 10px;
+    fill: var(--ink-muted);
+}
+
+.diagram-line {
+    stroke: var(--border-strong);
+    stroke-width: 1.2;
+    fill: none;
+}
+
+.diagram-divider {
+    stroke: var(--border);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+}
+
 .project-actions {
     display: flex;
     align-items: center;
