@@ -708,6 +708,12 @@
     const initialPath = normPath(window.location.pathname);
     let currentRoutePath = initialPath;
 
+    if (/\/(?:index\.html|certificates\.html|about\.html)$/i.test(window.location.pathname)) {
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.pathname = initialPath;
+      history.replaceState({ path: initialPath }, '', cleanUrl.href);
+    }
+
     pageCache.set(initialPath, {
       title: document.title,
       description: descMeta ? descMeta.getAttribute('content') || '' : '',
@@ -720,11 +726,16 @@
       if (pageCache.has(key)) return Promise.resolve(pageCache.get(key));
       if (inflightFetches.has(key)) return inflightFetches.get(key);
 
-      const req = fetch(url.href, { credentials: 'same-origin' })
-        .then((res) => {
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          return res.text();
-        })
+      const loadHtml = async () => {
+        let res = await fetch(url.href, { credentials: 'same-origin' });
+        if (!res.ok && key !== '/' && !url.pathname.endsWith('.html')) {
+          res = await fetch(`${url.origin}${key}.html`, { credentials: 'same-origin' });
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.text();
+      };
+
+      const req = loadHtml()
         .then((html) => {
           const doc = new DOMParser().parseFromString(html, 'text/html');
           const parsedMain = doc.querySelector('main#main');
