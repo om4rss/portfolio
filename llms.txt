@@ -24,12 +24,13 @@ Omar Sherif (`om4rss`, `om4r`) is a Computer Science student based in Cairo, Egy
 - **Tools & DevOps**: VS Code, CLion, PyCharm, Git, GitHub, Docker
 - **Workspace**: Notion
 
-## Projects (5)
-- [Minimal Second Brain](https://www.notion.so/marketplace/templates/msb): A Notion setup for keeping projects, notes, and daily tasks in one place.
-- [Simple Habit Tracker](https://www.notion.com/templates/simplehabits): A straightforward habit tracker for daily check-ins and weekly progress.
-- [Academic OS](https://app.notion.com/templates/academicos): A Notion workspace for university students to track courses, assignments, and exam dates.
-- [Voice-Controlled ESP32 Robot](https://github.com/om4rss/esp32nexusr1): A 2WD robotic car built with an ESP32, L298N driver, and a Python server that processes voice commands using Gemini.
-- [Caffeine](https://github.com/om4rss/caffeine): A lightweight native C++ utility for Windows that prevents your computer from sleeping during long tasks or downloads.
+## Projects (6)
+- [Minimal Second Brain](https://om4r.pages.dev/projects/minimal-second-brain): A Notion setup for keeping projects, notes, and daily tasks in one place.
+- [Simple Habit Tracker](https://om4r.pages.dev/projects/simple-habit-tracker): A straightforward habit tracker for daily check-ins and weekly progress.
+- [Academic OS](https://om4r.pages.dev/projects/academic-os): A Notion workspace for university students to track courses, assignments, and exam dates.
+- [Voice-Controlled ESP32 Robot](https://om4r.pages.dev/projects/esp32-robot): A 2WD robotic car built with an ESP32, L298N driver, and a Python server that processes voice commands using Gemini.
+- [Caffeine](https://om4r.pages.dev/projects/caffeine): A lightweight native C++ utility for Windows that prevents your computer from sleeping during long tasks or downloads.
+- [Offline Attendance](https://om4r.pages.dev/projects/offline-attendance): A zero-internet classroom attendance system using Node.js, SQLite (WAL), self-signed LAN HTTPS, and QR scanning.
 
 ## Verified Certifications (22)
 - **Microsoft**: Administer AD DS (Microsoft Applied Skills)

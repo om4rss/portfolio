@@ -72,6 +72,8 @@ Omar Sherif studies Computer Science at ACU, serves as a Notion Campus Leader an
    A 2WD robotic car built with an ESP32, L298N driver, and a Python server that processes voice commands using Gemini.
 2. **Caffeine**: https://github.com/om4rss/caffeine
    Keeps a Windows PC awake while tasks or downloads finish.
+3. **Offline Attendance**: https://om4r.pages.dev/projects/offline-attendance
+   Zero-internet classroom attendance server built with Node.js, Express 5, `node:sqlite` (WAL), self-signed LAN HTTPS, `scrypt` + HMAC sessions, and Access/Excel/CSV roster import/export.
 
 ---
 

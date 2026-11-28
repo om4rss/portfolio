@@ -67,6 +67,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://om4r.pages.dev/projects/offline-attendance</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://om4r.pages.dev/llms.txt</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>

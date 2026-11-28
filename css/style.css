@@ -901,6 +901,11 @@ h3 {
     transform: translate(2px, -2px);
 }
 
+.archive-row + .archive-row {
+    margin-top: 0;
+    border-top: 0;
+}
+
 /* Certificates Page (Mirrors rachelchen.tech /fun) */
 .cert-filter-bar {
     display: flex;
