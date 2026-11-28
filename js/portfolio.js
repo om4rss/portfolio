@@ -400,7 +400,27 @@
 
     const TEXT_SELECTOR = 'p, h1, h2, h3, span, .intro-label, .exp-year, .exp-org, .exp-title, .sidebar-meta, .tile-bottom';
 
-    const updateCursorState = (target) => {
+    const isPointOverText = (el, x, y) => {
+      if (!el || x < 0 || y < 0 || !document.createRange) return false;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      const range = document.createRange();
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.nodeValue || !node.nodeValue.trim()) continue;
+        range.selectNodeContents(node);
+        const rects = range.getClientRects();
+        for (let i = 0; i < rects.length; i++) {
+          const r = rects[i];
+          if (r.width <= 0 || r.height <= 0) continue;
+          if (x >= r.left - 2 && x <= r.right + 2 && y >= r.top - 1 && y <= r.bottom + 1) {
+            return true;
+          }
+        }
+      }
+      return false;
+    };
+
+    const updateCursorState = (target, x = targetX, y = targetY) => {
       if (!target || !target.closest) {
         cursorEl.classList.remove('is-labeled', 'is-hover', 'is-text');
         if (lastLabel) {
@@ -436,7 +456,7 @@
       }
 
       const textEl = target.closest(TEXT_SELECTOR);
-      if (textEl && !textEl.closest('a, button')) {
+      if (textEl && !textEl.closest('a, button') && isPointOverText(textEl, x, y)) {
         cursorEl.classList.add('is-text');
         cursorEl.classList.remove('is-hover');
         return;
@@ -453,7 +473,7 @@
         if (!cursorEl.classList.contains('is-visible')) {
           cursorEl.classList.add('is-visible');
         }
-        updateCursorState(e.target);
+        updateCursorState(e.target, e.clientX, e.clientY);
         if (!cursorRaf) {
           cursorRaf = requestAnimationFrame(renderCursor);
         }
