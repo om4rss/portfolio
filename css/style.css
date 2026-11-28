@@ -528,15 +528,7 @@ h3 {
     letter-spacing: -0.025em;
     line-height: 1.2;
     color: var(--ink);
-    margin-bottom: 10px;
-}
-
-.page-sub {
-    font-size: 15px;
-    color: var(--ink-secondary);
-    line-height: 1.6;
-    max-width: 560px;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
 }
 
 .projects-section {
@@ -799,49 +791,6 @@ h3 {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 24px 16px;
-}
-
-.cert-groups {
-    display: flex;
-    flex-direction: column;
-    gap: 44px;
-}
-
-.cert-group {
-    opacity: 1;
-    transition: opacity 0.16s ease;
-}
-
-.cert-group.hidden {
-    display: none;
-}
-
-.cert-group.filtering-out,
-.cert-group.filtering-in {
-    opacity: 0;
-}
-
-.cert-group-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    padding-bottom: 12px;
-    margin-bottom: 18px;
-    border-bottom: 1px solid var(--border);
-}
-
-.cert-group-title {
-    font-size: 1.05rem;
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    color: var(--ink);
-}
-
-.cert-group-count {
-    font-size: 13px;
-    color: var(--ink-muted);
-    font-variant-numeric: tabular-nums;
 }
 
 .cert-card {
@@ -1261,10 +1210,6 @@ footer {
 
     .page-heading {
         font-size: 1.85rem;
-    }
-
-    .cert-groups {
-        gap: 32px;
     }
 
     .intro-grid,

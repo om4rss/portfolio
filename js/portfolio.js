@@ -284,14 +284,20 @@
   function initCertFilters(root = document) {
     const filterBar = root.querySelector('.cert-filter-bar');
     const filterBtns = root.querySelectorAll('.filter-btn');
-    const certGroups = Array.from(root.querySelectorAll('.cert-group'));
     const certGrid = root.querySelector('#certs-grid');
     const certCards = Array.from(root.querySelectorAll('.cert-card'));
-    if (!filterBar || (!certGroups.length && !certCards.length)) return;
+    if (!filterBar || !certCards.length) return;
 
-    function sortCertsByCompany() {
-      if (!certGrid || certGroups.length) return;
+    const TOPIC_ORDER = ['sysadmin', 'cyber', 'ai', 'dev', 'notion', 'lang'];
+    function sortCertsByTopic() {
+      if (!certGrid) return;
       certCards.sort((a, b) => {
+        const idxA = TOPIC_ORDER.indexOf(a.getAttribute('data-category') || '');
+        const idxB = TOPIC_ORDER.indexOf(b.getAttribute('data-category') || '');
+        const rankCatA = idxA === -1 ? 99 : idxA;
+        const rankCatB = idxB === -1 ? 99 : idxB;
+        if (rankCatA !== rankCatB) return rankCatA - rankCatB;
+
         const compA = (a.getAttribute('data-company') || '').toLowerCase();
         const compB = (b.getAttribute('data-company') || '').toLowerCase();
         if (compA !== compB) return compA.localeCompare(compB);
@@ -325,35 +331,34 @@
       const filter = btn.getAttribute('data-filter');
       if (filterTimeout) clearTimeout(filterTimeout);
 
-      const targets = certGroups.length ? certGroups : certCards;
-      const matchAttr = certGroups.length ? 'data-group' : 'data-category';
-
-      targets.forEach((el) => {
-        const isMatch = filter === 'all' || el.getAttribute(matchAttr) === filter;
-        if (!isMatch && !el.classList.contains('hidden')) {
-          el.classList.add('filtering-out');
+      certCards.forEach((card) => {
+        const category = card.getAttribute('data-category');
+        const isMatch = filter === 'all' || category === filter;
+        if (!isMatch && !card.classList.contains('hidden')) {
+          card.classList.add('filtering-out');
         }
       });
 
       filterTimeout = setTimeout(() => {
         if (filter === 'all') {
-          sortCertsByCompany();
+          sortCertsByTopic();
         }
 
-        targets.forEach((el) => {
-          const isMatch = filter === 'all' || el.getAttribute(matchAttr) === filter;
-          el.classList.remove('filtering-out');
+        certCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          const isMatch = filter === 'all' || category === filter;
+          card.classList.remove('filtering-out');
 
           if (isMatch) {
-            el.classList.remove('hidden');
-            el.classList.add('filtering-in');
+            card.classList.remove('hidden');
+            card.classList.add('filtering-in');
             requestAnimationFrame(() => {
               requestAnimationFrame(() => {
-                el.classList.remove('filtering-in');
+                card.classList.remove('filtering-in');
               });
             });
           } else {
-            el.classList.add('hidden');
+            card.classList.add('hidden');
           }
         });
       }, 80);
