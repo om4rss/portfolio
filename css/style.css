@@ -209,25 +209,15 @@ button {
 }
 
 .amd-cursor-inner {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 10px;
-    transform-origin: left center;
+    transform-origin: center center;
     transition: transform 0.1s ease-out;
 }
 
 .amd-cursor.is-pressed .amd-cursor-inner {
     transform: scale(0.75);
-}
-
-.amd-cursor.is-flipped .amd-cursor-inner {
-    flex-direction: row-reverse;
-    transform-origin: right center;
-    transform: translateX(-100%);
-}
-
-.amd-cursor.is-flipped.is-pressed .amd-cursor-inner {
-    transform: translateX(-100%) scale(0.75);
 }
 
 .amd-cursor-dot {
@@ -258,29 +248,16 @@ button {
     transform: translate(-1px, -10px);
 }
 
-.amd-cursor.is-flipped .amd-cursor-dot {
-    transform: translate(7px, -7px);
-}
-
-.amd-cursor.is-flipped.is-hover .amd-cursor-dot {
-    transform: translate(4.5px, -4.5px);
-}
-
-.amd-cursor.is-flipped.is-labeled .amd-cursor-dot {
-    transform: translate(4px, -4px);
-}
-
-.amd-cursor.is-flipped.is-text .amd-cursor-dot {
-    transform: translate(1px, -10px);
-}
-
 .amd-cursor-label {
+    position: absolute;
+    left: 12px;
+    top: -1px;
     font-size: 15px;
     line-height: 1;
     color: var(--accent-text);
     white-space: nowrap;
     opacity: 0;
-    transform: translateY(-4px);
+    transform: translateY(-50%);
     transition: opacity 0.12s ease-out;
 }
 
@@ -289,7 +266,8 @@ button {
 }
 
 .amd-cursor.is-flipped .amd-cursor-label {
-    margin-right: 4px;
+    left: auto;
+    right: 14px;
 }
 
 /* Fixed Desktop Sidebar & Top-Right Corner Utility */
@@ -404,6 +382,9 @@ button {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    background: none;
+    border: 0;
+    font-family: inherit;
     padding: 6px 8px;
     margin: -6px -8px;
     color: var(--ink-secondary);
@@ -570,7 +551,8 @@ h3 {
     line-height: 1.55;
 }
 
-.intro-copy a {
+.intro-copy a,
+.intro-copy .ext-link {
     color: var(--ink);
     padding: 2px 0;
     text-decoration: underline;
@@ -579,7 +561,8 @@ h3 {
     transition: color 0.2s ease-out, text-decoration-color 0.2s ease-out;
 }
 
-.intro-copy a:hover {
+.intro-copy a:hover,
+.intro-copy .ext-link:hover {
     color: var(--accent-text);
     text-decoration-color: var(--accent-text);
 }
@@ -593,6 +576,12 @@ h3 {
 
 .work-item {
     display: block;
+    width: 100%;
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+    text-align: left;
     color: inherit;
 }
 
@@ -714,10 +703,15 @@ h3 {
 }
 
 .archive-row {
+    width: calc(100% + 16px);
     margin: 36px -8px 0;
     padding: 16px 8px;
+    background: none;
+    border: 0;
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
+    font-family: inherit;
+    text-align: left;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -796,6 +790,12 @@ h3 {
 .cert-card {
     display: flex;
     flex-direction: column;
+    width: 100%;
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+    text-align: left;
     color: inherit;
     opacity: 1;
     transition: opacity 0.16s ease;
@@ -1185,6 +1185,9 @@ footer {
         display: inline-flex;
         align-items: center;
         gap: 8px;
+        background: none;
+        border: 0;
+        font-family: inherit;
         padding: 6px 0;
         color: var(--ink-secondary);
         font-size: 13px;

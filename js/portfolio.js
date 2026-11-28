@@ -462,7 +462,7 @@
       }
       cursorEl.classList.remove('is-labeled');
 
-      const clickable = target.closest('a, button, [role="button"], .skill-tag');
+      const clickable = target.closest('a, button, [role="button"], [role="link"], .skill-tag');
       if (clickable) {
         cursorEl.classList.add('is-hover');
         cursorEl.classList.remove('is-text');
@@ -470,7 +470,7 @@
       }
 
       const textEl = target.closest(TEXT_SELECTOR);
-      if (textEl && !textEl.closest('a, button') && isPointOverText(textEl, x, y)) {
+      if (textEl && !textEl.closest('a, button, [role="link"]') && isPointOverText(textEl, x, y)) {
         cursorEl.classList.add('is-text');
         cursorEl.classList.remove('is-hover');
         return;
@@ -917,6 +917,39 @@
       }
     });
   }
+
+  // External [data-external] opener (avoids browser bottom-left URL preview popups)
+  const openExternal = (el) => {
+    const ext = el && el.getAttribute('data-external');
+    if (ext) window.open(ext, '_blank', 'noopener,noreferrer');
+  };
+
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || !e.target || typeof e.target.closest !== 'function') return;
+    const extEl = e.target.closest('[data-external]');
+    if (extEl) {
+      e.preventDefault();
+      openExternal(extEl);
+    }
+  });
+
+  document.addEventListener('auxclick', (e) => {
+    if (e.button !== 1 || !e.target || typeof e.target.closest !== 'function') return;
+    const extEl = e.target.closest('[data-external]');
+    if (extEl) {
+      e.preventDefault();
+      openExternal(extEl);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const roleLink = e.target && e.target.closest && e.target.closest('[role="link"][data-external]');
+    if (roleLink) {
+      e.preventDefault();
+      openExternal(roleLink);
+    }
+  });
 
   createDeckController('notion-stack', 'notion-prev-btn', 'notion-next-btn', 'notion-dots');
   createDeckController('project-stack', 'proj-prev-btn', 'proj-next-btn', 'proj-dots');
