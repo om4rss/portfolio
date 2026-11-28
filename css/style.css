@@ -704,7 +704,8 @@ h3 {
 
 /* Project Detail Pages */
 .back-link {
-    display: inline-flex;
+    display: flex;
+    width: fit-content;
     align-items: center;
     gap: 6px;
     background: none;
