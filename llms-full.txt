@@ -11,7 +11,7 @@
 - **About & Skills**: https://om4r.pages.dev/about.html
 - **Pixel Edition**: https://om4r.pages.dev/pixel.html
 - **ARD Manifest**: https://om4r.pages.dev/.well-known/ard.json
-- **Email**: contact@omardoestech.com
+- **Email**: omardoestech@gmail.com
 
 Omar Sherif studies Computer Science at ACU, serves as a Notion Campus Leader and AWS Student Builder Group Leader, and spends most of his time working on Linux, Active Directory, networking, and small C++ and Python tools. Outside of coursework, he builds Notion templates and helps run an 11,000+ member Discord community.
 

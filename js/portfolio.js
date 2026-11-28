@@ -284,12 +284,13 @@
   function initCertFilters(root = document) {
     const filterBar = root.querySelector('.cert-filter-bar');
     const filterBtns = root.querySelectorAll('.filter-btn');
+    const certGroups = Array.from(root.querySelectorAll('.cert-group'));
     const certGrid = root.querySelector('#certs-grid');
     const certCards = Array.from(root.querySelectorAll('.cert-card'));
-    if (!filterBar || !certCards.length) return;
+    if (!filterBar || (!certGroups.length && !certCards.length)) return;
 
     function sortCertsByCompany() {
-      if (!certGrid) return;
+      if (!certGrid || certGroups.length) return;
       certCards.sort((a, b) => {
         const compA = (a.getAttribute('data-company') || '').toLowerCase();
         const compB = (b.getAttribute('data-company') || '').toLowerCase();
@@ -324,11 +325,13 @@
       const filter = btn.getAttribute('data-filter');
       if (filterTimeout) clearTimeout(filterTimeout);
 
-      certCards.forEach((card) => {
-        const category = card.getAttribute('data-category');
-        const isMatch = filter === 'all' || category === filter;
-        if (!isMatch && !card.classList.contains('hidden')) {
-          card.classList.add('filtering-out');
+      const targets = certGroups.length ? certGroups : certCards;
+      const matchAttr = certGroups.length ? 'data-group' : 'data-category';
+
+      targets.forEach((el) => {
+        const isMatch = filter === 'all' || el.getAttribute(matchAttr) === filter;
+        if (!isMatch && !el.classList.contains('hidden')) {
+          el.classList.add('filtering-out');
         }
       });
 
@@ -337,21 +340,20 @@
           sortCertsByCompany();
         }
 
-        certCards.forEach((card) => {
-          const category = card.getAttribute('data-category');
-          const isMatch = filter === 'all' || category === filter;
-          card.classList.remove('filtering-out');
+        targets.forEach((el) => {
+          const isMatch = filter === 'all' || el.getAttribute(matchAttr) === filter;
+          el.classList.remove('filtering-out');
 
           if (isMatch) {
-            card.classList.remove('hidden');
-            card.classList.add('filtering-in');
+            el.classList.remove('hidden');
+            el.classList.add('filtering-in');
             requestAnimationFrame(() => {
               requestAnimationFrame(() => {
-                card.classList.remove('filtering-in');
+                el.classList.remove('filtering-in');
               });
             });
           } else {
-            card.classList.add('hidden');
+            el.classList.add('hidden');
           }
         });
       }, 80);
@@ -372,6 +374,7 @@
     let targetY = -100;
     let cursorRaf = null;
     let lastLabel = '';
+    let forceFlipped = false;
 
     try {
       const savedPos = sessionStorage.getItem('om4r-cursor-pos');
@@ -394,11 +397,11 @@
 
     const renderCursor = () => {
       cursorEl.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
-      cursorEl.classList.toggle('is-flipped', targetX > window.innerWidth - 170);
+      cursorEl.classList.toggle('is-flipped', forceFlipped || targetX > window.innerWidth - 170);
       cursorRaf = null;
     };
 
-    const TEXT_SELECTOR = 'p, h1, h2, h3, span, .intro-label, .exp-year, .exp-org, .exp-title, .sidebar-meta, .tile-bottom';
+    const TEXT_SELECTOR = 'p, h1, h2, h3, span, .intro-label, .exp-year, .exp-org, .exp-title, .sidebar-meta, .tile-bottom, .page-sub, .cert-group-title, .cert-group-count, .section-heading';
 
     const isPointOverText = (el, x, y) => {
       if (!el || x < 0 || y < 0 || !document.createRange) return false;
@@ -422,7 +425,9 @@
 
     const updateCursorState = (target, x = targetX, y = targetY) => {
       if (!target || !target.closest) {
+        forceFlipped = false;
         cursorEl.classList.remove('is-labeled', 'is-hover', 'is-text');
+        cursorEl.classList.toggle('is-flipped', x > window.innerWidth - 170);
         if (lastLabel) {
           lastLabel = '';
           cursorLabelEl.textContent = '';
@@ -433,8 +438,10 @@
       const labeled = target.closest('[data-cursor]');
       if (labeled) {
         const nextLabel = labeled.getAttribute('data-cursor') || '';
+        forceFlipped = labeled.getAttribute('data-cursor-side') === 'left';
         cursorEl.classList.add('is-labeled');
         cursorEl.classList.remove('is-hover', 'is-text');
+        cursorEl.classList.toggle('is-flipped', forceFlipped || x > window.innerWidth - 170);
         if (nextLabel !== lastLabel) {
           lastLabel = nextLabel;
           cursorLabelEl.textContent = nextLabel;
@@ -442,6 +449,8 @@
         return;
       }
 
+      forceFlipped = false;
+      cursorEl.classList.toggle('is-flipped', x > window.innerWidth - 170);
       if (lastLabel) {
         lastLabel = '';
         cursorLabelEl.textContent = '';
@@ -526,7 +535,7 @@
     const copyStatusEl = root.querySelector('#copy-status');
     if (!copyEmailBtn) return;
 
-    const emailAddress = 'contact@omardoestech.com';
+    const emailAddress = 'omardoestech@gmail.com';
     let copyTimer = null;
 
     copyEmailBtn.addEventListener('click', async () => {
@@ -782,7 +791,7 @@
 
       const exitDelay = reduceMotion
         ? Promise.resolve()
-        : new Promise((resolve) => window.setTimeout(resolve, 180));
+        : new Promise((resolve) => window.setTimeout(resolve, 140));
       const [pageData] = await Promise.all([fetchPageData(url), exitDelay]);
       if (token !== navToken) return;
 

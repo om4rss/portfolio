@@ -20,7 +20,7 @@
       "trustManifest": {
         "identity": "om4r.pages.dev",
         "canonical": "https://om4r.pages.dev/.well-known/ai-catalog.json",
-        "contact": "mailto:contact@omardoestech.com"
+        "contact": "mailto:omardoestech@gmail.com"
       }
     },
     {
@@ -37,7 +37,7 @@
       "trustManifest": {
         "identity": "om4r.pages.dev",
         "canonical": "https://om4r.pages.dev/llms.txt",
-        "contact": "mailto:contact@omardoestech.com"
+        "contact": "mailto:omardoestech@gmail.com"
       }
     },
     {
@@ -54,7 +54,7 @@
       "trustManifest": {
         "identity": "om4r.pages.dev",
         "canonical": "https://om4r.pages.dev/llms-full.txt",
-        "contact": "mailto:contact@omardoestech.com"
+        "contact": "mailto:omardoestech@gmail.com"
       }
     }
   ]

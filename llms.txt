@@ -16,7 +16,7 @@ Omar Sherif (`om4rss`, `om4r`) is a Computer Science student based in Cairo, Egy
 - Notion Marketplace: https://www.notion.so/marketplace/profiles/om4r
 - Discord Community: https://discord.com/invite/notion-community-967943233105702922
 - YouTube: https://www.youtube.com/@OmarDoesTech
-- Contact Email: contact@omardoestech.com
+- Contact Email: omardoestech@gmail.com
 
 ## Technical Skills (18)
 - **Languages & Systems**: C, C++, Python, Fedora Linux, Active Directory

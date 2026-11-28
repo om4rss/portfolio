@@ -465,13 +465,12 @@ main {
     flex: 1;
     display: flex;
     flex-direction: column;
-    transition: opacity 0.45s var(--ease-out), filter 0.45s var(--ease-out);
+    transition: filter 0.42s var(--ease-out);
 }
 
 main.is-swapping {
-    opacity: 0;
     filter: blur(8px);
-    transition: opacity 0.18s ease-out, filter 0.18s ease-out;
+    transition: filter 0.14s ease-out;
 }
 
 @keyframes pageBlurIn {
@@ -521,6 +520,36 @@ h3 {
     font-size: 1.125rem;
     font-weight: 500;
     color: var(--ink);
+}
+
+.page-heading {
+    font-size: 2.25rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 10px;
+}
+
+.page-sub {
+    font-size: 15px;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+    max-width: 560px;
+    margin-bottom: 32px;
+}
+
+.projects-section {
+    border-top: 1px solid var(--border);
+    padding-top: 40px;
+}
+
+.section-heading {
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 24px;
 }
 
 .intro-grid {
@@ -772,6 +801,49 @@ h3 {
     gap: 24px 16px;
 }
 
+.cert-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+}
+
+.cert-group {
+    opacity: 1;
+    transition: opacity 0.16s ease;
+}
+
+.cert-group.hidden {
+    display: none;
+}
+
+.cert-group.filtering-out,
+.cert-group.filtering-in {
+    opacity: 0;
+}
+
+.cert-group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.cert-group-title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+}
+
+.cert-group-count {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+}
+
 .cert-card {
     display: flex;
     flex-direction: column;
@@ -903,17 +975,18 @@ h3 {
 
 /* About Page (Mirrors rachelchen.tech /about) */
 .about-lead {
-    max-width: 480px;
+    max-width: 560px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
+    margin-top: 20px;
     margin-bottom: 48px;
 }
 
 .about-lead p {
     font-size: 15px;
     color: var(--ink-secondary);
-    line-height: 1.6;
+    line-height: 1.65;
 }
 
 .experience-list {
@@ -1186,6 +1259,14 @@ footer {
         padding-bottom: 48px;
     }
 
+    .page-heading {
+        font-size: 1.85rem;
+    }
+
+    .cert-groups {
+        gap: 32px;
+    }
+
     .intro-grid,
     .work-grid,
     .stack-groups {
@@ -1230,7 +1311,6 @@ footer {
     .amd-cursor { display: none !important; }
     .page-content { animation: none !important; }
     main.is-swapping {
-        opacity: 1 !important;
         filter: none !important;
     }
     *, *::before, *::after {
