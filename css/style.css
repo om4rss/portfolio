@@ -1127,6 +1127,51 @@ a.exp-org:hover {
     color: var(--ink-muted);
 }
 
+.exp-event {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.exp-event-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+}
+
+.exp-event-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.exp-event-date {
+    font-size: 13px;
+    color: var(--ink-muted);
+}
+
+.exp-event-photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.exp-event-frame {
+    aspect-ratio: 4 / 3;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.exp-event-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
 .stack-section {
     border-top: 1px solid var(--border);
     padding-top: 40px;
@@ -1395,6 +1440,10 @@ footer {
     }
 
     .certs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exp-event-photos {
         grid-template-columns: 1fr;
     }
 

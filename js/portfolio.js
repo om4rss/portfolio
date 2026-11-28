@@ -289,7 +289,7 @@
     const certCards = Array.from(root.querySelectorAll('.cert-card'));
     if (!filterBar || !certCards.length) return;
 
-    const TOPIC_ORDER = ['sysadmin', 'cyber', 'ai', 'dev', 'notion', 'lang'];
+    const TOPIC_ORDER = ['sysadmin', 'cyber', 'ai', 'dev', 'design', 'notion', 'lang'];
     function sortCertsByTopic() {
       if (!certGrid) return;
       certCards.sort((a, b) => {
@@ -407,7 +407,7 @@
       cursorRaf = null;
     };
 
-    const TEXT_SELECTOR = 'p, h1, h2, h3, li, span, .intro-label, .exp-year, .exp-org, .exp-title, .sidebar-meta, .tile-bottom, .page-sub, .cert-group-title, .cert-group-count, .section-heading, .project-eyebrow, .project-summary, .spec-label, .spec-value';
+    const TEXT_SELECTOR = 'p, h1, h2, h3, li, span, .intro-label, .exp-year, .exp-org, .exp-title, .exp-event-title, .exp-event-date, .sidebar-meta, .tile-bottom, .page-sub, .cert-group-title, .cert-group-count, .section-heading, .project-eyebrow, .project-summary, .spec-label, .spec-value';
 
     const isPointOverText = (el, x, y) => {
       if (!el || x < 0 || y < 0 || !document.createRange) return false;

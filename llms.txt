@@ -31,11 +31,12 @@ Omar Sherif (`om4rss`, `om4r`) is a Computer Science student based in Cairo, Egy
 - [Voice-Controlled ESP32 Robot](https://github.com/om4rss/esp32nexusr1): A 2WD robotic car built with an ESP32, L298N driver, and a Python server that processes voice commands using Gemini.
 - [Caffeine](https://github.com/om4rss/caffeine): A lightweight native C++ utility for Windows that prevents your computer from sleeping during long tasks or downloads.
 
-## Verified Certifications (21)
+## Verified Certifications (22)
 - **Microsoft**: Administer AD DS (Microsoft Applied Skills)
 - **Cisco Academy**: Computer Hardware Basics, Endpoint Security, Introduction to Cybersecurity, Introduction to IoT, Introduction to Modern AI, Networking Devices & Config, Operating Systems Basics
 - **Google**: Gemini Certified University Student, Google AI Professional Certificate, Introduction to Git and GitHub, Technical Support Fundamentals
 - **IBM**: Accelerating DL with GPUs, Docker Essentials, IT Fundamentals
+- **Figma**: Figma Summer Camp
 - **Notion Academy**: Notion Essentials, Notion Workflows, Notion Advanced, Notion AI
 - **HackerRank**: Python (Basic)
 - **EF SET**: EF SET 78/100 (C2 Proficient)

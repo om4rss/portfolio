@@ -17,7 +17,7 @@ Omar Sherif studies Computer Science at ACU, serves as a Notion Campus Leader an
 
 ---
 
-## Verified Certifications (21)
+## Verified Certifications (22)
 
 ### Microsoft
 - **Administer AD DS (Microsoft Applied Skills)**: https://om4r.pages.dev/certificate.html (PDF: https://om4r.pages.dev/ad_ds_certificate.pdf)
@@ -48,7 +48,8 @@ Omar Sherif studies Computer Science at ACU, serves as a Notion Campus Leader an
 - **Notion Advanced**: https://verify.skilljar.com/c/5a38h8bb583z
 - **Notion AI**: https://verify.skilljar.com/c/mnpiybjgn4hq
 
-### Coding & Languages
+### Design, Coding & Languages
+- **Figma Summer Camp**: https://credsverse.com/credentials/a3dd9ff7-2950-470a-b7a1-99cc2d9a3055?preview=1
 - **HackerRank Python (Basic)**: https://www.hackerrank.com/certificates/89f4c8e0456d
 - **EF SET 78/100 (C2 Proficient)**: https://cert.efset.org/en/FSfjU3
 
