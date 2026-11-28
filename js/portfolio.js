@@ -137,7 +137,8 @@
     }
 
     syncNavState = (targetPath) => {
-      const normTarget = normPath(targetPath);
+      const cleanTarget = normPath(targetPath);
+      const normTarget = cleanTarget.startsWith('/projects/') ? '/' : cleanTarget;
       navItems.forEach((link) => {
         const match = pathForLink(link) === normTarget;
         link.classList.toggle('active', match);
@@ -406,7 +407,7 @@
       cursorRaf = null;
     };
 
-    const TEXT_SELECTOR = 'p, h1, h2, h3, span, .intro-label, .exp-year, .exp-org, .exp-title, .sidebar-meta, .tile-bottom, .page-sub, .cert-group-title, .cert-group-count, .section-heading';
+    const TEXT_SELECTOR = 'p, h1, h2, h3, li, span, .intro-label, .exp-year, .exp-org, .exp-title, .sidebar-meta, .tile-bottom, .page-sub, .cert-group-title, .cert-group-count, .section-heading, .project-eyebrow, .project-summary, .spec-label, .spec-value';
 
     const isPointOverText = (el, x, y) => {
       if (!el || x < 0 || y < 0 || !document.createRange) return false;
@@ -687,7 +688,7 @@
   const mainEl = document.getElementById('main');
   const isPortfolioRoute = (pathname) => {
     const clean = (pathname || '/').replace(/\/+$/, '') || '/';
-    if (clean === '/') return true;
+    if (clean === '/' || /^\/projects\/[a-z0-9-]+(?:\.html)?$/i.test(clean)) return true;
     const seg = clean.slice(clean.lastIndexOf('/') + 1).toLowerCase();
     return (
       seg === 'index' ||

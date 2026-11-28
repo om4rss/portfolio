@@ -37,6 +37,36 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://om4r.pages.dev/projects/minimal-second-brain</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://om4r.pages.dev/projects/esp32-robot</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://om4r.pages.dev/projects/simple-habit-tracker</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://om4r.pages.dev/projects/caffeine</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://om4r.pages.dev/projects/academic-os</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://om4r.pages.dev/llms.txt</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
