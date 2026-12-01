@@ -5,10 +5,11 @@
 ## Overview
 Omar Sherif (`om4rss`, `om4r`) is a Computer Science student based in Cairo, Egypt. His main focus areas are Linux and Windows Active Directory administration, computer networking, endpoint security, C++ and Python utilities, and Notion templates.
 
-- Work: https://om4r.pages.dev/
-- Certificates: https://om4r.pages.dev/certificates.html
-- About & Skills: https://om4r.pages.dev/about.html
-- Pixel Edition: https://om4r.pages.dev/pixel.html
+- Home: https://om4r.pages.dev/
+- Projects: https://om4r.pages.dev/projects
+- Certificates: https://om4r.pages.dev/certificates
+- About & Skills: https://om4r.pages.dev/about
+- Pixel Edition: https://om4r.pages.dev/pixel
 - ARD Manifest: https://om4r.pages.dev/.well-known/ard.json
 - GitHub: https://github.com/om4rss
 - LinkedIn: https://www.linkedin.com/in/om4rs/

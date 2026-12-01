@@ -6,10 +6,11 @@
 - **Role**: Computer Science Student, Notion Campus Leader, AWS Student Builder Group Leader
 - **University**: Ahram Canadian University (ACU)
 - **Location**: Cairo, Egypt
-- **Work**: https://om4r.pages.dev/
-- **Certificates**: https://om4r.pages.dev/certificates.html
-- **About & Skills**: https://om4r.pages.dev/about.html
-- **Pixel Edition**: https://om4r.pages.dev/pixel.html
+- **Home**: https://om4r.pages.dev/
+- **Projects**: https://om4r.pages.dev/projects
+- **Certificates**: https://om4r.pages.dev/certificates
+- **About & Skills**: https://om4r.pages.dev/about
+- **Pixel Edition**: https://om4r.pages.dev/pixel
 - **ARD Manifest**: https://om4r.pages.dev/.well-known/ard.json
 - **Email**: omardoestech@gmail.com
 
