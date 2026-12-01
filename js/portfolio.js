@@ -23,7 +23,7 @@
   window.addEventListener('keydown', injectTracking, { once: true, passive: true });
   window.addEventListener('scroll', injectTracking, { once: true, passive: true });
 
-  // Theme controller (respects manual toggle across home/gallery/project)
+  // Unified Theme Controller (consistent dark default + light toggle across every page)
   const themeBtns = document.querySelectorAll('#theme-toggle-btn, .js-theme-toggle');
   if (themeBtns.length) {
     const primaryBtn = document.getElementById('theme-toggle-btn') || themeBtns[0];
@@ -44,8 +44,7 @@
       const attr = document.documentElement.getAttribute('data-theme');
       if (attr === 'dark' || attr === 'light') return attr;
       if (isPixel) return darkMql.matches ? 'dark' : 'light';
-      const pageMode = document.body.getAttribute('data-page') || 'home';
-      return pageMode === 'gallery' ? 'light' : 'dark';
+      return 'dark';
     };
 
     const syncThemeButtons = () => {
@@ -175,40 +174,32 @@
   });
   if (drawerWrap) syncDrawerState(window.location.pathname);
 
-  // Projects dot-filter table & horizontal scroll controls
-  function initProjectsHub(root = document) {
-    const dotBar = root.querySelector('.dot-filters');
-    const dotBtns = root.querySelectorAll('.dot-filter-btn');
-    const rows = Array.from(root.querySelectorAll('.index-row'));
-    if (dotBar && rows.length) {
-      dotBar.addEventListener('click', (e) => {
-        const btn = e.target.closest('.dot-filter-btn');
-        if (!btn || btn.classList.contains('active')) return;
+  // Projects Bento Grid category filter
+  function initBentoFilter(root = document) {
+    const bar = root.querySelector('.filter-bar[data-bento-filter]');
+    const cards = Array.from(root.querySelectorAll('.bento-card'));
+    if (!bar || !cards.length) return;
 
-        dotBtns.forEach((b) => {
-          b.classList.remove('active');
-          b.setAttribute('aria-pressed', 'false');
-        });
-        btn.classList.add('active');
-        btn.setAttribute('aria-pressed', 'true');
+    const btns = bar.querySelectorAll('.filter-btn');
+    bar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn || btn.classList.contains('active')) return;
 
-        const filter = btn.getAttribute('data-filter');
-        rows.forEach((row) => {
-          const tags = (row.getAttribute('data-tags') || '').split(',').map((t) => t.trim());
-          row.classList.toggle('hidden', filter !== 'all' && !tags.includes(filter));
-        });
+      btns.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
       });
-    }
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
 
-    const track = root.querySelector('.projects-track');
-    const prevBtn = root.querySelector('#projects-prev');
-    const nextBtn = root.querySelector('#projects-next');
-    if (track && prevBtn && nextBtn) {
-      prevBtn.addEventListener('click', () => track.scrollBy({ left: -370, behavior: 'smooth' }));
-      nextBtn.addEventListener('click', () => track.scrollBy({ left: 370, behavior: 'smooth' }));
-    }
+      const filter = btn.getAttribute('data-filter');
+      cards.forEach((card) => {
+        const tags = (card.getAttribute('data-tags') || '').split(',').map((t) => t.trim());
+        card.classList.toggle('hidden', filter !== 'all' && !tags.includes(filter));
+      });
+    });
   }
-  initProjectsHub(document);
+  initBentoFilter(document);
 
   // Certificates topic filters
   function initCertFilters(root = document) {
@@ -295,7 +286,6 @@
       if (btn.dataset.copyBound === '1') return;
       btn.dataset.copyBound = '1';
       const defaultText = btn.textContent;
-      const defaultCursor = btn.getAttribute('data-cursor') || 'Copy email';
       let timer = null;
 
       btn.addEventListener('click', async () => {
@@ -311,39 +301,30 @@
         }
 
         btn.textContent = btn.id === 'home-copy-email' ? 'Copied omardoestech@gmail.com' : 'Copied email';
-        btn.setAttribute('data-cursor', 'Copied!');
-        if (typeof window.refreshCursorLabel === 'function') window.refreshCursorLabel(btn);
         if (statusEl) statusEl.textContent = `Copied ${emailAddress} to clipboard.`;
 
         if (timer) clearTimeout(timer);
         timer = setTimeout(() => {
           btn.textContent = defaultText;
-          btn.setAttribute('data-cursor', defaultCursor);
-          if (typeof window.refreshCursorLabel === 'function') window.refreshCursorLabel(btn);
         }, 1600);
       });
     });
   }
   initCopyEmail(document);
 
-  // Context-aware AMD Red cursor
+  // Interactive Washed-Out White Circle Cursor (turns red on clickable hover, no tooltips)
   const cursorEl = document.getElementById('amd-cursor');
-  const cursorLabelEl = cursorEl ? cursorEl.querySelector('.amd-cursor-label') : null;
   if (
     cursorEl &&
-    cursorLabelEl &&
     window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   ) {
     let targetX = -100;
     let targetY = -100;
     let cursorRaf = null;
-    let lastLabel = '';
-    let forceFlipped = false;
 
     const renderCursor = () => {
       cursorEl.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
-      cursorEl.classList.toggle('is-flipped', forceFlipped || targetX > window.innerWidth - 170);
       cursorRaf = null;
     };
 
@@ -371,37 +352,9 @@
 
     const updateCursorState = (target, x = targetX, y = targetY) => {
       if (!target || !target.closest) {
-        forceFlipped = false;
-        cursorEl.classList.remove('is-labeled', 'is-hover', 'is-text');
-        cursorEl.classList.toggle('is-flipped', x > window.innerWidth - 170);
-        if (lastLabel) {
-          lastLabel = '';
-          cursorLabelEl.textContent = '';
-        }
-        return;
-      }
-
-      const labeled = target.closest('[data-cursor]');
-      if (labeled) {
-        const nextLabel = labeled.getAttribute('data-cursor') || '';
-        forceFlipped = labeled.getAttribute('data-cursor-side') === 'left';
-        cursorEl.classList.add('is-labeled');
         cursorEl.classList.remove('is-hover', 'is-text');
-        cursorEl.classList.toggle('is-flipped', forceFlipped || x > window.innerWidth - 170);
-        if (nextLabel !== lastLabel) {
-          lastLabel = nextLabel;
-          cursorLabelEl.textContent = nextLabel;
-        }
         return;
       }
-
-      forceFlipped = false;
-      cursorEl.classList.toggle('is-flipped', x > window.innerWidth - 170);
-      if (lastLabel) {
-        lastLabel = '';
-        cursorLabelEl.textContent = '';
-      }
-      cursorEl.classList.remove('is-labeled');
 
       const clickable = target.closest('a, button, [role="button"], [role="link"], .skill-tag');
       if (clickable) {
@@ -436,19 +389,11 @@
     window.addEventListener('pointerup', () => cursorEl.classList.remove('is-pressed'), { passive: true });
 
     document.addEventListener('pointerleave', () => {
-      cursorEl.classList.remove('is-visible', 'is-labeled', 'is-hover', 'is-text', 'is-pressed');
-      lastLabel = '';
-      cursorLabelEl.textContent = '';
+      cursorEl.classList.remove('is-visible', 'is-hover', 'is-text', 'is-pressed');
     });
-
-    window.refreshCursorLabel = (el) => {
-      const hoverEl =
-        el || (targetX >= 0 && targetY >= 0 ? document.elementFromPoint(targetX, targetY) : null);
-      updateCursorState(hoverEl, targetX, targetY);
-    };
   }
 
-  // Snappy Blur-Effect SPA Router (zero blank screen, zero curtain)
+  // Snappy Blur-Effect SPA Router (zero blank screen)
   const mainEl = document.querySelector('main#main');
   if (mainEl && window.history && window.history.pushState && window.fetch && window.DOMParser) {
     const descMeta = document.querySelector('meta[name="description"]');
@@ -468,26 +413,24 @@
       title: document.title,
       description: descMeta ? descMeta.getAttribute('content') || '' : '',
       canonical: canonLink ? canonLink.getAttribute('href') || '' : '',
-      pageMode: document.body.getAttribute('data-page') || 'home',
       mainHtml: mainEl.innerHTML,
     });
+
+    const parseHtmlDoc = (html) => {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const parsedMain = doc.querySelector('main#main');
+      return parsedMain ? { doc, parsedMain } : null;
+    };
 
     const fetchPageData = (url) => {
       const key = normPath(url.pathname);
       if (pageCache.has(key)) return Promise.resolve(pageCache.get(key));
       if (inflightFetches.has(key)) return inflightFetches.get(key);
 
-      const parseHtmlDoc = (html) => {
-        const doc = new DOMParser().parseFromString(html, 'text/html');
-        const parsedMain = doc.querySelector('main#main');
-        return parsedMain ? { doc, parsedMain } : null;
-      };
-
       const loadHtml = async () => {
         const res = await fetch(url.href, { credentials: 'same-origin' });
         if (res.ok) {
-          const text = await res.text();
-          const parsed = parseHtmlDoc(text);
+          const parsed = parseHtmlDoc(await res.text());
           if (parsed) return parsed;
         }
         if (key !== '/' && !url.pathname.endsWith('.html')) {
@@ -508,7 +451,6 @@
             title: doc.title,
             description: dMeta ? dMeta.getAttribute('content') || '' : '',
             canonical: cLink ? cLink.getAttribute('href') || '' : '',
-            pageMode: doc.body ? doc.body.getAttribute('data-page') || 'gallery' : 'gallery',
             mainHtml: parsedMain.innerHTML,
           };
           pageCache.set(key, data);
@@ -560,7 +502,6 @@
       const token = ++navToken;
       setDrawerOpen(false);
       syncDrawerState(targetPath);
-      if (typeof window.refreshCursorLabel === 'function') window.refreshCursorLabel(null);
 
       const reduceMotion =
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -580,7 +521,6 @@
         return;
       }
 
-      document.body.setAttribute('data-page', pageData.pageMode);
       mainEl.innerHTML = pageData.mainHtml;
       currentRoutePath = targetPath;
 
@@ -592,11 +532,10 @@
       if (push) history.pushState({ path: targetPath }, '', `${url.origin}${targetPath}`);
 
       window.scrollTo({ top: 0, behavior: 'instant' });
-      initProjectsHub(mainEl);
+      initBentoFilter(mainEl);
       initCertFilters(mainEl);
       initCopyEmail(mainEl);
 
-      if (typeof window.refreshCursorLabel === 'function') window.refreshCursorLabel();
       if (typeof window.gtag === 'function') window.gtag('event', 'page_view', { page_path: targetPath });
 
       requestAnimationFrame(() => mainEl.classList.remove('is-swapping'));
