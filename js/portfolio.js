@@ -23,7 +23,7 @@
   window.addEventListener('keydown', injectTracking, { once: true, passive: true });
   window.addEventListener('scroll', injectTracking, { once: true, passive: true });
 
-  // Unified Theme Controller (consistent dark default + light toggle across every page)
+  // Unified Theme Controller
   const themeBtns = document.querySelectorAll('#theme-toggle-btn, .js-theme-toggle');
   if (themeBtns.length) {
     const primaryBtn = document.getElementById('theme-toggle-btn') || themeBtns[0];
@@ -113,7 +113,7 @@
     window.setInterval(updateRailTime, 1000);
   }
 
-  // Crimson navigation drawer (current route = bright white, others muted)
+  // Navigation Drawer
   const drawerWrap = document.getElementById('drawer-wrap');
   const drawerBackdrop = drawerWrap ? drawerWrap.querySelector('.drawer-backdrop') : null;
   const menuBtn = document.getElementById('menu-btn');
@@ -173,33 +173,6 @@
     }
   });
   if (drawerWrap) syncDrawerState(window.location.pathname);
-
-  // Projects Bento Grid category filter
-  function initBentoFilter(root = document) {
-    const bar = root.querySelector('.filter-bar[data-bento-filter]');
-    const cards = Array.from(root.querySelectorAll('.bento-card'));
-    if (!bar || !cards.length) return;
-
-    const btns = bar.querySelectorAll('.filter-btn');
-    bar.addEventListener('click', (e) => {
-      const btn = e.target.closest('.filter-btn');
-      if (!btn || btn.classList.contains('active')) return;
-
-      btns.forEach((b) => {
-        b.classList.remove('active');
-        b.setAttribute('aria-pressed', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-pressed', 'true');
-
-      const filter = btn.getAttribute('data-filter');
-      cards.forEach((card) => {
-        const tags = (card.getAttribute('data-tags') || '').split(',').map((t) => t.trim());
-        card.classList.toggle('hidden', filter !== 'all' && !tags.includes(filter));
-      });
-    });
-  }
-  initBentoFilter(document);
 
   // Certificates topic filters
   function initCertFilters(root = document) {
@@ -276,7 +249,7 @@
   }
   initCertFilters(document);
 
-  // Copy email helper
+  // Copy email helper ("Copied email" confirmation everywhere including Home)
   function initCopyEmail(root = document) {
     const btns = root.querySelectorAll('#copy-email-btn, #home-copy-email, .js-copy-email');
     const statusEl = document.getElementById('copy-status');
@@ -300,77 +273,75 @@
           return;
         }
 
-        btn.textContent = btn.id === 'home-copy-email' ? 'Copied omardoestech@gmail.com' : 'Copied email';
+        btn.textContent = 'Copied email';
         if (statusEl) statusEl.textContent = `Copied ${emailAddress} to clipboard.`;
 
         if (timer) clearTimeout(timer);
         timer = setTimeout(() => {
           btn.textContent = defaultText;
-        }, 1600);
+        }, 1800);
       });
     });
   }
   initCopyEmail(document);
 
-  // Interactive Washed-Out White Circle Cursor (turns red on clickable hover, no tooltips)
+  // Split Half-White / Half-Red Circle Cursor (exact geometric overlap clip-path)
   const cursorEl = document.getElementById('amd-cursor');
+  const cursorAccentEl = cursorEl ? cursorEl.querySelector('.cursor-accent') : null;
   if (
     cursorEl &&
+    cursorAccentEl &&
     window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   ) {
+    const R = 9;
+    const CLICKABLE_SEL = 'a, button, [role="button"], [role="link"], .skill-tag';
     let targetX = -100;
     let targetY = -100;
     let cursorRaf = null;
 
-    const renderCursor = () => {
-      cursorEl.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
-      cursorRaf = null;
-    };
-
-    const TEXT_SELECTOR = 'p, h1, h2, h3, li, .exp-year, .exp-org, .exp-title, .exp-event-title, .exp-event-date, .project-eyebrow, .project-summary, .spec-label, .spec-value';
-
-    const isPointOverText = (el, x, y) => {
-      if (!el || x < 0 || y < 0 || !document.createRange) return false;
-      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
-      const range = document.createRange();
-      let node;
-      while ((node = walker.nextNode())) {
-        if (!node.nodeValue || !node.nodeValue.trim()) continue;
-        range.selectNodeContents(node);
-        const rects = range.getClientRects();
-        for (let i = 0; i < rects.length; i++) {
-          const r = rects[i];
-          if (r.width <= 0 || r.height <= 0) continue;
-          if (x >= r.left - 2 && x <= r.right + 2 && y >= r.top - 1 && y <= r.bottom + 1) {
-            return true;
-          }
+    const findIntersectingClickable = (cx, cy) => {
+      const samplePts = [
+        [cx, cy],
+        [cx - R, cy],
+        [cx + R, cy],
+        [cx, cy - R],
+        [cx, cy + R],
+      ];
+      for (let i = 0; i < samplePts.length; i++) {
+        const stack = document.elementsFromPoint(samplePts[i][0], samplePts[i][1]);
+        for (let j = 0; j < stack.length; j++) {
+          const hit = stack[j].closest && stack[j].closest(CLICKABLE_SEL);
+          if (hit) return hit;
         }
       }
-      return false;
+      return null;
     };
 
-    const updateCursorState = (target, x = targetX, y = targetY) => {
-      if (!target || !target.closest) {
-        cursorEl.classList.remove('is-hover', 'is-text');
-        return;
-      }
+    const renderCursor = () => {
+      cursorRaf = null;
+      cursorEl.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
 
-      const clickable = target.closest('a, button, [role="button"], [role="link"], .skill-tag');
+      const clickable = targetX >= 0 && targetY >= 0 ? findIntersectingClickable(targetX, targetY) : null;
       if (clickable) {
-        cursorEl.classList.add('is-hover');
-        cursorEl.classList.remove('is-text');
-        return;
+        const rect = clickable.getBoundingClientRect();
+        const top = Math.max(0, rect.top - (targetY - R));
+        const right = Math.max(0, (targetX + R) - rect.right);
+        const bottom = Math.max(0, (targetY + R) - rect.bottom);
+        const left = Math.max(0, rect.left - (targetX - R));
+
+        if (top + bottom < 2 * R && left + right < 2 * R) {
+          cursorAccentEl.style.clipPath = `inset(${top.toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(1)}px ${left.toFixed(1)}px)`;
+          cursorAccentEl.style.opacity = '1';
+          return;
+        }
       }
 
-      const textEl = target.closest(TEXT_SELECTOR);
-      if (textEl && !textEl.closest('a, button, [role="link"]') && isPointOverText(textEl, x, y)) {
-        cursorEl.classList.add('is-text');
-        cursorEl.classList.remove('is-hover');
-        return;
-      }
+      cursorAccentEl.style.opacity = '0';
+    };
 
-      cursorEl.classList.remove('is-hover', 'is-text');
+    const scheduleRender = () => {
+      if (!cursorRaf) cursorRaf = requestAnimationFrame(renderCursor);
     };
 
     const handleMove = (e) => {
@@ -380,18 +351,21 @@
         cursorEl.classList.add('is-visible');
         document.documentElement.classList.add('has-custom-cursor');
       }
-      updateCursorState(e.target, e.clientX, e.clientY);
-      if (!cursorRaf) cursorRaf = requestAnimationFrame(renderCursor);
+      scheduleRender();
     };
 
     window.addEventListener('pointermove', handleMove, { passive: true });
     window.addEventListener('mousemove', handleMove, { passive: true });
+    window.addEventListener('scroll', () => {
+      if (cursorEl.classList.contains('is-visible')) scheduleRender();
+    }, { passive: true });
 
     window.addEventListener('pointerdown', () => cursorEl.classList.add('is-pressed'), { passive: true });
     window.addEventListener('pointerup', () => cursorEl.classList.remove('is-pressed'), { passive: true });
 
     document.addEventListener('pointerleave', () => {
-      cursorEl.classList.remove('is-visible', 'is-hover', 'is-text', 'is-pressed');
+      cursorEl.classList.remove('is-visible', 'is-pressed');
+      cursorAccentEl.style.opacity = '0';
       document.documentElement.classList.remove('has-custom-cursor');
     });
   }
@@ -512,7 +486,7 @@
       let blurOut = Promise.resolve();
       if (!reduceMotion) {
         mainEl.classList.add('is-swapping');
-        blurOut = waitMs(135);
+        blurOut = waitMs(120);
       }
 
       const [pageData] = await Promise.all([fetchPageData(url), blurOut]);
@@ -535,7 +509,6 @@
       if (push) history.pushState({ path: targetPath }, '', `${url.origin}${targetPath}`);
 
       window.scrollTo({ top: 0, behavior: 'instant' });
-      initBentoFilter(mainEl);
       initCertFilters(mainEl);
       initCopyEmail(mainEl);
 
