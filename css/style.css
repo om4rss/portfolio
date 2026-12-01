@@ -79,7 +79,10 @@ html {
 ::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
 
 @media (hover: hover) and (pointer: fine) {
-    html, body, *, *::before, *::after { cursor: none !important; }
+    html.has-custom-cursor,
+    html.has-custom-cursor *,
+    html.has-custom-cursor *::before,
+    html.has-custom-cursor *::after { cursor: none !important; }
 }
 
 body {
@@ -144,11 +147,11 @@ button {
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 9999;
+    z-index: 99999;
     pointer-events: none;
     opacity: 0;
     transform: translate3d(-100px, -100px, 0);
-    transition: opacity 0.14s ease-out;
+    transition: opacity 0.12s ease-out;
     will-change: transform;
 }
 .amd-cursor.is-visible { opacity: 1; }
@@ -163,15 +166,23 @@ button {
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: var(--cursor-idle);
+    background: rgba(255, 255, 255, 0.55);
+    border: 1.5px solid rgba(255, 255, 255, 0.88);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
     display: block;
     transform: translate(-7px, -7px);
-    transition: width 0.16s var(--ease), height 0.16s var(--ease), transform 0.16s var(--ease), background-color 0.14s ease, border-radius 0.14s ease;
+    transition: width 0.16s var(--ease), height 0.16s var(--ease), transform 0.16s var(--ease), background-color 0.14s ease, border-color 0.14s ease, border-radius 0.14s ease;
+}
+:root[data-theme="light"] .amd-cursor-dot {
+    background: rgba(9, 9, 13, 0.35);
+    border-color: rgba(9, 9, 13, 0.72);
+    box-shadow: none;
 }
 .amd-cursor.is-hover .amd-cursor-dot {
     width: 18px;
     height: 18px;
     background: var(--accent);
+    border-color: var(--accent);
     transform: translate(-9px, -9px);
 }
 .amd-cursor.is-text .amd-cursor-dot {
@@ -179,6 +190,8 @@ button {
     height: 18px;
     border-radius: 1px;
     background: var(--cursor-idle);
+    border: 0;
+    box-shadow: none;
     transform: translate(-1px, -9px);
 }
 
@@ -677,19 +690,18 @@ main.is-swapping {
 .cat-notion { background: #ED1C24; }
 .cat-windows { background: #1F6FEB; }
 
-/* Projects Bento Grid (Zero horizontal scrolling, inspired by Notion for Developers) */
+/* Projects Grid (Consistent 2 columns, no arrow/date clutter) */
 .bento-grid {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
 }
 
 .bento-card {
-    grid-column: span 6;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 18px;
+    gap: 16px;
     padding: 20px;
     border-radius: 10px;
     border: 1px solid var(--border);
@@ -697,8 +709,6 @@ main.is-swapping {
     text-align: left;
     transition: transform 0.2s var(--ease), border-color 0.16s ease, background-color 0.16s ease;
 }
-.bento-card.is-wide { grid-column: span 7; }
-.bento-card.is-compact { grid-column: span 5; }
 .bento-card.hidden { display: none; }
 .bento-card:hover {
     transform: scale(1.015);
@@ -800,26 +810,8 @@ main.is-swapping {
     color: var(--ink-secondary);
     font-weight: 500;
 }
-.bento-arrow {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: 1px solid var(--border-strong);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 13px;
-    color: var(--ink-secondary);
-    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-}
-.bento-card:hover .bento-arrow {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #FFFFFF;
-}
 
-/* Certificates Grid */
+/* Certificates Grid (Single seamless card, no nested card or red dot) */
 .certs-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -829,8 +821,9 @@ main.is-swapping {
     text-align: left;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 16px;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 20px;
     border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--surface);
@@ -843,27 +836,24 @@ main.is-swapping {
 }
 .cert-card.hidden { display: none; }
 .cert-card.filtering-out, .cert-card.filtering-in { opacity: 0; }
-.cert-tile {
+.cert-head {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     justify-content: space-between;
-    gap: 18px;
-    padding: 14px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    min-height: 118px;
+    gap: 10px;
 }
-.cert-tile-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .cert-company-logo { height: 20px; display: inline-flex; align-items: center; color: var(--ink); }
 .cert-company-logo img { height: 18px; width: auto; display: block; }
 .cert-cat { font-size: 11px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-.cert-tile-center { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.cert-subject-icon { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-secondary); }
-.cert-subject-icon img { width: 24px; height: 24px; object-fit: contain; }
-.cert-meta-caption { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink-muted); }
-.cert-card h3 { font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--ink); }
-.cert-issuer { font-size: 13px; color: var(--ink-muted); }
+.cert-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+.cert-subject-icon { width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-secondary); }
+.cert-subject-icon svg, .cert-subject-icon img { width: 20px; height: 20px; object-fit: contain; display: block; }
+.cert-card h3 { font-size: 15.5px; font-weight: 600; line-height: 1.35; color: var(--ink); margin-bottom: 3px; }
+.cert-issuer { font-size: 13px; color: var(--ink-muted); display: block; }
 
 /* About Page */
 .about-lead { max-width: 700px; margin-bottom: 40px; }
@@ -1011,7 +1001,7 @@ main.is-swapping {
     .home-stage { padding: 88px 20px 36px; justify-content: center; }
     .home-title { font-size: clamp(2.3rem, 10.5vw, 3.6rem); }
     .page-wrap, .project-stage { padding: 88px 20px 44px; }
-    .bento-card, .bento-card.is-wide, .bento-card.is-compact { grid-column: span 12; }
+    .bento-grid { grid-template-columns: 1fr; }
     .certs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .stack-groups, .project-specs { grid-template-columns: 1fr; }
 }

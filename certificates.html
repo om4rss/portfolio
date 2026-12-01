@@ -15,7 +15,7 @@
   <meta name="theme-color" content="#09090D" />
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <script>try{var t=localStorage.getItem('om4r-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-  <style id="app-styles">@font-face{font-family:'Inter';font-style:normal;font-weight:400 900;font-display:optional;src:url('/fonts/inter-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}:root{--bg:#09090D;--surface:#111117;--surface-hover:#171720;--surface-glass:rgba(17,17,23,0.82);--border:rgba(255,255,255,0.09);--border-strong:rgba(255,255,255,0.22);--ink:#FFFFFF;--ink-secondary:#A1A1AA;--ink-muted:#71717A;--accent:#ED1C24;--accent-deep:#C81024;--accent-text:#FF4D54;--tag-bg:rgba(237,28,36,0.13);--tag-border:rgba(237,28,36,0.36);--rail-bg:rgba(12,12,18,0.86);--rail-ink:#FFFFFF;--rail-border:rgba(255,255,255,0.09);--menu-bg:#FFFFFF;--menu-ink:#09090D;--cursor-idle:rgba(255,255,255,0.68);--font-sans:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--ease:cubic-bezier(0.22,1,0.36,1);color-scheme:dark;}:root[data-theme="light"]{--bg:#FAFAFC;--surface:#FFFFFF;--surface-hover:#F2F2F7;--surface-glass:rgba(255,255,255,0.88);--border:rgba(9,9,13,0.1);--border-strong:rgba(9,9,13,0.22);--ink:#09090D;--ink-secondary:#3F3F46;--ink-muted:#52525B;--accent:#ED1C24;--accent-deep:#C81024;--accent-text:#C8141B;--tag-bg:rgba(200,16,36,0.08);--tag-border:rgba(200,16,36,0.26);--rail-bg:rgba(255,255,255,0.88);--rail-ink:#09090D;--rail-border:rgba(9,9,13,0.1);--menu-bg:#09090D;--menu-ink:#FFFFFF;--cursor-idle:rgba(9,9,13,0.45);color-scheme:light;}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}html{background:var(--bg);color:var(--ink);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth;overflow-y:scroll;}::-webkit-scrollbar{width:8px;height:8px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:4px;}::-webkit-scrollbar-thumb:hover{background:var(--ink-muted);}@media (hover:hover) and (pointer:fine){html,body,*,*::before,*::after{cursor:none !important;}}body{min-height:100vh;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;padding-left:64px;overflow-x:hidden;transition:background-color 0.2s ease,color 0.2s ease;}::selection{background:var(--accent);color:#FFFFFF;}a,button{font-family:inherit;color:inherit;text-decoration:none;}button{background:none;border:0;}:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px;}.skip-link{position:fixed;top:-100px;left:80px;z-index:9500;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:6px;font-size:13px;font-weight:700;}.skip-link:focus{top:16px;}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}.arabic-text{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;}.amd-cursor{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;opacity:0;transform:translate3d(-100px,-100px,0);transition:opacity 0.14s ease-out;will-change:transform;}.amd-cursor.is-visible{opacity:1;}.amd-cursor-inner{display:flex;align-items:center;justify-content:center;transition:transform 0.12s var(--ease);}.amd-cursor.is-pressed .amd-cursor-inner{transform:scale(0.75);}.amd-cursor-dot{width:14px;height:14px;border-radius:50%;background:var(--cursor-idle);display:block;transform:translate(-7px,-7px);transition:width 0.16s var(--ease),height 0.16s var(--ease),transform 0.16s var(--ease),background-color 0.14s ease,border-radius 0.14s ease;}.amd-cursor.is-hover .amd-cursor-dot{width:18px;height:18px;background:var(--accent);transform:translate(-9px,-9px);}.amd-cursor.is-text .amd-cursor-dot{width:2px;height:18px;border-radius:1px;background:var(--cursor-idle);transform:translate(-1px,-9px);}.left-rail{position:fixed;top:0;left:0;bottom:0;width:64px;z-index:700;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0;background:var(--rail-bg);color:var(--rail-ink);border-right:1px solid var(--rail-border);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background-color 0.2s ease,color 0.2s ease,border-color 0.2s ease;}.rail-tc{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:600;letter-spacing:0.08em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-muted);}.rail-bars{display:flex;flex-direction:column;gap:5px;align-items:center;}.rail-bars span{display:block;height:2px;background:var(--ink-muted);transform-origin:center;animation:railPulse 1.9s ease-in-out infinite alternate;}.rail-bars span:nth-child(1){width:10px;animation-delay:0s;}.rail-bars span:nth-child(2){width:18px;animation-delay:-0.3s;}.rail-bars span:nth-child(3){width:13px;animation-delay:-0.6s;}.rail-bars span:nth-child(4){width:21px;animation-delay:-0.9s;}.rail-bars span:nth-child(5){width:12px;animation-delay:-1.2s;}.rail-bars span:nth-child(6){width:17px;animation-delay:-1.5s;}@keyframes railPulse{0%{transform:scaleX(0.55);opacity:0.5;}100%{transform:scaleX(1.05);opacity:0.95;}}.rail-badge{width:38px;height:58px;border:1px solid var(--border-strong);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:0.05em;writing-mode:vertical-rl;transform:rotate(180deg);color:var(--ink);transition:transform 0.2s var(--ease),border-color 0.16s ease;}.rail-badge:hover{transform:rotate(180deg) scale(1.06);border-color:var(--accent);}.topbar{position:fixed;top:0;left:64px;right:0;z-index:650;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:none;}.topbar > *{pointer-events:auto;}.mobile-brand{display:none;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:14px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);}.red-square{width:7px;height:7px;background:var(--accent);display:inline-block;flex-shrink:0;}.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px;}.ayah-link{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink-secondary);font-size:13px;transition:color 0.16s ease,border-color 0.16s ease,transform 0.2s var(--ease);}.ayah-link:hover{color:var(--ink);border-color:var(--border-strong);transform:scale(1.03);}.ayah-ref{font-size:11px;font-variant-numeric:tabular-nums;color:var(--ink-muted);}.theme-btn{width:38px;height:38px;border-radius:999px;border:1px solid var(--border);background:var(--surface-glass);color:var(--ink);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:inline-flex;align-items:center;justify-content:center;transition:border-color 0.16s ease,transform 0.2s var(--ease);}.theme-btn:hover{border-color:var(--border-strong);transform:scale(1.06);}.icon-sun{display:block;}.icon-moon{display:none;}:root[data-theme="light"] .icon-sun{display:none;}:root[data-theme="light"] .icon-moon{display:block;}.menu-pill{display:inline-flex;align-items:center;gap:9px;height:38px;padding:4px 15px 4px 4px;border-radius:999px;border:1px solid var(--border);background:var(--menu-bg);color:var(--menu-ink);font-size:14px;font-weight:700;letter-spacing:-0.015em;transition:transform 0.2s var(--ease);}.menu-pill:hover{transform:scale(1.03);}.menu-pill-icon{width:28px;height:28px;border-radius:50%;background:var(--accent-deep);color:#FFFFFF;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3.5px;flex-shrink:0;}.menu-pill-icon span{display:block;width:12px;height:1.8px;background:currentColor;}.drawer-wrap{position:fixed;inset:0;z-index:8000;pointer-events:none;visibility:hidden;transition:visibility 0s linear 0.3s;}.drawer-wrap.is-open{pointer-events:auto;visibility:visible;transition:visibility 0s;}.drawer-backdrop{position:absolute;inset:0;background:rgba(1,1,9,0.56);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity 0.25s ease;}.drawer-wrap.is-open .drawer-backdrop{opacity:1;}.drawer-panel{position:absolute;top:20px;right:20px;bottom:20px;width:min(440px,calc(100vw - 40px));background:#C81024;color:#FFFFFF;border-radius:10px;padding:28px 36px 32px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;transform:translate3d(calc(100% + 40px),0,0);transition:transform 0.35s var(--ease);}.drawer-wrap.is-open .drawer-panel{transform:translate3d(0,0,0);}.drawer-top{display:flex;align-items:center;justify-content:flex-end;}.drawer-close{display:inline-flex;align-items:center;gap:10px;height:38px;padding:4px 4px 4px 14px;border-radius:999px;background:#FFFFFF;color:#09090D;font-size:13.5px;font-weight:700;transition:transform 0.2s var(--ease);}.drawer-close:hover{transform:scale(1.03);}.drawer-close-icon{width:28px;height:28px;border-radius:50%;background:#C81024;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1;}.drawer-nav{display:flex;flex-direction:column;margin:16px 0;}.drawer-nav-item{border-bottom:1px solid rgba(255,255,255,0.16);}.drawer-nav-item:first-child{border-top:1px solid rgba(255,255,255,0.16);}.drawer-link{width:100%;padding:15px 0;text-align:left;color:rgba(255,255,255,0.45);font-size:clamp(2.1rem,3.8vw,3.2rem);font-weight:800;line-height:0.96;letter-spacing:-0.03em;display:block;transform-origin:left center;transition:color 0.16s ease,transform 0.22s var(--ease);}.drawer-link.active{color:#FFFFFF;}.drawer-link:hover{color:#FFFFFF;transform:scale(1.03);}.drawer-socials{display:flex;flex-wrap:wrap;gap:8px 18px;}.drawer-social{padding:6px 0;color:rgba(255,255,255,0.78);font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:5px;transition:color 0.16s ease,transform 0.2s var(--ease);}.drawer-social:hover{color:#FFFFFF;transform:scale(1.04);}main{transition:opacity 0.14s ease-out,filter 0.14s ease-out;}main.is-swapping{opacity:0.12;filter:blur(10px);}.page-wrap{max-width:1120px;margin:0 auto;padding:116px 40px 64px;}.home-stage{min-height:100dvh;max-width:1120px;margin:0 auto;padding:116px 40px 44px;display:flex;flex-direction:column;justify-content:flex-end;}.home-title{font-size:clamp(2.9rem,6.4vw,5.8rem);font-weight:800;line-height:0.96;letter-spacing:-0.035em;color:var(--ink);max-width:1000px;}.home-line{display:block;}.hl-underline{position:relative;display:inline-block;}.hl-stroke{position:absolute;left:-1%;right:-1%;bottom:-0.08em;width:102%;height:0.16em;color:var(--accent);pointer-events:none;clip-path:inset(0 100% 0 0);animation:strokeDraw 0.7s var(--ease) 0.2s forwards;}@keyframes strokeDraw{to{clip-path:inset(0 0 0 0);}}.home-bottom-row{margin-top:36px;padding-top:24px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;}.home-roles{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;font-weight:500;color:var(--ink-secondary);}.home-cta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}.home-email-btn{font-size:14.5px;font-weight:600;color:var(--ink);padding:9px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);transition:transform 0.2s var(--ease),border-color 0.16s ease,background-color 0.16s ease;}.home-email-btn:hover{transform:scale(1.03);border-color:var(--border-strong);background:var(--surface-hover);}.home-work-btn{font-size:14.5px;font-weight:700;color:#FFFFFF;padding:9px 16px;border-radius:8px;background:var(--accent-deep);transition:transform 0.2s var(--ease),background-color 0.16s ease;}.home-work-btn:hover{transform:scale(1.03);background:var(--accent);}.page-header{margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid var(--border);}.page-display{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:800;line-height:1.04;letter-spacing:-0.03em;color:var(--ink);}.page-lead{margin-top:10px;font-size:16px;color:var(--ink-secondary);max-width:640px;}.filter-bar,.cert-filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;}.filter-btn{padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:transparent;font-size:13.5px;font-weight:500;color:var(--ink-muted);display:inline-flex;align-items:center;gap:8px;transition:color 0.16s ease,border-color 0.16s ease,background-color 0.16s ease,transform 0.18s var(--ease);}.filter-btn:hover{color:var(--ink-secondary);border-color:var(--border-strong);transform:scale(1.03);}.filter-btn.active{color:var(--ink);font-weight:600;background:var(--surface);border-color:var(--border-strong);}.cat-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0;}.cat-systems{background:#2EA043;}.cat-hardware{background:#8957E5;}.cat-notion{background:#ED1C24;}.cat-windows{background:#1F6FEB;}.bento-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;}.bento-card{grid-column:span 6;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:20px;border-radius:10px;border:1px solid var(--border);background:var(--surface);text-align:left;transition:transform 0.2s var(--ease),border-color 0.16s ease,background-color 0.16s ease;}.bento-card.is-wide{grid-column:span 7;}.bento-card.is-compact{grid-column:span 5;}.bento-card.hidden{display:none;}.bento-card:hover{transform:scale(1.015);border-color:var(--border-strong);background:var(--surface-hover);}.bento-media{width:100%;height:196px;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;}.bento-media img{width:100%;height:100%;object-fit:cover;display:block;}.bento-diagram{width:100%;height:100%;padding:16px;display:flex;flex-direction:column;justify-content:space-between;}.bento-diagram-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;font-weight:600;color:var(--ink-muted);}.bento-nodes{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}.bento-node{padding:6px 11px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;}.bento-line{width:14px;height:1px;background:var(--border-strong);}.bento-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px;}.bento-title{font-size:17px;font-weight:700;letter-spacing:-0.015em;color:var(--ink);}.bento-desc{font-size:14px;color:var(--ink-secondary);line-height:1.55;margin-bottom:14px;}.bento-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--ink-muted);}.bento-tag{display:inline-flex;align-items:center;gap:6px;color:var(--ink-secondary);font-weight:500;}.bento-arrow{width:30px;height:30px;border-radius:50%;border:1px solid var(--border-strong);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;color:var(--ink-secondary);transition:background-color 0.16s ease,border-color 0.16s ease,color 0.16s ease;}.bento-card:hover .bento-arrow{background:var(--accent);border-color:var(--accent);color:#FFFFFF;}.certs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}.cert-card{text-align:left;display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:10px;border:1px solid var(--border);background:var(--surface);transition:transform 0.2s var(--ease),border-color 0.16s ease,background-color 0.16s ease,opacity 0.16s ease;}.cert-card:hover{transform:scale(1.02);border-color:var(--border-strong);background:var(--surface-hover);}.cert-card.hidden{display:none;}.cert-card.filtering-out,.cert-card.filtering-in{opacity:0;}.cert-tile{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:14px;border-radius:8px;border:1px solid var(--border);background:var(--bg);min-height:118px;}.cert-tile-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}.cert-company-logo{height:20px;display:inline-flex;align-items:center;color:var(--ink);}.cert-company-logo img{height:18px;width:auto;display:block;}.cert-cat{font-size:11px;font-weight:600;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.04em;}.cert-tile-center{display:flex;align-items:center;justify-content:space-between;gap:10px;}.cert-subject-icon{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-secondary);}.cert-subject-icon img{width:24px;height:24px;object-fit:contain;}.cert-meta-caption{font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink-muted);}.cert-card h3{font-size:15px;font-weight:600;line-height:1.35;color:var(--ink);}.cert-issuer{font-size:13px;color:var(--ink-muted);}.about-lead{max-width:700px;margin-bottom:40px;}.about-lead p{font-size:16.5px;color:var(--ink-secondary);margin-bottom:14px;}.experience-list{display:grid;grid-template-columns:140px 1fr;gap:24px 28px;padding:32px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:40px;}.exp-year{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-muted);padding-top:3px;}.exp-year.is-now{color:var(--accent-text);}.exp-role p{font-size:14.5px;color:var(--ink-secondary);margin-top:6px;}.exp-org{display:block;font-size:13px;font-weight:600;color:var(--ink-muted);margin-bottom:3px;}.exp-title{display:block;font-size:17px;font-weight:700;color:var(--ink);line-height:1.3;}.exp-event{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}.exp-event-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;}.exp-event-title{font-size:14px;font-weight:600;color:var(--ink);}.exp-event-date{font-size:13px;color:var(--ink-muted);}.exp-event-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.exp-event-frame{aspect-ratio:16 / 10;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--surface);}.exp-event-frame img{width:100%;height:100%;object-fit:cover;display:block;}.stack-heading{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:20px;}.stack-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;}.stack-group-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);margin-bottom:10px;}.skills-row{display:flex;flex-wrap:wrap;gap:8px;}.skill-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font-size:13px;font-weight:500;color:var(--ink);transition:transform 0.18s var(--ease),border-color 0.16s ease;}.skill-tag:hover{transform:scale(1.04);border-color:var(--border-strong);}.icon-reveal{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;}.icon-reveal img{width:16px;height:16px;object-fit:contain;}.project-stage{max-width:860px;margin:0 auto;padding:116px 40px 64px;}.back-link{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;margin-bottom:24px;transition:transform 0.2s var(--ease),border-color 0.16s ease;}.back-link:hover{border-color:var(--border-strong);transform:scale(1.03);}.project-eyebrow{font-size:13px;font-weight:600;color:var(--accent-text);margin-bottom:8px;}.page-heading{font-size:clamp(1.9rem,3.8vw,2.8rem);font-weight:800;line-height:1.08;letter-spacing:-0.03em;color:var(--ink);margin-bottom:12px;}.project-summary{font-size:16.5px;color:var(--ink-secondary);line-height:1.65;margin-bottom:28px;max-width:720px;}.project-hero-frame{border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--surface);margin-bottom:32px;}.project-hero-frame img.photo{width:100%;height:auto;display:block;}.project-body{display:flex;flex-direction:column;gap:28px;}.project-body h2{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:10px;}.project-body p,.project-body li{font-size:15.5px;color:var(--ink-secondary);line-height:1.7;}.project-body ul{list-style:none;display:flex;flex-direction:column;gap:8px;}.project-body li{position:relative;padding-left:16px;}.project-body li::before{content:"";position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--accent);}.project-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.spec-item{padding:12px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;gap:4px;}.spec-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-muted);}.spec-value{font-size:14px;font-weight:600;color:var(--ink);}.project-diagram{padding:18px;border-radius:10px;border:1px solid var(--border);background:var(--surface);overflow-x:auto;}.project-diagram svg{width:100%;min-width:560px;height:auto;display:block;}.diagram-label{font-size:12px;font-weight:600;fill:var(--ink-muted);}.diagram-box{fill:var(--bg);stroke:var(--border-strong);stroke-width:1.25;}.diagram-box-accent{fill:var(--tag-bg);stroke:var(--accent-text);stroke-width:1.5;}.diagram-title{font-size:13px;font-weight:700;fill:var(--ink);}.diagram-sub{font-size:11px;fill:var(--ink-secondary);}.diagram-line{stroke:var(--ink-muted);stroke-width:1.5;fill:none;}.diagram-divider{stroke:var(--border);stroke-width:1;stroke-dasharray:4 4;}.project-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;transition:transform 0.18s var(--ease),border-color 0.16s ease;}.project-cta:hover{transform:scale(1.03);border-color:var(--accent-text);}.site-footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-muted);}.footer-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;}.footer-link{font-size:13.5px;font-weight:600;color:var(--ink-secondary);transition:color 0.16s ease,transform 0.18s var(--ease);}.footer-link:hover{color:var(--ink);transform:scale(1.03);}@media (max-width:1023px){html,body,*,*::before,*::after{cursor:auto !important;}.amd-cursor,.left-rail,.ayah-link{display:none !important;}body{padding-left:0;}.topbar{left:0;padding:16px 20px;}.mobile-brand{display:inline-flex;}.drawer-panel{inset:0;width:100%;border-radius:0;padding:20px 24px 28px;}.home-stage{padding:88px 20px 36px;justify-content:center;}.home-title{font-size:clamp(2.3rem,10.5vw,3.6rem);}.page-wrap,.project-stage{padding:88px 20px 44px;}.bento-card,.bento-card.is-wide,.bento-card.is-compact{grid-column:span 12;}.certs-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.stack-groups,.project-specs{grid-template-columns:1fr;}}@media (max-width:560px){.certs-grid,.exp-event-photos{grid-template-columns:1fr;}.experience-list{grid-template-columns:1fr;gap:12px;}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.amd-cursor{display:none !important;}.hl-stroke{clip-path:inset(0) !important;animation:none !important;}.rail-bars span{animation:none !important;}*,*::before,*::after{transition-duration:0.01ms !important;animation-duration:0.01ms !important;}}</style>
+  <style id="app-styles">@font-face{font-family:'Inter';font-style:normal;font-weight:400 900;font-display:optional;src:url('/fonts/inter-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}:root{--bg:#09090D;--surface:#111117;--surface-hover:#171720;--surface-glass:rgba(17,17,23,0.82);--border:rgba(255,255,255,0.09);--border-strong:rgba(255,255,255,0.22);--ink:#FFFFFF;--ink-secondary:#A1A1AA;--ink-muted:#71717A;--accent:#ED1C24;--accent-deep:#C81024;--accent-text:#FF4D54;--tag-bg:rgba(237,28,36,0.13);--tag-border:rgba(237,28,36,0.36);--rail-bg:rgba(12,12,18,0.86);--rail-ink:#FFFFFF;--rail-border:rgba(255,255,255,0.09);--menu-bg:#FFFFFF;--menu-ink:#09090D;--cursor-idle:rgba(255,255,255,0.68);--font-sans:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--ease:cubic-bezier(0.22,1,0.36,1);color-scheme:dark;}:root[data-theme="light"]{--bg:#FAFAFC;--surface:#FFFFFF;--surface-hover:#F2F2F7;--surface-glass:rgba(255,255,255,0.88);--border:rgba(9,9,13,0.1);--border-strong:rgba(9,9,13,0.22);--ink:#09090D;--ink-secondary:#3F3F46;--ink-muted:#52525B;--accent:#ED1C24;--accent-deep:#C81024;--accent-text:#C8141B;--tag-bg:rgba(200,16,36,0.08);--tag-border:rgba(200,16,36,0.26);--rail-bg:rgba(255,255,255,0.88);--rail-ink:#09090D;--rail-border:rgba(9,9,13,0.1);--menu-bg:#09090D;--menu-ink:#FFFFFF;--cursor-idle:rgba(9,9,13,0.45);color-scheme:light;}*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}html{background:var(--bg);color:var(--ink);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth;overflow-y:scroll;}::-webkit-scrollbar{width:8px;height:8px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:4px;}::-webkit-scrollbar-thumb:hover{background:var(--ink-muted);}@media (hover:hover) and (pointer:fine){html.has-custom-cursor,html.has-custom-cursor *,html.has-custom-cursor *::before,html.has-custom-cursor *::after{cursor:none !important;}}body{min-height:100vh;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6;padding-left:64px;overflow-x:hidden;transition:background-color 0.2s ease,color 0.2s ease;}::selection{background:var(--accent);color:#FFFFFF;}a,button{font-family:inherit;color:inherit;text-decoration:none;}button{background:none;border:0;}:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px;}.skip-link{position:fixed;top:-100px;left:80px;z-index:9500;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:6px;font-size:13px;font-weight:700;}.skip-link:focus{top:16px;}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}.arabic-text{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;}.amd-cursor{position:fixed;top:0;left:0;z-index:99999;pointer-events:none;opacity:0;transform:translate3d(-100px,-100px,0);transition:opacity 0.12s ease-out;will-change:transform;}.amd-cursor.is-visible{opacity:1;}.amd-cursor-inner{display:flex;align-items:center;justify-content:center;transition:transform 0.12s var(--ease);}.amd-cursor.is-pressed .amd-cursor-inner{transform:scale(0.75);}.amd-cursor-dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.55);border:1.5px solid rgba(255,255,255,0.88);box-shadow:0 0 8px rgba(0,0,0,0.35);display:block;transform:translate(-7px,-7px);transition:width 0.16s var(--ease),height 0.16s var(--ease),transform 0.16s var(--ease),background-color 0.14s ease,border-color 0.14s ease,border-radius 0.14s ease;}:root[data-theme="light"] .amd-cursor-dot{background:rgba(9,9,13,0.35);border-color:rgba(9,9,13,0.72);box-shadow:none;}.amd-cursor.is-hover .amd-cursor-dot{width:18px;height:18px;background:var(--accent);border-color:var(--accent);transform:translate(-9px,-9px);}.amd-cursor.is-text .amd-cursor-dot{width:2px;height:18px;border-radius:1px;background:var(--cursor-idle);border:0;box-shadow:none;transform:translate(-1px,-9px);}.left-rail{position:fixed;top:0;left:0;bottom:0;width:64px;z-index:700;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0;background:var(--rail-bg);color:var(--rail-ink);border-right:1px solid var(--rail-border);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background-color 0.2s ease,color 0.2s ease,border-color 0.2s ease;}.rail-tc{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:600;letter-spacing:0.08em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-muted);}.rail-bars{display:flex;flex-direction:column;gap:5px;align-items:center;}.rail-bars span{display:block;height:2px;background:var(--ink-muted);transform-origin:center;animation:railPulse 1.9s ease-in-out infinite alternate;}.rail-bars span:nth-child(1){width:10px;animation-delay:0s;}.rail-bars span:nth-child(2){width:18px;animation-delay:-0.3s;}.rail-bars span:nth-child(3){width:13px;animation-delay:-0.6s;}.rail-bars span:nth-child(4){width:21px;animation-delay:-0.9s;}.rail-bars span:nth-child(5){width:12px;animation-delay:-1.2s;}.rail-bars span:nth-child(6){width:17px;animation-delay:-1.5s;}@keyframes railPulse{0%{transform:scaleX(0.55);opacity:0.5;}100%{transform:scaleX(1.05);opacity:0.95;}}.rail-badge{width:38px;height:58px;border:1px solid var(--border-strong);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;letter-spacing:0.05em;writing-mode:vertical-rl;transform:rotate(180deg);color:var(--ink);transition:transform 0.2s var(--ease),border-color 0.16s ease;}.rail-badge:hover{transform:rotate(180deg) scale(1.06);border-color:var(--accent);}.topbar{position:fixed;top:0;left:64px;right:0;z-index:650;padding:20px 40px;display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:none;}.topbar > *{pointer-events:auto;}.mobile-brand{display:none;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:14px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);}.red-square{width:7px;height:7px;background:var(--accent);display:inline-block;flex-shrink:0;}.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px;}.ayah-link{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink-secondary);font-size:13px;transition:color 0.16s ease,border-color 0.16s ease,transform 0.2s var(--ease);}.ayah-link:hover{color:var(--ink);border-color:var(--border-strong);transform:scale(1.03);}.ayah-ref{font-size:11px;font-variant-numeric:tabular-nums;color:var(--ink-muted);}.theme-btn{width:38px;height:38px;border-radius:999px;border:1px solid var(--border);background:var(--surface-glass);color:var(--ink);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:inline-flex;align-items:center;justify-content:center;transition:border-color 0.16s ease,transform 0.2s var(--ease);}.theme-btn:hover{border-color:var(--border-strong);transform:scale(1.06);}.icon-sun{display:block;}.icon-moon{display:none;}:root[data-theme="light"] .icon-sun{display:none;}:root[data-theme="light"] .icon-moon{display:block;}.menu-pill{display:inline-flex;align-items:center;gap:9px;height:38px;padding:4px 15px 4px 4px;border-radius:999px;border:1px solid var(--border);background:var(--menu-bg);color:var(--menu-ink);font-size:14px;font-weight:700;letter-spacing:-0.015em;transition:transform 0.2s var(--ease);}.menu-pill:hover{transform:scale(1.03);}.menu-pill-icon{width:28px;height:28px;border-radius:50%;background:var(--accent-deep);color:#FFFFFF;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3.5px;flex-shrink:0;}.menu-pill-icon span{display:block;width:12px;height:1.8px;background:currentColor;}.drawer-wrap{position:fixed;inset:0;z-index:8000;pointer-events:none;visibility:hidden;transition:visibility 0s linear 0.3s;}.drawer-wrap.is-open{pointer-events:auto;visibility:visible;transition:visibility 0s;}.drawer-backdrop{position:absolute;inset:0;background:rgba(1,1,9,0.56);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity 0.25s ease;}.drawer-wrap.is-open .drawer-backdrop{opacity:1;}.drawer-panel{position:absolute;top:20px;right:20px;bottom:20px;width:min(440px,calc(100vw - 40px));background:#C81024;color:#FFFFFF;border-radius:10px;padding:28px 36px 32px;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;transform:translate3d(calc(100% + 40px),0,0);transition:transform 0.35s var(--ease);}.drawer-wrap.is-open .drawer-panel{transform:translate3d(0,0,0);}.drawer-top{display:flex;align-items:center;justify-content:flex-end;}.drawer-close{display:inline-flex;align-items:center;gap:10px;height:38px;padding:4px 4px 4px 14px;border-radius:999px;background:#FFFFFF;color:#09090D;font-size:13.5px;font-weight:700;transition:transform 0.2s var(--ease);}.drawer-close:hover{transform:scale(1.03);}.drawer-close-icon{width:28px;height:28px;border-radius:50%;background:#C81024;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1;}.drawer-nav{display:flex;flex-direction:column;margin:16px 0;}.drawer-nav-item{border-bottom:1px solid rgba(255,255,255,0.16);}.drawer-nav-item:first-child{border-top:1px solid rgba(255,255,255,0.16);}.drawer-link{width:100%;padding:15px 0;text-align:left;color:rgba(255,255,255,0.45);font-size:clamp(2.1rem,3.8vw,3.2rem);font-weight:800;line-height:0.96;letter-spacing:-0.03em;display:block;transform-origin:left center;transition:color 0.16s ease,transform 0.22s var(--ease);}.drawer-link.active{color:#FFFFFF;}.drawer-link:hover{color:#FFFFFF;transform:scale(1.03);}.drawer-socials{display:flex;flex-wrap:wrap;gap:8px 18px;}.drawer-social{padding:6px 0;color:rgba(255,255,255,0.78);font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:5px;transition:color 0.16s ease,transform 0.2s var(--ease);}.drawer-social:hover{color:#FFFFFF;transform:scale(1.04);}main{transition:opacity 0.14s ease-out,filter 0.14s ease-out;}main.is-swapping{opacity:0.12;filter:blur(10px);}.page-wrap{max-width:1120px;margin:0 auto;padding:116px 40px 64px;}.home-stage{min-height:100dvh;max-width:1120px;margin:0 auto;padding:116px 40px 44px;display:flex;flex-direction:column;justify-content:flex-end;}.home-title{font-size:clamp(2.9rem,6.4vw,5.8rem);font-weight:800;line-height:0.96;letter-spacing:-0.035em;color:var(--ink);max-width:1000px;}.home-line{display:block;}.hl-underline{position:relative;display:inline-block;}.hl-stroke{position:absolute;left:-1%;right:-1%;bottom:-0.08em;width:102%;height:0.16em;color:var(--accent);pointer-events:none;clip-path:inset(0 100% 0 0);animation:strokeDraw 0.7s var(--ease) 0.2s forwards;}@keyframes strokeDraw{to{clip-path:inset(0 0 0 0);}}.home-bottom-row{margin-top:36px;padding-top:24px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;}.home-roles{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;font-weight:500;color:var(--ink-secondary);}.home-cta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}.home-email-btn{font-size:14.5px;font-weight:600;color:var(--ink);padding:9px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);transition:transform 0.2s var(--ease),border-color 0.16s ease,background-color 0.16s ease;}.home-email-btn:hover{transform:scale(1.03);border-color:var(--border-strong);background:var(--surface-hover);}.home-work-btn{font-size:14.5px;font-weight:700;color:#FFFFFF;padding:9px 16px;border-radius:8px;background:var(--accent-deep);transition:transform 0.2s var(--ease),background-color 0.16s ease;}.home-work-btn:hover{transform:scale(1.03);background:var(--accent);}.page-header{margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid var(--border);}.page-display{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:800;line-height:1.04;letter-spacing:-0.03em;color:var(--ink);}.page-lead{margin-top:10px;font-size:16px;color:var(--ink-secondary);max-width:640px;}.filter-bar,.cert-filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;}.filter-btn{padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:transparent;font-size:13.5px;font-weight:500;color:var(--ink-muted);display:inline-flex;align-items:center;gap:8px;transition:color 0.16s ease,border-color 0.16s ease,background-color 0.16s ease,transform 0.18s var(--ease);}.filter-btn:hover{color:var(--ink-secondary);border-color:var(--border-strong);transform:scale(1.03);}.filter-btn.active{color:var(--ink);font-weight:600;background:var(--surface);border-color:var(--border-strong);}.cat-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0;}.cat-systems{background:#2EA043;}.cat-hardware{background:#8957E5;}.cat-notion{background:#ED1C24;}.cat-windows{background:#1F6FEB;}.bento-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}.bento-card{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:20px;border-radius:10px;border:1px solid var(--border);background:var(--surface);text-align:left;transition:transform 0.2s var(--ease),border-color 0.16s ease,background-color 0.16s ease;}.bento-card.hidden{display:none;}.bento-card:hover{transform:scale(1.015);border-color:var(--border-strong);background:var(--surface-hover);}.bento-media{width:100%;height:196px;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;}.bento-media img{width:100%;height:100%;object-fit:cover;display:block;}.bento-diagram{width:100%;height:100%;padding:16px;display:flex;flex-direction:column;justify-content:space-between;}.bento-diagram-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;font-weight:600;color:var(--ink-muted);}.bento-nodes{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}.bento-node{padding:6px 11px;border-radius:6px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px;}.bento-line{width:14px;height:1px;background:var(--border-strong);}.bento-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px;}.bento-title{font-size:17px;font-weight:700;letter-spacing:-0.015em;color:var(--ink);}.bento-desc{font-size:14px;color:var(--ink-secondary);line-height:1.55;margin-bottom:14px;}.bento-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--ink-muted);}.bento-tag{display:inline-flex;align-items:center;gap:6px;color:var(--ink-secondary);font-weight:500;}.certs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}.cert-card{text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:20px;border-radius:10px;border:1px solid var(--border);background:var(--surface);transition:transform 0.2s var(--ease),border-color 0.16s ease,background-color 0.16s ease,opacity 0.16s ease;}.cert-card:hover{transform:scale(1.02);border-color:var(--border-strong);background:var(--surface-hover);}.cert-card.hidden{display:none;}.cert-card.filtering-out,.cert-card.filtering-in{opacity:0;}.cert-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}.cert-company-logo{height:20px;display:inline-flex;align-items:center;color:var(--ink);}.cert-company-logo img{height:18px;width:auto;display:block;}.cert-cat{font-size:11px;font-weight:600;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.04em;}.cert-body{display:flex;align-items:flex-start;gap:12px;}.cert-subject-icon{width:22px;height:22px;flex-shrink:0;margin-top:2px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-secondary);}.cert-subject-icon svg,.cert-subject-icon img{width:20px;height:20px;object-fit:contain;display:block;}.cert-card h3{font-size:15.5px;font-weight:600;line-height:1.35;color:var(--ink);margin-bottom:3px;}.cert-issuer{font-size:13px;color:var(--ink-muted);display:block;}.about-lead{max-width:700px;margin-bottom:40px;}.about-lead p{font-size:16.5px;color:var(--ink-secondary);margin-bottom:14px;}.experience-list{display:grid;grid-template-columns:140px 1fr;gap:24px 28px;padding:32px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:40px;}.exp-year{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-muted);padding-top:3px;}.exp-year.is-now{color:var(--accent-text);}.exp-role p{font-size:14.5px;color:var(--ink-secondary);margin-top:6px;}.exp-org{display:block;font-size:13px;font-weight:600;color:var(--ink-muted);margin-bottom:3px;}.exp-title{display:block;font-size:17px;font-weight:700;color:var(--ink);line-height:1.3;}.exp-event{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}.exp-event-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;}.exp-event-title{font-size:14px;font-weight:600;color:var(--ink);}.exp-event-date{font-size:13px;color:var(--ink-muted);}.exp-event-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.exp-event-frame{aspect-ratio:16 / 10;border-radius:8px;overflow:hidden;border:1px solid var(--border);background:var(--surface);}.exp-event-frame img{width:100%;height:100%;object-fit:cover;display:block;}.stack-heading{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:20px;}.stack-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;}.stack-group-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);margin-bottom:10px;}.skills-row{display:flex;flex-wrap:wrap;gap:8px;}.skill-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font-size:13px;font-weight:500;color:var(--ink);transition:transform 0.18s var(--ease),border-color 0.16s ease;}.skill-tag:hover{transform:scale(1.04);border-color:var(--border-strong);}.icon-reveal{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center;}.icon-reveal img{width:16px;height:16px;object-fit:contain;}.project-stage{max-width:860px;margin:0 auto;padding:116px 40px 64px;}.back-link{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;margin-bottom:24px;transition:transform 0.2s var(--ease),border-color 0.16s ease;}.back-link:hover{border-color:var(--border-strong);transform:scale(1.03);}.project-eyebrow{font-size:13px;font-weight:600;color:var(--accent-text);margin-bottom:8px;}.page-heading{font-size:clamp(1.9rem,3.8vw,2.8rem);font-weight:800;line-height:1.08;letter-spacing:-0.03em;color:var(--ink);margin-bottom:12px;}.project-summary{font-size:16.5px;color:var(--ink-secondary);line-height:1.65;margin-bottom:28px;max-width:720px;}.project-hero-frame{border-radius:10px;overflow:hidden;border:1px solid var(--border);background:var(--surface);margin-bottom:32px;}.project-hero-frame img.photo{width:100%;height:auto;display:block;}.project-body{display:flex;flex-direction:column;gap:28px;}.project-body h2{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:10px;}.project-body p,.project-body li{font-size:15.5px;color:var(--ink-secondary);line-height:1.7;}.project-body ul{list-style:none;display:flex;flex-direction:column;gap:8px;}.project-body li{position:relative;padding-left:16px;}.project-body li::before{content:"";position:absolute;left:0;top:11px;width:5px;height:5px;background:var(--accent);}.project-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}.spec-item{padding:12px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;gap:4px;}.spec-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-muted);}.spec-value{font-size:14px;font-weight:600;color:var(--ink);}.project-diagram{padding:18px;border-radius:10px;border:1px solid var(--border);background:var(--surface);overflow-x:auto;}.project-diagram svg{width:100%;min-width:560px;height:auto;display:block;}.diagram-label{font-size:12px;font-weight:600;fill:var(--ink-muted);}.diagram-box{fill:var(--bg);stroke:var(--border-strong);stroke-width:1.25;}.diagram-box-accent{fill:var(--tag-bg);stroke:var(--accent-text);stroke-width:1.5;}.diagram-title{font-size:13px;font-weight:700;fill:var(--ink);}.diagram-sub{font-size:11px;fill:var(--ink-secondary);}.diagram-line{stroke:var(--ink-muted);stroke-width:1.5;fill:none;}.diagram-divider{stroke:var(--border);stroke-width:1;stroke-dasharray:4 4;}.project-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;transition:transform 0.18s var(--ease),border-color 0.16s ease;}.project-cta:hover{transform:scale(1.03);border-color:var(--accent-text);}.site-footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-muted);}.footer-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;}.footer-link{font-size:13.5px;font-weight:600;color:var(--ink-secondary);transition:color 0.16s ease,transform 0.18s var(--ease);}.footer-link:hover{color:var(--ink);transform:scale(1.03);}@media (max-width:1023px){html,body,*,*::before,*::after{cursor:auto !important;}.amd-cursor,.left-rail,.ayah-link{display:none !important;}body{padding-left:0;}.topbar{left:0;padding:16px 20px;}.mobile-brand{display:inline-flex;}.drawer-panel{inset:0;width:100%;border-radius:0;padding:20px 24px 28px;}.home-stage{padding:88px 20px 36px;justify-content:center;}.home-title{font-size:clamp(2.3rem,10.5vw,3.6rem);}.page-wrap,.project-stage{padding:88px 20px 44px;}.bento-grid{grid-template-columns:1fr;}.certs-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.stack-groups,.project-specs{grid-template-columns:1fr;}}@media (max-width:560px){.certs-grid,.exp-event-photos{grid-template-columns:1fr;}.experience-list{grid-template-columns:1fr;gap:12px;}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.amd-cursor{display:none !important;}.hl-stroke{clip-path:inset(0) !important;animation:none !important;}.rail-bars span{animation:none !important;}*,*::before,*::after{transition-duration:0.01ms !important;animation-duration:0.01ms !important;}}</style>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -91,378 +91,312 @@
 
                                     <div class="certs-grid" id="certs-grid">
                 <button type="button" data-external="/certificate" class="cert-card" data-category="sysadmin" data-company="Microsoft" aria-label="Microsoft Applied Skills Administer Active Directory Domain Services">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><img src="icons/windows.svg" alt="" aria-hidden="true" width="16" height="16" decoding="async"></div>
-                            <span class="cert-cat">Systems</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><path d="M12 7v5m0 0-4 3m4-3 4 3"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Administer AD DS</h3>
-                        <span class="cert-issuer">Microsoft Applied Skills</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><img src="icons/windows.svg" alt="" aria-hidden="true" width="16" height="16" decoding="async"></div>
+    <span class="cert-cat">Systems</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><path d="M12 7v5m0 0-4 3m4-3 4 3"/></svg></div>
+    <div>
+      <h3>Administer AD DS</h3>
+      <span class="cert-issuer">Microsoft Applied Skills</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://www.credly.com/badges/1c25a57d-ee63-4607-9ed8-e4c1d209c5c4/public_url" class="cert-card" data-category="sysadmin" data-company="Cisco" aria-label="Cisco Computer Hardware Basics Certification">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><svg width="32" height="17" viewBox="0 0 44 22" fill="currentColor" aria-hidden="true"><rect x="2.5" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="7.1" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="11.7" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="16.3" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="20.9" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="25.5" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="30.1" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="34.7" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="39.3" y="4.15" width="2.2" height="3.2" rx="1.1"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9.4 15.6a2.7 2.7 0 1 0 0 3.8"/><path d="M13.8 14.8v5.4"/><path d="M21.9 15.3c-.4-.4-1-.6-1.8-.6-1.1 0-1.9.5-1.9 1.3 0 1.5 3.9 1 3.9 2.7 0 .9-.9 1.5-2.1 1.5-.9 0-1.6-.2-2.1-.6"/><path d="M29.9 15.6a2.7 2.7 0 1 0 0 3.8"/><circle cx="36" cy="17.5" r="2.7"/></g></svg></div>
-                            <span class="cert-cat">Systems</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Computer Hardware Basics</h3>
-                        <span class="cert-issuer">Cisco Academy</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><svg width="32" height="17" viewBox="0 0 44 22" fill="currentColor" aria-hidden="true"><rect x="2.5" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="7.1" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="11.7" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="16.3" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="20.9" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="25.5" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="30.1" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="34.7" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="39.3" y="4.15" width="2.2" height="3.2" rx="1.1"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9.4 15.6a2.7 2.7 0 1 0 0 3.8"/><path d="M13.8 14.8v5.4"/><path d="M21.9 15.3c-.4-.4-1-.6-1.8-.6-1.1 0-1.9.5-1.9 1.3 0 1.5 3.9 1 3.9 2.7 0 .9-.9 1.5-2.1 1.5-.9 0-1.6-.2-2.1-.6"/><path d="M29.9 15.6a2.7 2.7 0 1 0 0 3.8"/><circle cx="36" cy="17.5" r="2.7"/></g></svg></div>
+    <span class="cert-cat">Systems</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5"/></svg></div>
+    <div>
+      <h3>Computer Hardware Basics</h3>
+      <span class="cert-issuer">Cisco Academy</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://www.credly.com/badges/d2dae157-4291-4d9b-90f5-77e2727bbef2/public_url" class="cert-card" data-category="sysadmin" data-company="Cisco" aria-label="Cisco Networking Devices and Configuration Certification">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><svg width="32" height="17" viewBox="0 0 44 22" fill="currentColor" aria-hidden="true"><rect x="2.5" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="7.1" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="11.7" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="16.3" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="20.9" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="25.5" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="30.1" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="34.7" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="39.3" y="4.15" width="2.2" height="3.2" rx="1.1"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9.4 15.6a2.7 2.7 0 1 0 0 3.8"/><path d="M13.8 14.8v5.4"/><path d="M21.9 15.3c-.4-.4-1-.6-1.8-.6-1.1 0-1.9.5-1.9 1.3 0 1.5 3.9 1 3.9 2.7 0 .9-.9 1.5-2.1 1.5-.9 0-1.6-.2-2.1-.6"/><path d="M29.9 15.6a2.7 2.7 0 1 0 0 3.8"/><circle cx="36" cy="17.5" r="2.7"/></g></svg></div>
-                            <span class="cert-cat">Systems</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Networking Devices &amp; Config</h3>
-                        <span class="cert-issuer">Cisco Academy</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><svg width="32" height="17" viewBox="0 0 44 22" fill="currentColor" aria-hidden="true"><rect x="2.5" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="7.1" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="11.7" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="16.3" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="20.9" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="25.5" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="30.1" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="34.7" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="39.3" y="4.15" width="2.2" height="3.2" rx="1.1"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9.4 15.6a2.7 2.7 0 1 0 0 3.8"/><path d="M13.8 14.8v5.4"/><path d="M21.9 15.3c-.4-.4-1-.6-1.8-.6-1.1 0-1.9.5-1.9 1.3 0 1.5 3.9 1 3.9 2.7 0 .9-.9 1.5-2.1 1.5-.9 0-1.6-.2-2.1-.6"/><path d="M29.9 15.6a2.7 2.7 0 1 0 0 3.8"/><circle cx="36" cy="17.5" r="2.7"/></g></svg></div>
+    <span class="cert-cat">Systems</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></div>
+    <div>
+      <h3>Networking Devices &amp; Config</h3>
+      <span class="cert-issuer">Cisco Academy</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://www.credly.com/badges/0ed88f1b-8be9-4a24-9d79-f3630b23a173/public_url" class="cert-card" data-category="sysadmin" data-company="Cisco" aria-label="Cisco Operating Systems Basics Certification">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><svg width="32" height="17" viewBox="0 0 44 22" fill="currentColor" aria-hidden="true"><rect x="2.5" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="7.1" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="11.7" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="16.3" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="20.9" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="25.5" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="30.1" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="34.7" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="39.3" y="4.15" width="2.2" height="3.2" rx="1.1"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9.4 15.6a2.7 2.7 0 1 0 0 3.8"/><path d="M13.8 14.8v5.4"/><path d="M21.9 15.3c-.4-.4-1-.6-1.8-.6-1.1 0-1.9.5-1.9 1.3 0 1.5 3.9 1 3.9 2.7 0 .9-.9 1.5-2.1 1.5-.9 0-1.6-.2-2.1-.6"/><path d="M29.9 15.6a2.7 2.7 0 1 0 0 3.8"/><circle cx="36" cy="17.5" r="2.7"/></g></svg></div>
-                            <span class="cert-cat">Systems</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="6 14 10 11 6 8"/><line x1="12" x2="17" y1="15" y2="15"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Operating Systems Basics</h3>
-                        <span class="cert-issuer">Cisco Academy</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><svg width="32" height="17" viewBox="0 0 44 22" fill="currentColor" aria-hidden="true"><rect x="2.5" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="7.1" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="11.7" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="16.3" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="20.9" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="25.5" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="30.1" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="34.7" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="39.3" y="4.15" width="2.2" height="3.2" rx="1.1"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9.4 15.6a2.7 2.7 0 1 0 0 3.8"/><path d="M13.8 14.8v5.4"/><path d="M21.9 15.3c-.4-.4-1-.6-1.8-.6-1.1 0-1.9.5-1.9 1.3 0 1.5 3.9 1 3.9 2.7 0 .9-.9 1.5-2.1 1.5-.9 0-1.6-.2-2.1-.6"/><path d="M29.9 15.6a2.7 2.7 0 1 0 0 3.8"/><circle cx="36" cy="17.5" r="2.7"/></g></svg></div>
+    <span class="cert-cat">Systems</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="6 14 10 11 6 8"/><line x1="12" x2="17" y1="15" y2="15"/></svg></div>
+    <div>
+      <h3>Operating Systems Basics</h3>
+      <span class="cert-issuer">Cisco Academy</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://www.coursera.org/account/accomplishments/verify/15YMGULD9GH3" class="cert-card" data-category="sysadmin" data-company="Google" aria-label="Google Technical Support Fundamentals Certificate">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.98h5.33c-.23 1.25-.97 2.31-2.07 3.03v2.52h3.35c1.96-1.81 3.09-4.47 3.09-7.53 0-.67-.06-1.32-.18-1.94z"/><path d="M12.18 21c2.78 0 5.12-.92 6.83-2.5l-3.35-2.52c-.92.62-2.1.99-3.48.99-2.67 0-4.93-1.8-5.74-4.22H2.98v2.6C4.69 18.79 8.16 21 12.18 21z"/><path d="M6.44 12.75c-.21-.62-.33-1.28-.33-1.97s.12-1.35.33-1.97V6.21H2.98C2.31 7.55 1.93 9.07 1.93 10.78s.38 3.23 1.05 4.57l3.46-2.6z"/><path d="M12.18 4.77c1.51 0 2.87.52 3.94 1.54l2.95-2.95C17.3 1.62 14.96.78 12.18.78 8.16.78 4.69 2.99 2.98 6.21l3.46 2.6c.81-2.42 3.07-4.22 5.74-4.22z"/></svg></div>
-                            <span class="cert-cat">Systems</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Technical Support Fundamentals</h3>
-                        <span class="cert-issuer">Google</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.98h5.33c-.23 1.25-.97 2.31-2.07 3.03v2.52h3.35c1.96-1.81 3.09-4.47 3.09-7.53 0-.67-.06-1.32-.18-1.94z"/><path d="M12.18 21c2.78 0 5.12-.92 6.83-2.5l-3.35-2.52c-.92.62-2.1.99-3.48.99-2.67 0-4.93-1.8-5.74-4.22H2.98v2.6C4.69 18.79 8.16 21 12.18 21z"/><path d="M6.44 12.75c-.21-.62-.33-1.28-.33-1.97s.12-1.35.33-1.97V6.21H2.98C2.31 7.55 1.93 9.07 1.93 10.78s.38 3.23 1.05 4.57l3.46-2.6z"/><path d="M12.18 4.77c1.51 0 2.87.52 3.94 1.54l2.95-2.95C17.3 1.62 14.96.78 12.18.78 8.16.78 4.69 2.99 2.98 6.21l3.46 2.6c.81-2.42 3.07-4.22 5.74-4.22z"/></svg></div>
+    <span class="cert-cat">Systems</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
+    <div>
+      <h3>Technical Support Fundamentals</h3>
+      <span class="cert-issuer">Google</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="itibm.pdf" class="cert-card" data-category="sysadmin" data-company="IBM" aria-label="IBM IT Fundamentals Certificate">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><svg width="26" height="10" viewBox="0 0 46 16" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="9" height="1.2"/><rect x="11" y="0" width="12.5" height="1.2"/><rect x="27" y="0" width="5" height="1.2"/><rect x="40" y="0" width="5" height="1.2"/><rect x="0" y="2" width="9" height="1.2"/><rect x="11" y="2" width="13.5" height="1.2"/><rect x="27" y="2" width="5.5" height="1.2"/><rect x="39.5" y="2" width="5.5" height="1.2"/><rect x="2.5" y="4" width="4" height="1.2"/><rect x="13" y="4" width="3" height="1.2"/><rect x="21" y="4" width="3.5" height="1.2"/><rect x="29" y="4" width="4.5" height="1.2"/><rect x="38.5" y="4" width="4.5" height="1.2"/><rect x="2.5" y="6" width="4" height="1.2"/><rect x="13" y="6" width="10.5" height="1.2"/><rect x="29" y="6" width="5" height="1.2"/><rect x="38" y="6" width="5" height="1.2"/><rect x="2.5" y="8" width="4" height="1.2"/><rect x="13" y="8" width="10.5" height="1.2"/><rect x="29" y="8" width="3" height="1.2"/><rect x="33" y="8" width="6" height="1.2"/><rect x="40" y="8" width="3" height="1.2"/><rect x="2.5" y="10" width="4" height="1.2"/><rect x="13" y="10" width="3" height="1.2"/><rect x="21" y="10" width="3.5" height="1.2"/><rect x="29" y="10" width="3" height="1.2"/><rect x="34" y="10" width="4" height="1.2"/><rect x="40" y="10" width="3" height="1.2"/><rect x="0" y="12" width="9" height="1.2"/><rect x="11" y="12" width="13.5" height="1.2"/><rect x="27" y="12" width="5" height="1.2"/><rect x="34.5" y="12" width="3" height="1.2"/><rect x="40" y="12" width="5" height="1.2"/><rect x="0" y="14" width="9" height="1.2"/><rect x="11" y="14" width="12.5" height="1.2"/><rect x="27" y="14" width="5" height="1.2"/><rect x="35" y="14" width="2" height="1.2"/><rect x="40" y="14" width="5" height="1.2"/></svg></div>
-                            <span class="cert-cat">Systems</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="1"/><rect x="3" y="10" width="18" height="5" rx="1"/><rect x="3" y="17" width="18" height="4" rx="1"/><line x1="7" y1="5.5" x2="7.01" y2="5.5"/><line x1="7" y1="12.5" x2="7.01" y2="12.5"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>IT Fundamentals</h3>
-                        <span class="cert-issuer">IBM</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><svg width="26" height="10" viewBox="0 0 46 16" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="9" height="1.2"/><rect x="11" y="0" width="12.5" height="1.2"/><rect x="27" y="0" width="5" height="1.2"/><rect x="40" y="0" width="5" height="1.2"/><rect x="0" y="2" width="9" height="1.2"/><rect x="11" y="2" width="13.5" height="1.2"/><rect x="27" y="2" width="5.5" height="1.2"/><rect x="39.5" y="2" width="5.5" height="1.2"/><rect x="2.5" y="4" width="4" height="1.2"/><rect x="13" y="4" width="3" height="1.2"/><rect x="21" y="4" width="3.5" height="1.2"/><rect x="29" y="4" width="4.5" height="1.2"/><rect x="38.5" y="4" width="4.5" height="1.2"/><rect x="2.5" y="6" width="4" height="1.2"/><rect x="13" y="6" width="10.5" height="1.2"/><rect x="29" y="6" width="5" height="1.2"/><rect x="38" y="6" width="5" height="1.2"/><rect x="2.5" y="8" width="4" height="1.2"/><rect x="13" y="8" width="10.5" height="1.2"/><rect x="29" y="8" width="3" height="1.2"/><rect x="33" y="8" width="6" height="1.2"/><rect x="40" y="8" width="3" height="1.2"/><rect x="2.5" y="10" width="4" height="1.2"/><rect x="13" y="10" width="3" height="1.2"/><rect x="21" y="10" width="3.5" height="1.2"/><rect x="29" y="10" width="3" height="1.2"/><rect x="34" y="10" width="4" height="1.2"/><rect x="40" y="10" width="3" height="1.2"/><rect x="0" y="12" width="9" height="1.2"/><rect x="11" y="12" width="13.5" height="1.2"/><rect x="27" y="12" width="5" height="1.2"/><rect x="34.5" y="12" width="3" height="1.2"/><rect x="40" y="12" width="5" height="1.2"/><rect x="0" y="14" width="9" height="1.2"/><rect x="11" y="14" width="12.5" height="1.2"/><rect x="27" y="14" width="5" height="1.2"/><rect x="35" y="14" width="2" height="1.2"/><rect x="40" y="14" width="5" height="1.2"/></svg></div>
+    <span class="cert-cat">Systems</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="5" rx="1"/><rect x="3" y="10" width="18" height="5" rx="1"/><rect x="3" y="17" width="18" height="4" rx="1"/><line x1="7" y1="5.5" x2="7.01" y2="5.5"/><line x1="7" y1="12.5" x2="7.01" y2="12.5"/></svg></div>
+    <div>
+      <h3>IT Fundamentals</h3>
+      <span class="cert-issuer">IBM</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://www.credly.com/badges/48fcc13c-fc09-4a24-9d79-f3630b23a173/public_url" class="cert-card" data-category="cyber" data-company="Cisco" aria-label="Cisco Endpoint Security Certification">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><svg width="32" height="17" viewBox="0 0 44 22" fill="currentColor" aria-hidden="true"><rect x="2.5" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="7.1" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="11.7" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="16.3" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="20.9" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="25.5" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="30.1" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="34.7" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="39.3" y="4.15" width="2.2" height="3.2" rx="1.1"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9.4 15.6a2.7 2.7 0 1 0 0 3.8"/><path d="M13.8 14.8v5.4"/><path d="M21.9 15.3c-.4-.4-1-.6-1.8-.6-1.1 0-1.9.5-1.9 1.3 0 1.5 3.9 1 3.9 2.7 0 .9-.9 1.5-2.1 1.5-.9 0-1.6-.2-2.1-.6"/><path d="M29.9 15.6a2.7 2.7 0 1 0 0 3.8"/><circle cx="36" cy="17.5" r="2.7"/></g></svg></div>
-                            <span class="cert-cat">Security</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Endpoint Security</h3>
-                        <span class="cert-issuer">Cisco Academy</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><svg width="32" height="17" viewBox="0 0 44 22" fill="currentColor" aria-hidden="true"><rect x="2.5" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="7.1" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="11.7" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="16.3" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="20.9" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="25.5" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="30.1" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="34.7" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="39.3" y="4.15" width="2.2" height="3.2" rx="1.1"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9.4 15.6a2.7 2.7 0 1 0 0 3.8"/><path d="M13.8 14.8v5.4"/><path d="M21.9 15.3c-.4-.4-1-.6-1.8-.6-1.1 0-1.9.5-1.9 1.3 0 1.5 3.9 1 3.9 2.7 0 .9-.9 1.5-2.1 1.5-.9 0-1.6-.2-2.1-.6"/><path d="M29.9 15.6a2.7 2.7 0 1 0 0 3.8"/><circle cx="36" cy="17.5" r="2.7"/></g></svg></div>
+    <span class="cert-cat">Security</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <div>
+      <h3>Endpoint Security</h3>
+      <span class="cert-issuer">Cisco Academy</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://www.credly.com/badges/ea95911d-8a0f-439f-ab19-a15cbe9d4ccc/public_url" class="cert-card" data-category="cyber" data-company="Cisco" aria-label="Cisco Introduction to Cybersecurity Certification">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><svg width="32" height="17" viewBox="0 0 44 22" fill="currentColor" aria-hidden="true"><rect x="2.5" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="7.1" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="11.7" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="16.3" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="20.9" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="25.5" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="30.1" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="34.7" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="39.3" y="4.15" width="2.2" height="3.2" rx="1.1"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9.4 15.6a2.7 2.7 0 1 0 0 3.8"/><path d="M13.8 14.8v5.4"/><path d="M21.9 15.3c-.4-.4-1-.6-1.8-.6-1.1 0-1.9.5-1.9 1.3 0 1.5 3.9 1 3.9 2.7 0 .9-.9 1.5-2.1 1.5-.9 0-1.6-.2-2.1-.6"/><path d="M29.9 15.6a2.7 2.7 0 1 0 0 3.8"/><circle cx="36" cy="17.5" r="2.7"/></g></svg></div>
-                            <span class="cert-cat">Security</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Introduction to Cybersecurity</h3>
-                        <span class="cert-issuer">Cisco Academy</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><svg width="32" height="17" viewBox="0 0 44 22" fill="currentColor" aria-hidden="true"><rect x="2.5" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="7.1" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="11.7" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="16.3" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="20.9" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="25.5" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="30.1" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="34.7" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="39.3" y="4.15" width="2.2" height="3.2" rx="1.1"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9.4 15.6a2.7 2.7 0 1 0 0 3.8"/><path d="M13.8 14.8v5.4"/><path d="M21.9 15.3c-.4-.4-1-.6-1.8-.6-1.1 0-1.9.5-1.9 1.3 0 1.5 3.9 1 3.9 2.7 0 .9-.9 1.5-2.1 1.5-.9 0-1.6-.2-2.1-.6"/><path d="M29.9 15.6a2.7 2.7 0 1 0 0 3.8"/><circle cx="36" cy="17.5" r="2.7"/></g></svg></div>
+    <span class="cert-cat">Security</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+    <div>
+      <h3>Introduction to Cybersecurity</h3>
+      <span class="cert-issuer">Cisco Academy</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://www.credly.com/badges/8500fb4b-3d21-4def-a6a6-7756efa7a85a/public_url" class="cert-card" data-category="ai" data-company="Cisco" aria-label="Cisco Introduction to IoT Certification">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><svg width="32" height="17" viewBox="0 0 44 22" fill="currentColor" aria-hidden="true"><rect x="2.5" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="7.1" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="11.7" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="16.3" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="20.9" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="25.5" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="30.1" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="34.7" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="39.3" y="4.15" width="2.2" height="3.2" rx="1.1"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9.4 15.6a2.7 2.7 0 1 0 0 3.8"/><path d="M13.8 14.8v5.4"/><path d="M21.9 15.3c-.4-.4-1-.6-1.8-.6-1.1 0-1.9.5-1.9 1.3 0 1.5 3.9 1 3.9 2.7 0 .9-.9 1.5-2.1 1.5-.9 0-1.6-.2-2.1-.6"/><path d="M29.9 15.6a2.7 2.7 0 1 0 0 3.8"/><circle cx="36" cy="17.5" r="2.7"/></g></svg></div>
-                            <span class="cert-cat">AI &amp; Compute</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Introduction to IoT</h3>
-                        <span class="cert-issuer">Cisco Academy</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><svg width="32" height="17" viewBox="0 0 44 22" fill="currentColor" aria-hidden="true"><rect x="2.5" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="7.1" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="11.7" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="16.3" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="20.9" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="25.5" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="30.1" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="34.7" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="39.3" y="4.15" width="2.2" height="3.2" rx="1.1"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9.4 15.6a2.7 2.7 0 1 0 0 3.8"/><path d="M13.8 14.8v5.4"/><path d="M21.9 15.3c-.4-.4-1-.6-1.8-.6-1.1 0-1.9.5-1.9 1.3 0 1.5 3.9 1 3.9 2.7 0 .9-.9 1.5-2.1 1.5-.9 0-1.6-.2-2.1-.6"/><path d="M29.9 15.6a2.7 2.7 0 1 0 0 3.8"/><circle cx="36" cy="17.5" r="2.7"/></g></svg></div>
+    <span class="cert-cat">AI &amp; Compute</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg></div>
+    <div>
+      <h3>Introduction to IoT</h3>
+      <span class="cert-issuer">Cisco Academy</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://www.credly.com/badges/a30c7ec2-d20d-4214-9685-ce94268993f5/public_url" class="cert-card" data-category="ai" data-company="Cisco" aria-label="Cisco Introduction to Modern AI Certification">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><svg width="32" height="17" viewBox="0 0 44 22" fill="currentColor" aria-hidden="true"><rect x="2.5" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="7.1" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="11.7" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="16.3" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="20.9" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="25.5" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="30.1" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="34.7" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="39.3" y="4.15" width="2.2" height="3.2" rx="1.1"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9.4 15.6a2.7 2.7 0 1 0 0 3.8"/><path d="M13.8 14.8v5.4"/><path d="M21.9 15.3c-.4-.4-1-.6-1.8-.6-1.1 0-1.9.5-1.9 1.3 0 1.5 3.9 1 3.9 2.7 0 .9-.9 1.5-2.1 1.5-.9 0-1.6-.2-2.1-.6"/><path d="M29.9 15.6a2.7 2.7 0 1 0 0 3.8"/><circle cx="36" cy="17.5" r="2.7"/></g></svg></div>
-                            <span class="cert-cat">AI &amp; Compute</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/><circle cx="19" cy="5" r="1.5"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Introduction to Modern AI</h3>
-                        <span class="cert-issuer">Cisco Academy</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><svg width="32" height="17" viewBox="0 0 44 22" fill="currentColor" aria-hidden="true"><rect x="2.5" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="7.1" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="11.7" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="16.3" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="20.9" y="4.15" width="2.2" height="3.2" rx="1.1"/><rect x="25.5" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="30.1" y="0.5" width="2.2" height="10.5" rx="1.1"/><rect x="34.7" y="2.5" width="2.2" height="6.5" rx="1.1"/><rect x="39.3" y="4.15" width="2.2" height="3.2" rx="1.1"/><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M9.4 15.6a2.7 2.7 0 1 0 0 3.8"/><path d="M13.8 14.8v5.4"/><path d="M21.9 15.3c-.4-.4-1-.6-1.8-.6-1.1 0-1.9.5-1.9 1.3 0 1.5 3.9 1 3.9 2.7 0 .9-.9 1.5-2.1 1.5-.9 0-1.6-.2-2.1-.6"/><path d="M29.9 15.6a2.7 2.7 0 1 0 0 3.8"/><circle cx="36" cy="17.5" r="2.7"/></g></svg></div>
+    <span class="cert-cat">AI &amp; Compute</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/><circle cx="19" cy="5" r="1.5"/></svg></div>
+    <div>
+      <h3>Introduction to Modern AI</h3>
+      <span class="cert-issuer">Cisco Academy</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://edu.google.accredible.com/0050227f-a195-495a-a2b4-9acfd849f131#acc.Ui4IORL2" class="cert-card" data-category="ai" data-company="Google" aria-label="Google Gemini Certified University Student">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.98h5.33c-.23 1.25-.97 2.31-2.07 3.03v2.52h3.35c1.96-1.81 3.09-4.47 3.09-7.53 0-.67-.06-1.32-.18-1.94z"/><path d="M12.18 21c2.78 0 5.12-.92 6.83-2.5l-3.35-2.52c-.92.62-2.1.99-3.48.99-2.67 0-4.93-1.8-5.74-4.22H2.98v2.6C4.69 18.79 8.16 21 12.18 21z"/><path d="M6.44 12.75c-.21-.62-.33-1.28-.33-1.97s.12-1.35.33-1.97V6.21H2.98C2.31 7.55 1.93 9.07 1.93 10.78s.38 3.23 1.05 4.57l3.46-2.6z"/><path d="M12.18 4.77c1.51 0 2.87.52 3.94 1.54l2.95-2.95C17.3 1.62 14.96.78 12.18.78 8.16.78 4.69 2.99 2.98 6.21l3.46 2.6c.81-2.42 3.07-4.22 5.74-4.22z"/></svg></div>
-                            <span class="cert-cat">AI &amp; Compute</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1C12 7.075 7.075 12 1 12c6.075 0 11 4.925 11 11 0-6.075 4.925-11 11-11-6.075 0-11-4.925-11-11z"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Gemini Certified University Student</h3>
-                        <span class="cert-issuer">Google for Education</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.98h5.33c-.23 1.25-.97 2.31-2.07 3.03v2.52h3.35c1.96-1.81 3.09-4.47 3.09-7.53 0-.67-.06-1.32-.18-1.94z"/><path d="M12.18 21c2.78 0 5.12-.92 6.83-2.5l-3.35-2.52c-.92.62-2.1.99-3.48.99-2.67 0-4.93-1.8-5.74-4.22H2.98v2.6C4.69 18.79 8.16 21 12.18 21z"/><path d="M6.44 12.75c-.21-.62-.33-1.28-.33-1.97s.12-1.35.33-1.97V6.21H2.98C2.31 7.55 1.93 9.07 1.93 10.78s.38 3.23 1.05 4.57l3.46-2.6z"/><path d="M12.18 4.77c1.51 0 2.87.52 3.94 1.54l2.95-2.95C17.3 1.62 14.96.78 12.18.78 8.16.78 4.69 2.99 2.98 6.21l3.46 2.6c.81-2.42 3.07-4.22 5.74-4.22z"/></svg></div>
+    <span class="cert-cat">AI &amp; Compute</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1C12 7.075 7.075 12 1 12c6.075 0 11 4.925 11 11 0-6.075 4.925-11 11-11-6.075 0-11-4.925-11-11z"/></svg></div>
+    <div>
+      <h3>Gemini Certified University Student</h3>
+      <span class="cert-issuer">Google for Education</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://www.coursera.org/account/accomplishments/specialization/certificate/A4LJNM9B9I8R" class="cert-card" data-category="ai" data-company="Google" aria-label="Google AI Professional Certificate">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.98h5.33c-.23 1.25-.97 2.31-2.07 3.03v2.52h3.35c1.96-1.81 3.09-4.47 3.09-7.53 0-.67-.06-1.32-.18-1.94z"/><path d="M12.18 21c2.78 0 5.12-.92 6.83-2.5l-3.35-2.52c-.92.62-2.1.99-3.48.99-2.67 0-4.93-1.8-5.74-4.22H2.98v2.6C4.69 18.79 8.16 21 12.18 21z"/><path d="M6.44 12.75c-.21-.62-.33-1.28-.33-1.97s.12-1.35.33-1.97V6.21H2.98C2.31 7.55 1.93 9.07 1.93 10.78s.38 3.23 1.05 4.57l3.46-2.6z"/><path d="M12.18 4.77c1.51 0 2.87.52 3.94 1.54l2.95-2.95C17.3 1.62 14.96.78 12.18.78 8.16.78 4.69 2.99 2.98 6.21l3.46 2.6c.81-2.42 3.07-4.22 5.74-4.22z"/></svg></div>
-                            <span class="cert-cat">AI &amp; Compute</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 2C11 6.97 6.97 11 2 11c4.97 0 9 4.03 9 9 0-4.97 4.03-9 9-9-4.97 0-9-4.03-9-9z"/><path d="M19 14c0 2.21-1.79 4-4 4 2.21 0 4 1.79 4 4 0-2.21 1.79-4 4-4-2.21 0-4-1.79-4-4z" opacity="0.75"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Google AI Professional Certificate</h3>
-                        <span class="cert-issuer">Google</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.98h5.33c-.23 1.25-.97 2.31-2.07 3.03v2.52h3.35c1.96-1.81 3.09-4.47 3.09-7.53 0-.67-.06-1.32-.18-1.94z"/><path d="M12.18 21c2.78 0 5.12-.92 6.83-2.5l-3.35-2.52c-.92.62-2.1.99-3.48.99-2.67 0-4.93-1.8-5.74-4.22H2.98v2.6C4.69 18.79 8.16 21 12.18 21z"/><path d="M6.44 12.75c-.21-.62-.33-1.28-.33-1.97s.12-1.35.33-1.97V6.21H2.98C2.31 7.55 1.93 9.07 1.93 10.78s.38 3.23 1.05 4.57l3.46-2.6z"/><path d="M12.18 4.77c1.51 0 2.87.52 3.94 1.54l2.95-2.95C17.3 1.62 14.96.78 12.18.78 8.16.78 4.69 2.99 2.98 6.21l3.46 2.6c.81-2.42 3.07-4.22 5.74-4.22z"/></svg></div>
+    <span class="cert-cat">AI &amp; Compute</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 2C11 6.97 6.97 11 2 11c4.97 0 9 4.03 9 9 0-4.97 4.03-9 9-9-4.97 0-9-4.03-9-9z"/><path d="M19 14c0 2.21-1.79 4-4 4 2.21 0 4 1.79 4 4 0-2.21 1.79-4 4-4-2.21 0-4-1.79-4-4z" opacity="0.75"/></svg></div>
+    <div>
+      <h3>Google AI Professional Certificate</h3>
+      <span class="cert-issuer">Google</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://courses.cognitiveclass.ai/certificates/52b46ee682bb4f268e0a64bd71d82c4b" class="cert-card" data-category="ai" data-company="IBM" aria-label="IBM Accelerating Deep Learning with GPUs Certificate">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><svg width="26" height="10" viewBox="0 0 46 16" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="9" height="1.2"/><rect x="11" y="0" width="12.5" height="1.2"/><rect x="27" y="0" width="5" height="1.2"/><rect x="40" y="0" width="5" height="1.2"/><rect x="0" y="2" width="9" height="1.2"/><rect x="11" y="2" width="13.5" height="1.2"/><rect x="27" y="2" width="5.5" height="1.2"/><rect x="39.5" y="2" width="5.5" height="1.2"/><rect x="2.5" y="4" width="4" height="1.2"/><rect x="13" y="4" width="3" height="1.2"/><rect x="21" y="4" width="3.5" height="1.2"/><rect x="29" y="4" width="4.5" height="1.2"/><rect x="38.5" y="4" width="4.5" height="1.2"/><rect x="2.5" y="6" width="4" height="1.2"/><rect x="13" y="6" width="10.5" height="1.2"/><rect x="29" y="6" width="5" height="1.2"/><rect x="38" y="6" width="5" height="1.2"/><rect x="2.5" y="8" width="4" height="1.2"/><rect x="13" y="8" width="10.5" height="1.2"/><rect x="29" y="8" width="3" height="1.2"/><rect x="33" y="8" width="6" height="1.2"/><rect x="40" y="8" width="3" height="1.2"/><rect x="2.5" y="10" width="4" height="1.2"/><rect x="13" y="10" width="3" height="1.2"/><rect x="21" y="10" width="3.5" height="1.2"/><rect x="29" y="10" width="3" height="1.2"/><rect x="34" y="10" width="4" height="1.2"/><rect x="40" y="10" width="3" height="1.2"/><rect x="0" y="12" width="9" height="1.2"/><rect x="11" y="12" width="13.5" height="1.2"/><rect x="27" y="12" width="5" height="1.2"/><rect x="34.5" y="12" width="3" height="1.2"/><rect x="40" y="12" width="5" height="1.2"/><rect x="0" y="14" width="9" height="1.2"/><rect x="11" y="14" width="12.5" height="1.2"/><rect x="27" y="14" width="5" height="1.2"/><rect x="35" y="14" width="2" height="1.2"/><rect x="40" y="14" width="5" height="1.2"/></svg></div>
-                            <span class="cert-cat">AI &amp; Compute</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5v14M2 8h2M2 16h2"/><rect x="4" y="6" width="18" height="10" rx="2"/><circle cx="10" cy="11" r="2.5"/><circle cx="17" cy="11" r="2.5"/><path d="M8 16v3h7v-3"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Accelerating DL with GPUs</h3>
-                        <span class="cert-issuer">IBM | Cognitive Class</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><svg width="26" height="10" viewBox="0 0 46 16" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="9" height="1.2"/><rect x="11" y="0" width="12.5" height="1.2"/><rect x="27" y="0" width="5" height="1.2"/><rect x="40" y="0" width="5" height="1.2"/><rect x="0" y="2" width="9" height="1.2"/><rect x="11" y="2" width="13.5" height="1.2"/><rect x="27" y="2" width="5.5" height="1.2"/><rect x="39.5" y="2" width="5.5" height="1.2"/><rect x="2.5" y="4" width="4" height="1.2"/><rect x="13" y="4" width="3" height="1.2"/><rect x="21" y="4" width="3.5" height="1.2"/><rect x="29" y="4" width="4.5" height="1.2"/><rect x="38.5" y="4" width="4.5" height="1.2"/><rect x="2.5" y="6" width="4" height="1.2"/><rect x="13" y="6" width="10.5" height="1.2"/><rect x="29" y="6" width="5" height="1.2"/><rect x="38" y="6" width="5" height="1.2"/><rect x="2.5" y="8" width="4" height="1.2"/><rect x="13" y="8" width="10.5" height="1.2"/><rect x="29" y="8" width="3" height="1.2"/><rect x="33" y="8" width="6" height="1.2"/><rect x="40" y="8" width="3" height="1.2"/><rect x="2.5" y="10" width="4" height="1.2"/><rect x="13" y="10" width="3" height="1.2"/><rect x="21" y="10" width="3.5" height="1.2"/><rect x="29" y="10" width="3" height="1.2"/><rect x="34" y="10" width="4" height="1.2"/><rect x="40" y="10" width="3" height="1.2"/><rect x="0" y="12" width="9" height="1.2"/><rect x="11" y="12" width="13.5" height="1.2"/><rect x="27" y="12" width="5" height="1.2"/><rect x="34.5" y="12" width="3" height="1.2"/><rect x="40" y="12" width="5" height="1.2"/><rect x="0" y="14" width="9" height="1.2"/><rect x="11" y="14" width="12.5" height="1.2"/><rect x="27" y="14" width="5" height="1.2"/><rect x="35" y="14" width="2" height="1.2"/><rect x="40" y="14" width="5" height="1.2"/></svg></div>
+    <span class="cert-cat">AI &amp; Compute</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5v14M2 8h2M2 16h2"/><rect x="4" y="6" width="18" height="10" rx="2"/><circle cx="10" cy="11" r="2.5"/><circle cx="17" cy="11" r="2.5"/><path d="M8 16v3h7v-3"/></svg></div>
+    <div>
+      <h3>Accelerating DL with GPUs</h3>
+      <span class="cert-issuer">IBM | Cognitive Class</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://www.coursera.org/account/accomplishments/certificate/HMI0XKH8WBD5" class="cert-card" data-category="dev" data-company="Google" aria-label="Google Introduction to Git and GitHub Certificate">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.98h5.33c-.23 1.25-.97 2.31-2.07 3.03v2.52h3.35c1.96-1.81 3.09-4.47 3.09-7.53 0-.67-.06-1.32-.18-1.94z"/><path d="M12.18 21c2.78 0 5.12-.92 6.83-2.5l-3.35-2.52c-.92.62-2.1.99-3.48.99-2.67 0-4.93-1.8-5.74-4.22H2.98v2.6C4.69 18.79 8.16 21 12.18 21z"/><path d="M6.44 12.75c-.21-.62-.33-1.28-.33-1.97s.12-1.35.33-1.97V6.21H2.98C2.31 7.55 1.93 9.07 1.93 10.78s.38 3.23 1.05 4.57l3.46-2.6z"/><path d="M12.18 4.77c1.51 0 2.87.52 3.94 1.54l2.95-2.95C17.3 1.62 14.96.78 12.18.78 8.16.78 4.69 2.99 2.98 6.21l3.46 2.6c.81-2.42 3.07-4.22 5.74-4.22z"/></svg></div>
-                            <span class="cert-cat">Dev</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><img src="icons/git.svg" alt="" aria-hidden="true" width="40" height="40" decoding="async"></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Introduction to Git and GitHub</h3>
-                        <span class="cert-issuer">Google</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.35 11.1h-9.17v2.98h5.33c-.23 1.25-.97 2.31-2.07 3.03v2.52h3.35c1.96-1.81 3.09-4.47 3.09-7.53 0-.67-.06-1.32-.18-1.94z"/><path d="M12.18 21c2.78 0 5.12-.92 6.83-2.5l-3.35-2.52c-.92.62-2.1.99-3.48.99-2.67 0-4.93-1.8-5.74-4.22H2.98v2.6C4.69 18.79 8.16 21 12.18 21z"/><path d="M6.44 12.75c-.21-.62-.33-1.28-.33-1.97s.12-1.35.33-1.97V6.21H2.98C2.31 7.55 1.93 9.07 1.93 10.78s.38 3.23 1.05 4.57l3.46-2.6z"/><path d="M12.18 4.77c1.51 0 2.87.52 3.94 1.54l2.95-2.95C17.3 1.62 14.96.78 12.18.78 8.16.78 4.69 2.99 2.98 6.21l3.46 2.6c.81-2.42 3.07-4.22 5.74-4.22z"/></svg></div>
+    <span class="cert-cat">Dev</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><img src="icons/git.svg" alt="" aria-hidden="true" width="40" height="40" decoding="async"></div>
+    <div>
+      <h3>Introduction to Git and GitHub</h3>
+      <span class="cert-issuer">Google</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://www.hackerrank.com/certificates/89f4c8e0456d" class="cert-card" data-category="dev" data-company="HackerRank" aria-label="HackerRank Python Basic Certificate">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1L21 6.2v11.6L12 23 3 17.8V6.2L12 1zm-3.5 6.5v9h2.2v-3.5h2.6v3.5h2.2v-9h-2.2v3.5h-2.6V7.5H8.5z"/></svg></div>
-                            <span class="cert-cat">Dev</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><img src="icons/python.svg" alt="" aria-hidden="true" width="40" height="40" decoding="async"></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Python (Basic)</h3>
-                        <span class="cert-issuer">HackerRank</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1L21 6.2v11.6L12 23 3 17.8V6.2L12 1zm-3.5 6.5v9h2.2v-3.5h2.6v3.5h2.2v-9h-2.2v3.5h-2.6V7.5H8.5z"/></svg></div>
+    <span class="cert-cat">Dev</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><img src="icons/python.svg" alt="" aria-hidden="true" width="40" height="40" decoding="async"></div>
+    <div>
+      <h3>Python (Basic)</h3>
+      <span class="cert-issuer">HackerRank</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://courses.cognitiveclass.ai/certificates/user/certificates" class="cert-card" data-category="dev" data-company="IBM" aria-label="IBM Docker Essentials Certificate">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><svg width="26" height="10" viewBox="0 0 46 16" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="9" height="1.2"/><rect x="11" y="0" width="12.5" height="1.2"/><rect x="27" y="0" width="5" height="1.2"/><rect x="40" y="0" width="5" height="1.2"/><rect x="0" y="2" width="9" height="1.2"/><rect x="11" y="2" width="13.5" height="1.2"/><rect x="27" y="2" width="5.5" height="1.2"/><rect x="39.5" y="2" width="5.5" height="1.2"/><rect x="2.5" y="4" width="4" height="1.2"/><rect x="13" y="4" width="3" height="1.2"/><rect x="21" y="4" width="3.5" height="1.2"/><rect x="29" y="4" width="4.5" height="1.2"/><rect x="38.5" y="4" width="4.5" height="1.2"/><rect x="2.5" y="6" width="4" height="1.2"/><rect x="13" y="6" width="10.5" height="1.2"/><rect x="29" y="6" width="5" height="1.2"/><rect x="38" y="6" width="5" height="1.2"/><rect x="2.5" y="8" width="4" height="1.2"/><rect x="13" y="8" width="10.5" height="1.2"/><rect x="29" y="8" width="3" height="1.2"/><rect x="33" y="8" width="6" height="1.2"/><rect x="40" y="8" width="3" height="1.2"/><rect x="2.5" y="10" width="4" height="1.2"/><rect x="13" y="10" width="3" height="1.2"/><rect x="21" y="10" width="3.5" height="1.2"/><rect x="29" y="10" width="3" height="1.2"/><rect x="34" y="10" width="4" height="1.2"/><rect x="40" y="10" width="3" height="1.2"/><rect x="0" y="12" width="9" height="1.2"/><rect x="11" y="12" width="13.5" height="1.2"/><rect x="27" y="12" width="5" height="1.2"/><rect x="34.5" y="12" width="3" height="1.2"/><rect x="40" y="12" width="5" height="1.2"/><rect x="0" y="14" width="9" height="1.2"/><rect x="11" y="14" width="12.5" height="1.2"/><rect x="27" y="14" width="5" height="1.2"/><rect x="35" y="14" width="2" height="1.2"/><rect x="40" y="14" width="5" height="1.2"/></svg></div>
-                            <span class="cert-cat">Dev</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><img src="icons/docker.svg" alt="" aria-hidden="true" width="40" height="40" decoding="async"></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Docker Essentials</h3>
-                        <span class="cert-issuer">IBM | Cognitive Class</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><svg width="26" height="10" viewBox="0 0 46 16" fill="currentColor" aria-hidden="true"><rect x="0" y="0" width="9" height="1.2"/><rect x="11" y="0" width="12.5" height="1.2"/><rect x="27" y="0" width="5" height="1.2"/><rect x="40" y="0" width="5" height="1.2"/><rect x="0" y="2" width="9" height="1.2"/><rect x="11" y="2" width="13.5" height="1.2"/><rect x="27" y="2" width="5.5" height="1.2"/><rect x="39.5" y="2" width="5.5" height="1.2"/><rect x="2.5" y="4" width="4" height="1.2"/><rect x="13" y="4" width="3" height="1.2"/><rect x="21" y="4" width="3.5" height="1.2"/><rect x="29" y="4" width="4.5" height="1.2"/><rect x="38.5" y="4" width="4.5" height="1.2"/><rect x="2.5" y="6" width="4" height="1.2"/><rect x="13" y="6" width="10.5" height="1.2"/><rect x="29" y="6" width="5" height="1.2"/><rect x="38" y="6" width="5" height="1.2"/><rect x="2.5" y="8" width="4" height="1.2"/><rect x="13" y="8" width="10.5" height="1.2"/><rect x="29" y="8" width="3" height="1.2"/><rect x="33" y="8" width="6" height="1.2"/><rect x="40" y="8" width="3" height="1.2"/><rect x="2.5" y="10" width="4" height="1.2"/><rect x="13" y="10" width="3" height="1.2"/><rect x="21" y="10" width="3.5" height="1.2"/><rect x="29" y="10" width="3" height="1.2"/><rect x="34" y="10" width="4" height="1.2"/><rect x="40" y="10" width="3" height="1.2"/><rect x="0" y="12" width="9" height="1.2"/><rect x="11" y="12" width="13.5" height="1.2"/><rect x="27" y="12" width="5" height="1.2"/><rect x="34.5" y="12" width="3" height="1.2"/><rect x="40" y="12" width="5" height="1.2"/><rect x="0" y="14" width="9" height="1.2"/><rect x="11" y="14" width="12.5" height="1.2"/><rect x="27" y="14" width="5" height="1.2"/><rect x="35" y="14" width="2" height="1.2"/><rect x="40" y="14" width="5" height="1.2"/></svg></div>
+    <span class="cert-cat">Dev</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><img src="icons/docker.svg" alt="" aria-hidden="true" width="40" height="40" decoding="async"></div>
+    <div>
+      <h3>Docker Essentials</h3>
+      <span class="cert-issuer">IBM | Cognitive Class</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://credsverse.com/credentials/a3dd9ff7-2950-470a-b7a1-99cc2d9a3055?preview=1" class="cert-card" data-category="design" data-company="Figma" aria-label="Figma Summer Camp Certificate">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><img src="icons/figma.svg" alt="" aria-hidden="true" width="16" height="16" decoding="async"></div>
-                            <span class="cert-cat">Design</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Figma Summer Camp</h3>
-                        <span class="cert-issuer">Figma</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><img src="icons/figma.svg" alt="" aria-hidden="true" width="16" height="16" decoding="async"></div>
+    <span class="cert-cat">Design</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+    <div>
+      <h3>Figma Summer Camp</h3>
+      <span class="cert-issuer">Figma</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://verify.skilljar.com/c/r448pjhf3cb8" class="cert-card" data-category="notion" data-company="Notion" data-rank="1" aria-label="Notion Essentials Badge">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><img src="icons/notion.svg" alt="" aria-hidden="true" width="16" height="16" decoding="async"></div>
-                            <span class="cert-cat">Notion</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><img src="icons/notion.svg" alt="" aria-hidden="true" width="40" height="40" decoding="async"></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Notion Essentials</h3>
-                        <span class="cert-issuer">Notion Academy</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><img src="icons/notion.svg" alt="" aria-hidden="true" width="16" height="16" decoding="async"></div>
+    <span class="cert-cat">Notion</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><img src="icons/notion.svg" alt="" aria-hidden="true" width="40" height="40" decoding="async"></div>
+    <div>
+      <h3>Notion Essentials</h3>
+      <span class="cert-issuer">Notion Academy</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://verify.skilljar.com/c/ixzcha7b5vuw" class="cert-card" data-category="notion" data-company="Notion" data-rank="2" aria-label="Notion Workflows Badge">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><img src="icons/notion.svg" alt="" aria-hidden="true" width="16" height="16" decoding="async"></div>
-                            <span class="cert-cat">Notion</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/><path d="M18 9v6"/><polyline points="15 12 18 15 21 12"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Notion Workflows</h3>
-                        <span class="cert-issuer">Notion Academy</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><img src="icons/notion.svg" alt="" aria-hidden="true" width="16" height="16" decoding="async"></div>
+    <span class="cert-cat">Notion</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/><path d="M18 9v6"/><polyline points="15 12 18 15 21 12"/></svg></div>
+    <div>
+      <h3>Notion Workflows</h3>
+      <span class="cert-issuer">Notion Academy</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://verify.skilljar.com/c/5a38h8bb583z" class="cert-card" data-category="notion" data-company="Notion" data-rank="3" aria-label="Notion Advanced Badge">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><img src="icons/notion.svg" alt="" aria-hidden="true" width="16" height="16" decoding="async"></div>
-                            <span class="cert-cat">Notion</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Notion Advanced</h3>
-                        <span class="cert-issuer">Notion Academy</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><img src="icons/notion.svg" alt="" aria-hidden="true" width="16" height="16" decoding="async"></div>
+    <span class="cert-cat">Notion</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+    <div>
+      <h3>Notion Advanced</h3>
+      <span class="cert-issuer">Notion Academy</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://verify.skilljar.com/c/mnpiybjgn4hq" class="cert-card" data-category="notion" data-company="Notion" data-rank="4" aria-label="Notion AI Badge">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><img src="icons/notion.svg" alt="" aria-hidden="true" width="16" height="16" decoding="async"></div>
-                            <span class="cert-cat">Notion</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/><path d="M19 2L20.2 5.8L24 7L20.2 8.2L19 12L17.8 8.2L14 7L17.8 5.8L19 2Z" opacity="0.75"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>Notion AI</h3>
-                        <span class="cert-issuer">Notion Academy</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><img src="icons/notion.svg" alt="" aria-hidden="true" width="16" height="16" decoding="async"></div>
+    <span class="cert-cat">Notion</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/><path d="M19 2L20.2 5.8L24 7L20.2 8.2L19 12L17.8 8.2L14 7L17.8 5.8L19 2Z" opacity="0.75"/></svg></div>
+    <div>
+      <h3>Notion AI</h3>
+      <span class="cert-issuer">Notion Academy</span>
+    </div>
+  </div>
+</button>
 
                 <button type="button" data-external="https://cert.efset.org/en/FSfjU3" class="cert-card" data-category="lang" data-company="EF SET" aria-label="EF SET English Certificate 78/100 C2 Proficient">
-                    <div class="cert-tile">
-                        <div class="cert-tile-head">
-                            <div class="cert-company-logo"><svg width="20" height="13" viewBox="0 0 24 16" fill="currentColor" aria-hidden="true"><path d="M1 2h9v2.4H3.8v2.3h5.4v2.4H3.8v2.5H10V14H1V2zm11 0h10v2.4h-7.2v2.4h6.2v2.4h-6.2V14H12V2z"/></svg></div>
-                            <span class="cert-cat">Languages</span>
-                        </div>
-                        <div class="cert-tile-center">
-                            <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
-                        </div>
-                        <span class="red-square" aria-hidden="true"></span>
-                    </div>
-                    <div class="cert-meta-caption">
-                        <h3>EF SET 78/100 (C2 Proficient)</h3>
-                        <span class="cert-issuer">EF SET</span>
-                    </div>
-                </button>
+  <div class="cert-head">
+    <div class="cert-company-logo"><svg width="20" height="13" viewBox="0 0 24 16" fill="currentColor" aria-hidden="true"><path d="M1 2h9v2.4H3.8v2.3h5.4v2.4H3.8v2.5H10V14H1V2zm11 0h10v2.4h-7.2v2.4h6.2v2.4h-6.2V14H12V2z"/></svg></div>
+    <span class="cert-cat">Languages</span>
+  </div>
+  <div class="cert-body">
+    <div class="cert-subject-icon"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
+    <div>
+      <h3>EF SET 78/100 (C2 Proficient)</h3>
+      <span class="cert-issuer">EF SET</span>
+    </div>
+  </div>
+</button>
             </div>
         </div>
     </section>

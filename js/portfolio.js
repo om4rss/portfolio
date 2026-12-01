@@ -373,23 +373,26 @@
       cursorEl.classList.remove('is-hover', 'is-text');
     };
 
-    window.addEventListener(
-      'pointermove',
-      (e) => {
-        targetX = e.clientX;
-        targetY = e.clientY;
-        if (!cursorEl.classList.contains('is-visible')) cursorEl.classList.add('is-visible');
-        updateCursorState(e.target, e.clientX, e.clientY);
-        if (!cursorRaf) cursorRaf = requestAnimationFrame(renderCursor);
-      },
-      { passive: true }
-    );
+    const handleMove = (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!cursorEl.classList.contains('is-visible')) {
+        cursorEl.classList.add('is-visible');
+        document.documentElement.classList.add('has-custom-cursor');
+      }
+      updateCursorState(e.target, e.clientX, e.clientY);
+      if (!cursorRaf) cursorRaf = requestAnimationFrame(renderCursor);
+    };
+
+    window.addEventListener('pointermove', handleMove, { passive: true });
+    window.addEventListener('mousemove', handleMove, { passive: true });
 
     window.addEventListener('pointerdown', () => cursorEl.classList.add('is-pressed'), { passive: true });
     window.addEventListener('pointerup', () => cursorEl.classList.remove('is-pressed'), { passive: true });
 
     document.addEventListener('pointerleave', () => {
       cursorEl.classList.remove('is-visible', 'is-hover', 'is-text', 'is-pressed');
+      document.documentElement.classList.remove('has-custom-cursor');
     });
   }
 
