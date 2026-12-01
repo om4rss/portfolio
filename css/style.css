@@ -33,7 +33,7 @@
 :root[data-theme="light"] {
     --bg: #FFFFFF;
     --ink: #37352F;
-    --accent: #FF7D6C;
+    --accent: #FFB0A5;
     --on-accent: #37352F;
     --surface: rgba(55, 53, 47, 0.035);
     --surface-hover: rgba(55, 53, 47, 0.07);
@@ -43,7 +43,7 @@
     --ink-secondary: rgba(55, 53, 47, 0.78);
     --ink-muted: rgba(55, 53, 47, 0.58);
     --ink-dim: rgba(55, 53, 47, 0.45);
-    --accent-soft: rgba(255, 125, 108, 0.18);
+    --accent-soft: rgba(255, 176, 165, 0.28);
     --cursor-base-bg: rgba(55, 53, 47, 0.32);
     --cursor-base-border: rgba(55, 53, 47, 0.78);
     --cursor-shadow: rgba(55, 53, 47, 0.2);
@@ -169,6 +169,16 @@ button {
     background: var(--cursor-base-bg);
     border: 1.5px solid var(--cursor-base-border);
     box-shadow: 0 0 8px var(--cursor-shadow);
+    transition: width 0.16s var(--ease), height 0.16s var(--ease), inset 0.16s var(--ease), border-radius 0.16s var(--ease), background-color 0.14s ease, border-color 0.14s ease;
+}
+.amd-cursor.is-text .cursor-base {
+    inset: -1px 8px;
+    width: 2px;
+    height: 20px;
+    border-radius: 1px;
+    background: var(--cursor-base-border);
+    border-width: 0;
+    box-shadow: none;
 }
 .cursor-accent {
     position: absolute;
@@ -601,6 +611,11 @@ main#main.is-swapping {
     transform: scale(1.02);
     border-color: var(--border-strong);
     background: var(--surface-hover);
+}
+.home-email-btn.is-copied {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
 }
 
 .home-work-btn {

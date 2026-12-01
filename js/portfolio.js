@@ -249,43 +249,68 @@
   }
   initCertFilters(document);
 
-  // Copy email helper ("Copied email" confirmation everywhere including Home)
-  function initCopyEmail(root = document) {
-    const btns = root.querySelectorAll('#copy-email-btn, #home-copy-email, .js-copy-email');
+  // Bulletproof Copy Email (navigator.clipboard + textarea fallback + visual confirmation)
+  const emailAddress = 'omardoestech@gmail.com';
+  const copyTextFallback = (text) => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    ta.style.pointerEvents = 'none';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (_) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  };
+
+  document.addEventListener('click', async (e) => {
+    const btn = e.target && e.target.closest && e.target.closest('#copy-email-btn, #home-copy-email, .js-copy-email');
+    if (!btn) return;
+    e.preventDefault();
+
+    let copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(emailAddress);
+        copied = true;
+      }
+    } catch (_) {
+      copied = false;
+    }
+    if (!copied) {
+      copied = copyTextFallback(emailAddress);
+    }
+
+    if (!btn.dataset.defaultText) {
+      btn.dataset.defaultText = btn.textContent;
+    }
+    btn.textContent = copied ? 'Copied email' : emailAddress;
+    btn.classList.add('is-copied');
+
     const statusEl = document.getElementById('copy-status');
-    const emailAddress = 'omardoestech@gmail.com';
+    if (statusEl) {
+      statusEl.textContent = `Copied ${emailAddress} to clipboard.`;
+    }
 
-    btns.forEach((btn) => {
-      if (btn.dataset.copyBound === '1') return;
-      btn.dataset.copyBound = '1';
-      const defaultText = btn.textContent;
-      let timer = null;
+    if (btn._copyTimer) clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => {
+      btn.textContent = btn.dataset.defaultText;
+      btn.classList.remove('is-copied');
+    }, 1800);
+  });
 
-      btn.addEventListener('click', async () => {
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(emailAddress);
-          } else {
-            throw new Error('Clipboard unavailable');
-          }
-        } catch (_) {
-          window.location.href = `mailto:${emailAddress}`;
-          return;
-        }
-
-        btn.textContent = 'Copied email';
-        if (statusEl) statusEl.textContent = `Copied ${emailAddress} to clipboard.`;
-
-        if (timer) clearTimeout(timer);
-        timer = setTimeout(() => {
-          btn.textContent = defaultText;
-        }, 1800);
-      });
-    });
+  function initCopyEmail() {
+    // Handled via document delegation so SPA swaps work automatically
   }
-  initCopyEmail(document);
 
-  // Split Half-White / Half-Red Circle Cursor (exact geometric overlap clip-path)
+  // Split Half-White / Half-Red Circle Cursor + Smooth Text I-Beam Morph
   const cursorEl = document.getElementById('amd-cursor');
   const cursorAccentEl = cursorEl ? cursorEl.querySelector('.cursor-accent') : null;
   if (
@@ -296,8 +321,10 @@
   ) {
     const R = 9;
     const CLICKABLE_SEL = 'a, button, [role="button"], [role="link"], .skill-tag';
+    const TEXT_SEL = 'p, h1, h2, h3, li, .exp-year, .exp-org, .exp-title, .exp-event-title, .exp-event-date, .project-eyebrow, .project-summary, .spec-label, .spec-value, .project-title, .project-desc, .page-lead';
     let targetX = -100;
     let targetY = -100;
+    let lastTarget = null;
     let cursorRaf = null;
 
     const findIntersectingClickable = (cx, cy) => {
@@ -318,6 +345,26 @@
       return null;
     };
 
+    const isPointOverText = (el, x, y) => {
+      if (!el || x < 0 || y < 0 || !document.createRange) return false;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      const range = document.createRange();
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.nodeValue || !node.nodeValue.trim()) continue;
+        range.selectNodeContents(node);
+        const rects = range.getClientRects();
+        for (let i = 0; i < rects.length; i++) {
+          const r = rects[i];
+          if (r.width <= 0 || r.height <= 0) continue;
+          if (x >= r.left - 2 && x <= r.right + 2 && y >= r.top - 1 && y <= r.bottom + 1) {
+            return true;
+          }
+        }
+      }
+      return false;
+    };
+
     const renderCursor = () => {
       cursorRaf = null;
       cursorEl.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
@@ -331,6 +378,7 @@
         const left = Math.max(0, rect.left - (targetX - R));
 
         if (top + bottom < 2 * R && left + right < 2 * R) {
+          cursorEl.classList.remove('is-text');
           cursorAccentEl.style.clipPath = `inset(${top.toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(1)}px ${left.toFixed(1)}px)`;
           cursorAccentEl.style.opacity = '1';
           return;
@@ -338,6 +386,16 @@
       }
 
       cursorAccentEl.style.opacity = '0';
+
+      const hoverEl =
+        lastTarget && lastTarget.isConnected
+          ? lastTarget
+          : targetX >= 0 && targetY >= 0
+          ? document.elementFromPoint(targetX, targetY)
+          : null;
+      const textEl = hoverEl && hoverEl.closest ? hoverEl.closest(TEXT_SEL) : null;
+      const overText = Boolean(textEl && !textEl.closest(CLICKABLE_SEL) && isPointOverText(textEl, targetX, targetY));
+      cursorEl.classList.toggle('is-text', overText);
     };
 
     const scheduleRender = () => {
@@ -347,6 +405,7 @@
     const handleMove = (e) => {
       targetX = e.clientX;
       targetY = e.clientY;
+      lastTarget = e.target;
       if (!cursorEl.classList.contains('is-visible')) {
         cursorEl.classList.add('is-visible');
         document.documentElement.classList.add('has-custom-cursor');
@@ -357,6 +416,7 @@
     window.addEventListener('pointermove', handleMove, { passive: true });
     window.addEventListener('mousemove', handleMove, { passive: true });
     window.addEventListener('scroll', () => {
+      lastTarget = null;
       if (cursorEl.classList.contains('is-visible')) scheduleRender();
     }, { passive: true });
 
@@ -364,7 +424,7 @@
     window.addEventListener('pointerup', () => cursorEl.classList.remove('is-pressed'), { passive: true });
 
     document.addEventListener('pointerleave', () => {
-      cursorEl.classList.remove('is-visible', 'is-pressed');
+      cursorEl.classList.remove('is-visible', 'is-pressed', 'is-text');
       cursorAccentEl.style.opacity = '0';
       document.documentElement.classList.remove('has-custom-cursor');
     });
