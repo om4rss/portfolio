@@ -23,7 +23,7 @@
   window.addEventListener('keydown', injectTracking, { once: true, passive: true });
   window.addEventListener('scroll', injectTracking, { once: true, passive: true });
 
-  // Theme controller (dark default, light toggle)
+  // Theme controller (respects manual toggle across home/gallery/project)
   const themeBtns = document.querySelectorAll('#theme-toggle-btn, .js-theme-toggle');
   if (themeBtns.length) {
     const primaryBtn = document.getElementById('theme-toggle-btn') || themeBtns[0];
@@ -44,7 +44,8 @@
       const attr = document.documentElement.getAttribute('data-theme');
       if (attr === 'dark' || attr === 'light') return attr;
       if (isPixel) return darkMql.matches ? 'dark' : 'light';
-      return 'dark';
+      const pageMode = document.body.getAttribute('data-page') || 'home';
+      return pageMode === 'gallery' ? 'light' : 'dark';
     };
 
     const syncThemeButtons = () => {
@@ -59,6 +60,7 @@
       document.documentElement.setAttribute('data-theme', darkMql.matches ? 'dark' : 'light');
     }
     syncThemeButtons();
+    window.syncThemeButtons = syncThemeButtons;
 
     themeBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -88,24 +90,125 @@
     return /^\/projects\/[a-z0-9-]+$/i.test(clean);
   };
 
-  // Active nav highlight (current page = bright white, others = muted)
-  const navLinks = Array.from(document.querySelectorAll('.primary-nav .nav-link'));
-  const syncActiveNav = (targetPath) => {
-    const clean = normPath(targetPath);
-    const activeRoute = clean.startsWith('/projects/') || clean === '/projects' ? '/' : clean;
-    navLinks.forEach((btn) => {
-      const raw = btn.getAttribute('data-href') || '';
-      const btnPath = raw ? normPath(new URL(raw, window.location.href).pathname) : '';
-      const isMatch = btnPath === activeRoute;
-      btn.classList.toggle('active', isMatch);
-      if (isMatch) {
-        btn.setAttribute('aria-current', 'page');
+  // Live Cairo timecode readout on fixed left rail
+  const railTc = document.getElementById('rail-tc');
+  if (railTc) {
+    let formatter = null;
+    try {
+      formatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Africa/Cairo',
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+    } catch (_) {
+      formatter = null;
+    }
+    const updateRailTime = () => {
+      const now = new Date();
+      const timeStr = formatter ? formatter.format(now) : now.toTimeString().slice(0, 8);
+      railTc.textContent = `CAI ${timeStr}`;
+    };
+    updateRailTime();
+    window.setInterval(updateRailTime, 1000);
+  }
+
+  // Crimson navigation drawer (current route = bright white, others muted)
+  const drawerWrap = document.getElementById('drawer-wrap');
+  const drawerBackdrop = drawerWrap ? drawerWrap.querySelector('.drawer-backdrop') : null;
+  const menuBtn = document.getElementById('menu-btn');
+  const closeBtn = document.getElementById('close-btn');
+  const drawerLinks = drawerWrap ? Array.from(drawerWrap.querySelectorAll('.drawer-link')) : [];
+
+  const pathForControl = (el) => {
+    try {
+      const raw = el.getAttribute('data-href') || '';
+      return raw ? normPath(new URL(raw, window.location.href).pathname) : '';
+    } catch (_) {
+      return '';
+    }
+  };
+
+  const syncDrawerState = (targetPath) => {
+    const cleanTarget = normPath(targetPath);
+    const activeRoute = cleanTarget.startsWith('/projects/') ? '/projects' : cleanTarget;
+    drawerLinks.forEach((link) => {
+      const match = pathForControl(link) === activeRoute;
+      link.classList.toggle('active', match);
+      if (match) {
+        link.setAttribute('aria-current', 'page');
       } else {
-        btn.removeAttribute('aria-current');
+        link.removeAttribute('aria-current');
       }
     });
   };
-  syncActiveNav(window.location.pathname);
+
+  let lastTriggerEl = null;
+  const setDrawerOpen = (open) => {
+    if (!drawerWrap) return;
+    drawerWrap.classList.toggle('is-open', open);
+    drawerWrap.setAttribute('aria-hidden', String(!open));
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      lastTriggerEl = document.activeElement;
+      if (closeBtn) closeBtn.focus();
+    } else if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus();
+      lastTriggerEl = null;
+    }
+  };
+
+  if (menuBtn && drawerWrap) {
+    menuBtn.addEventListener('click', () => {
+      syncDrawerState(window.location.pathname);
+      setDrawerOpen(true);
+    });
+  }
+  if (closeBtn) closeBtn.addEventListener('click', () => setDrawerOpen(false));
+  if (drawerBackdrop) drawerBackdrop.addEventListener('click', () => setDrawerOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawerWrap && drawerWrap.classList.contains('is-open')) {
+      setDrawerOpen(false);
+    }
+  });
+  if (drawerWrap) syncDrawerState(window.location.pathname);
+
+  // Projects dot-filter table & horizontal scroll controls
+  function initProjectsHub(root = document) {
+    const dotBar = root.querySelector('.dot-filters');
+    const dotBtns = root.querySelectorAll('.dot-filter-btn');
+    const rows = Array.from(root.querySelectorAll('.index-row'));
+    if (dotBar && rows.length) {
+      dotBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.dot-filter-btn');
+        if (!btn || btn.classList.contains('active')) return;
+
+        dotBtns.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+
+        const filter = btn.getAttribute('data-filter');
+        rows.forEach((row) => {
+          const tags = (row.getAttribute('data-tags') || '').split(',').map((t) => t.trim());
+          row.classList.toggle('hidden', filter !== 'all' && !tags.includes(filter));
+        });
+      });
+    }
+
+    const track = root.querySelector('.projects-track');
+    const prevBtn = root.querySelector('#projects-prev');
+    const nextBtn = root.querySelector('#projects-next');
+    if (track && prevBtn && nextBtn) {
+      prevBtn.addEventListener('click', () => track.scrollBy({ left: -370, behavior: 'smooth' }));
+      nextBtn.addEventListener('click', () => track.scrollBy({ left: 370, behavior: 'smooth' }));
+    }
+  }
+  initProjectsHub(document);
 
   // Certificates topic filters
   function initCertFilters(root = document) {
@@ -184,7 +287,7 @@
 
   // Copy email helper
   function initCopyEmail(root = document) {
-    const btns = root.querySelectorAll('#copy-email-btn, .js-copy-email');
+    const btns = root.querySelectorAll('#copy-email-btn, #home-copy-email, .js-copy-email');
     const statusEl = document.getElementById('copy-status');
     const emailAddress = 'omardoestech@gmail.com';
 
@@ -207,22 +310,16 @@
           return;
         }
 
-        btn.textContent = 'Copied email';
+        btn.textContent = btn.id === 'home-copy-email' ? 'Copied omardoestech@gmail.com' : 'Copied email';
         btn.setAttribute('data-cursor', 'Copied!');
-        if (typeof window.refreshCursorLabel === 'function') {
-          window.refreshCursorLabel(btn);
-        }
-        if (statusEl) {
-          statusEl.textContent = `Copied ${emailAddress} to clipboard.`;
-        }
+        if (typeof window.refreshCursorLabel === 'function') window.refreshCursorLabel(btn);
+        if (statusEl) statusEl.textContent = `Copied ${emailAddress} to clipboard.`;
 
         if (timer) clearTimeout(timer);
         timer = setTimeout(() => {
           btn.textContent = defaultText;
           btn.setAttribute('data-cursor', defaultCursor);
-          if (typeof window.refreshCursorLabel === 'function') {
-            window.refreshCursorLabel(btn);
-          }
+          if (typeof window.refreshCursorLabel === 'function') window.refreshCursorLabel(btn);
         }, 1600);
       });
     });
@@ -328,13 +425,9 @@
       (e) => {
         targetX = e.clientX;
         targetY = e.clientY;
-        if (!cursorEl.classList.contains('is-visible')) {
-          cursorEl.classList.add('is-visible');
-        }
+        if (!cursorEl.classList.contains('is-visible')) cursorEl.classList.add('is-visible');
         updateCursorState(e.target, e.clientX, e.clientY);
-        if (!cursorRaf) {
-          cursorRaf = requestAnimationFrame(renderCursor);
-        }
+        if (!cursorRaf) cursorRaf = requestAnimationFrame(renderCursor);
       },
       { passive: true }
     );
@@ -350,13 +443,12 @@
 
     window.refreshCursorLabel = (el) => {
       const hoverEl =
-        el ||
-        (targetX >= 0 && targetY >= 0 ? document.elementFromPoint(targetX, targetY) : null);
+        el || (targetX >= 0 && targetY >= 0 ? document.elementFromPoint(targetX, targetY) : null);
       updateCursorState(hoverEl, targetX, targetY);
     };
   }
 
-  // Fast Blur-Fade SPA Router (zero blank flash, zero curtain delay)
+  // Snappy Blur-Effect SPA Router (zero blank screen, zero curtain)
   const mainEl = document.querySelector('main#main');
   if (mainEl && window.history && window.history.pushState && window.fetch && window.DOMParser) {
     const descMeta = document.querySelector('meta[name="description"]');
@@ -376,6 +468,7 @@
       title: document.title,
       description: descMeta ? descMeta.getAttribute('content') || '' : '',
       canonical: canonLink ? canonLink.getAttribute('href') || '' : '',
+      pageMode: document.body.getAttribute('data-page') || 'home',
       mainHtml: mainEl.innerHTML,
     });
 
@@ -384,26 +477,38 @@
       if (pageCache.has(key)) return Promise.resolve(pageCache.get(key));
       if (inflightFetches.has(key)) return inflightFetches.get(key);
 
+      const parseHtmlDoc = (html) => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const parsedMain = doc.querySelector('main#main');
+        return parsedMain ? { doc, parsedMain } : null;
+      };
+
       const loadHtml = async () => {
-        let res = await fetch(url.href, { credentials: 'same-origin' });
-        if (!res.ok && key !== '/' && !url.pathname.endsWith('.html')) {
-          res = await fetch(`${url.origin}${key}.html`, { credentials: 'same-origin' });
+        const res = await fetch(url.href, { credentials: 'same-origin' });
+        if (res.ok) {
+          const text = await res.text();
+          const parsed = parseHtmlDoc(text);
+          if (parsed) return parsed;
         }
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.text();
+        if (key !== '/' && !url.pathname.endsWith('.html')) {
+          const fallbackRes = await fetch(`${url.origin}${key}.html`, { credentials: 'same-origin' });
+          if (fallbackRes.ok) {
+            const parsed = parseHtmlDoc(await fallbackRes.text());
+            if (parsed) return parsed;
+          }
+        }
+        throw new Error(`Unable to load route ${key}`);
       };
 
       const req = loadHtml()
-        .then((html) => {
-          const doc = new DOMParser().parseFromString(html, 'text/html');
-          const parsedMain = doc.querySelector('main#main');
-          if (!parsedMain) throw new Error('Missing main#main');
+        .then(({ doc, parsedMain }) => {
           const dMeta = doc.querySelector('meta[name="description"]');
           const cLink = doc.querySelector('link[rel="canonical"]');
           const data = {
             title: doc.title,
             description: dMeta ? dMeta.getAttribute('content') || '' : '',
             canonical: cLink ? cLink.getAttribute('href') || '' : '',
+            pageMode: doc.body ? doc.body.getAttribute('data-page') || 'gallery' : 'gallery',
             mainHtml: parsedMain.innerHTML,
           };
           pageCache.set(key, data);
@@ -447,27 +552,26 @@
     const navigateTo = async (url, { push = true } = {}) => {
       const targetPath = normPath(url.pathname);
       if (targetPath === currentRoutePath && !url.hash) {
-        if (window.scrollY > 0) {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        setDrawerOpen(false);
+        if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
 
       const token = ++navToken;
-      if (typeof window.refreshCursorLabel === 'function') {
-        window.refreshCursorLabel(null);
-      }
+      setDrawerOpen(false);
+      syncDrawerState(targetPath);
+      if (typeof window.refreshCursorLabel === 'function') window.refreshCursorLabel(null);
 
       const reduceMotion =
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      let fadeOut = Promise.resolve();
+      let blurOut = Promise.resolve();
       if (!reduceMotion) {
         mainEl.classList.add('is-swapping');
-        fadeOut = waitMs(115);
+        blurOut = waitMs(135);
       }
 
-      const [pageData] = await Promise.all([fetchPageData(url), fadeOut]);
+      const [pageData] = await Promise.all([fetchPageData(url), blurOut]);
       if (token !== navToken) return;
 
       if (!pageData) {
@@ -476,32 +580,26 @@
         return;
       }
 
+      document.body.setAttribute('data-page', pageData.pageMode);
       mainEl.innerHTML = pageData.mainHtml;
       currentRoutePath = targetPath;
-      syncActiveNav(targetPath);
 
       if (pageData.title) document.title = pageData.title;
       if (descMeta && pageData.description) descMeta.setAttribute('content', pageData.description);
       if (canonLink && pageData.canonical) canonLink.setAttribute('href', pageData.canonical);
+      if (typeof window.syncThemeButtons === 'function') window.syncThemeButtons();
 
-      if (push) {
-        history.pushState({ path: targetPath }, '', `${url.origin}${targetPath}`);
-      }
+      if (push) history.pushState({ path: targetPath }, '', `${url.origin}${targetPath}`);
 
       window.scrollTo({ top: 0, behavior: 'instant' });
+      initProjectsHub(mainEl);
       initCertFilters(mainEl);
       initCopyEmail(mainEl);
 
-      if (typeof window.refreshCursorLabel === 'function') {
-        window.refreshCursorLabel();
-      }
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', 'page_view', { page_path: targetPath });
-      }
+      if (typeof window.refreshCursorLabel === 'function') window.refreshCursorLabel();
+      if (typeof window.gtag === 'function') window.gtag('event', 'page_view', { page_path: targetPath });
 
-      requestAnimationFrame(() => {
-        mainEl.classList.remove('is-swapping');
-      });
+      requestAnimationFrame(() => mainEl.classList.remove('is-swapping'));
     };
 
     document.addEventListener('click', (e) => {
@@ -547,7 +645,7 @@
     });
   }
 
-  // External [data-external] opener (avoids browser bottom-left URL preview bar)
+  // External [data-external] opener
   const openExternal = (el) => {
     const ext = el && el.getAttribute('data-external');
     if (ext) window.open(ext, '_blank', 'noopener,noreferrer');
@@ -580,7 +678,7 @@
     }
   });
 
-  // Pixel Edition stacked decks (only active on /pixel)
+  // Pixel Edition stacked decks
   function createDeckController(containerId, prevBtnId, nextBtnId, dotsId) {
     const container = document.getElementById(containerId);
     if (!container) return;
