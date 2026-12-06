@@ -385,6 +385,45 @@
       x < document.documentElement.clientWidth &&
       y < document.documentElement.clientHeight;
 
+    const getRoundedOverlapClip = (rect, br, cx, cy) => {
+      const cLeft = cx - R;
+      const cRight = cx + R;
+      const cTop = cy - R;
+      const cBottom = cy + R;
+      const yStart = Math.max(cTop, rect.top);
+      const yEnd = Math.min(cBottom, rect.bottom);
+      if (yEnd <= yStart) return null;
+
+      const slices = [];
+      const steps = 10;
+      for (let i = 0; i <= steps; i++) {
+        const y = yStart + ((yEnd - yStart) * i) / steps;
+        let insetX = 0;
+        if (y < rect.top + br) {
+          const dy = rect.top + br - y;
+          insetX = br - Math.sqrt(Math.max(0, br * br - dy * dy));
+        } else if (y > rect.bottom - br) {
+          const dy = y - (rect.bottom - br);
+          insetX = br - Math.sqrt(Math.max(0, br * br - dy * dy));
+        }
+        const xL = Math.max(cLeft, rect.left + insetX);
+        const xR = Math.min(cRight, rect.right - insetX);
+        if (xR > xL) {
+          slices.push([xL - cLeft, xR - cLeft, y - cTop]);
+        }
+      }
+      if (slices.length < 2) return null;
+
+      const pts = [];
+      for (let i = 0; i < slices.length; i++) {
+        pts.push(`${slices[i][1].toFixed(1)}px ${slices[i][2].toFixed(1)}px`);
+      }
+      for (let i = slices.length - 1; i >= 0; i--) {
+        pts.push(`${slices[i][0].toFixed(1)}px ${slices[i][2].toFixed(1)}px`);
+      }
+      return `polygon(${pts.join(', ')})`;
+    };
+
     const renderCursor = () => {
       cursorRaf = null;
       if (!isOverViewport(targetX, targetY)) {
@@ -396,6 +435,14 @@
 
       const clickable = findIntersectingClickable(targetX, targetY);
       if (clickable) {
+        // Keep cursor default color inside the red/coral navigation drawer
+        if (clickable.closest('.drawer-panel')) {
+          cursorEl.classList.remove('is-text');
+          cursorAccentEl.style.opacity = '0';
+          cursorAccentEl.style.clipPath = 'none';
+          return;
+        }
+
         const rect = clickable.getBoundingClientRect();
         const top = Math.max(0, rect.top - (targetY - R));
         const right = Math.max(0, (targetX + R) - rect.right);
@@ -404,11 +451,26 @@
 
         if (top + bottom < 2 * R && left + right < 2 * R) {
           cursorEl.classList.remove('is-text');
-          cursorAccentEl.style.clipPath =
-            top === 0 && right === 0 && bottom === 0 && left === 0
-              ? 'none'
-              : `inset(${top.toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(1)}px ${left.toFixed(1)}px)`;
-          cursorAccentEl.style.opacity = '1';
+          if (top === 0 && right === 0 && bottom === 0 && left === 0) {
+            cursorAccentEl.style.clipPath = 'none';
+            cursorAccentEl.style.opacity = '1';
+            return;
+          }
+
+          const rawRadius = parseFloat(window.getComputedStyle(clickable).borderTopLeftRadius) || 0;
+          const br = Math.min(rawRadius, rect.width / 2, rect.height / 2);
+          if (br > 1) {
+            const poly = getRoundedOverlapClip(rect, br, targetX, targetY);
+            if (poly) {
+              cursorAccentEl.style.clipPath = poly;
+              cursorAccentEl.style.opacity = '1';
+            } else {
+              cursorAccentEl.style.opacity = '0';
+            }
+          } else {
+            cursorAccentEl.style.clipPath = `inset(${top.toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(1)}px ${left.toFixed(1)}px)`;
+            cursorAccentEl.style.opacity = '1';
+          }
           return;
         }
       }
