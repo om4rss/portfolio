@@ -9,7 +9,6 @@ Omar Sherif (`om4rss`, `om4r`) is a Computer Science student based in Cairo, Egy
 - Projects: https://om4r.pages.dev/projects
 - Certificates: https://om4r.pages.dev/certificates
 - About & Skills: https://om4r.pages.dev/about
-- Pixel Edition: https://om4r.pages.dev/pixel
 - ARD Manifest: https://om4r.pages.dev/.well-known/ard.json
 - GitHub: https://github.com/om4rss
 - LinkedIn: https://www.linkedin.com/in/om4rs/

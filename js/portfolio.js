@@ -48,8 +48,13 @@
     };
 
     const syncThemeButtons = () => {
-      const pressed = String(getEffectiveTheme() === 'dark');
+      const effective = getEffectiveTheme();
+      const pressed = String(effective === 'dark');
       themeBtns.forEach((btn) => btn.setAttribute('aria-pressed', pressed));
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', effective === 'light' ? '#FFFFFF' : '#191919');
+      }
     };
 
     const initialStored = getStoredTheme();
@@ -200,7 +205,9 @@
         const rankB = parseInt(b.getAttribute('data-rank') || '99', 10);
         if (rankA !== rankB) return rankA - rankB;
 
-        return a.querySelector('h3').textContent.toLowerCase().localeCompare(b.querySelector('h3').textContent.toLowerCase());
+        const hA = a.querySelector('h2, h3');
+        const hB = b.querySelector('h2, h3');
+        return (hA ? hA.textContent : '').toLowerCase().localeCompare((hB ? hB.textContent : '').toLowerCase());
       });
       const fragment = document.createDocumentFragment();
       certCards.forEach((card) => fragment.appendChild(card));
@@ -652,66 +659,4 @@
       openExternal(roleLink);
     }
   });
-
-  // Pixel Edition stacked decks
-  function createDeckController(containerId, prevBtnId, nextBtnId, dotsId) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-    const slots = Array.from(container.querySelectorAll('.card-slot'));
-    const dotsWrap = document.getElementById(dotsId);
-    const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.deck-dot')) : [];
-    let currentIndex = 0;
-
-    function updateStack() {
-      slots.forEach((slot, index) => {
-        const position = (index - currentIndex + slots.length) % slots.length;
-        slot.className = `card-slot pos-${position}`;
-        const link = slot.querySelector('a');
-        if (link) {
-          if (position === 0) {
-            link.removeAttribute('tabindex');
-            link.removeAttribute('aria-hidden');
-          } else {
-            link.setAttribute('tabindex', '-1');
-            link.setAttribute('aria-hidden', 'true');
-          }
-        }
-      });
-      dots.forEach((dot, index) => {
-        const isActive = index === currentIndex;
-        dot.classList.toggle('active', isActive);
-        dot.setAttribute('aria-selected', String(isActive));
-      });
-    }
-    updateStack();
-
-    container.addEventListener('click', (e) => {
-      const slot = e.target.closest('.card-slot');
-      if (slot && !slot.classList.contains('pos-0')) {
-        e.preventDefault();
-        currentIndex = slots.indexOf(slot);
-        updateStack();
-      }
-    });
-
-    if (dotsWrap && dots.length) {
-      dotsWrap.addEventListener('click', (e) => {
-        const dot = e.target.closest('.deck-dot');
-        if (!dot) return;
-        const idx = dots.indexOf(dot);
-        if (idx !== -1 && idx !== currentIndex) {
-          currentIndex = idx;
-          updateStack();
-        }
-      });
-    }
-
-    const nextBtn = document.getElementById(nextBtnId);
-    const prevBtn = document.getElementById(prevBtnId);
-    if (nextBtn) nextBtn.addEventListener('click', () => { currentIndex = (currentIndex + 1) % slots.length; updateStack(); });
-    if (prevBtn) prevBtn.addEventListener('click', () => { currentIndex = (currentIndex - 1 + slots.length) % slots.length; updateStack(); });
-  }
-
-  createDeckController('notion-stack', 'notion-prev-btn', 'notion-next-btn', 'notion-dots');
-  createDeckController('project-stack', 'proj-prev-btn', 'proj-next-btn', 'proj-dots');
 })();

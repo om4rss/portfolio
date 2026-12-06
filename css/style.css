@@ -151,9 +151,8 @@ button {
     z-index: 99999;
     opacity: 0;
     transition: opacity 0.12s ease-out;
-    will-change: transform;
 }
-.amd-cursor.is-visible { opacity: 1; }
+.amd-cursor.is-visible { opacity: 1; will-change: transform; }
 .cursor-shell {
     position: relative;
     width: 100%;
@@ -843,7 +842,12 @@ main#main.is-swapping {
 .cert-body { display: flex; align-items: flex-start; gap: 12px; }
 .cert-subject-icon { width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-secondary); }
 .cert-subject-icon svg, .cert-subject-icon img { width: 20px; height: 20px; object-fit: contain; display: block; }
-.cert-card h3 { font-size: 15.5px; font-weight: 600; line-height: 1.35; color: var(--ink); margin-bottom: 3px; }
+.cert-card h2, .cert-card h3 { font-size: 15.5px; font-weight: 600; line-height: 1.35; color: var(--ink); margin-bottom: 3px; }
+:root[data-theme="light"] .cert-company-logo img,
+:root[data-theme="light"] .cert-subject-icon img,
+:root[data-theme="light"] .icon-reveal img {
+    filter: invert(0.82);
+}
 .cert-issuer { font-size: 13px; color: var(--ink-muted); display: block; }
 
 /* About Page */
@@ -979,6 +983,8 @@ main#main.is-swapping {
     font-size: 13.5px;
     font-weight: 600;
     color: var(--ink-secondary);
+    padding: 6px 4px;
+    margin: -6px -4px;
     transition: color 0.16s ease, transform 0.18s var(--ease);
 }
 .footer-link:hover { color: var(--ink); transform: scale(1.02); }
@@ -1012,5 +1018,6 @@ main#main.is-swapping {
     .amd-cursor { display: none !important; }
     .hl-stroke { clip-path: inset(0) !important; animation: none !important; }
     .rail-bars span { animation: none !important; }
-    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    main#main.is-swapping { filter: none; }
+    .drawer-panel { transition: none; }
 }
