@@ -372,11 +372,29 @@
       return false;
     };
 
+    const hideCursor = () => {
+      cursorEl.classList.remove('is-visible', 'is-pressed', 'is-text');
+      cursorAccentEl.style.opacity = '0';
+      cursorAccentEl.style.clipPath = 'none';
+      document.documentElement.classList.remove('has-custom-cursor');
+    };
+
+    const isOverViewport = (x, y) =>
+      x >= 0 &&
+      y >= 0 &&
+      x < document.documentElement.clientWidth &&
+      y < document.documentElement.clientHeight;
+
     const renderCursor = () => {
       cursorRaf = null;
+      if (!isOverViewport(targetX, targetY)) {
+        hideCursor();
+        return;
+      }
+
       cursorEl.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
 
-      const clickable = targetX >= 0 && targetY >= 0 ? findIntersectingClickable(targetX, targetY) : null;
+      const clickable = findIntersectingClickable(targetX, targetY);
       if (clickable) {
         const rect = clickable.getBoundingClientRect();
         const top = Math.max(0, rect.top - (targetY - R));
@@ -386,20 +404,22 @@
 
         if (top + bottom < 2 * R && left + right < 2 * R) {
           cursorEl.classList.remove('is-text');
-          cursorAccentEl.style.clipPath = `inset(${top.toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(1)}px ${left.toFixed(1)}px)`;
+          cursorAccentEl.style.clipPath =
+            top === 0 && right === 0 && bottom === 0 && left === 0
+              ? 'none'
+              : `inset(${top.toFixed(1)}px ${right.toFixed(1)}px ${bottom.toFixed(1)}px ${left.toFixed(1)}px)`;
           cursorAccentEl.style.opacity = '1';
           return;
         }
       }
 
       cursorAccentEl.style.opacity = '0';
+      cursorAccentEl.style.clipPath = 'none';
 
       const hoverEl =
         lastTarget && lastTarget.isConnected
           ? lastTarget
-          : targetX >= 0 && targetY >= 0
-          ? document.elementFromPoint(targetX, targetY)
-          : null;
+          : document.elementFromPoint(targetX, targetY);
       const textEl = hoverEl && hoverEl.closest ? hoverEl.closest(TEXT_SEL) : null;
       const overText = Boolean(textEl && !textEl.closest(CLICKABLE_SEL) && isPointOverText(textEl, targetX, targetY));
       cursorEl.classList.toggle('is-text', overText);
@@ -412,6 +432,10 @@
     const handleMove = (e) => {
       targetX = e.clientX;
       targetY = e.clientY;
+      if (!isOverViewport(targetX, targetY)) {
+        hideCursor();
+        return;
+      }
       lastTarget = e.target;
       if (!cursorEl.classList.contains('is-visible')) {
         cursorEl.classList.add('is-visible');
@@ -427,14 +451,18 @@
       if (cursorEl.classList.contains('is-visible')) scheduleRender();
     }, { passive: true });
 
-    window.addEventListener('pointerdown', () => cursorEl.classList.add('is-pressed'), { passive: true });
+    window.addEventListener('pointerdown', (e) => {
+      if (!isOverViewport(e.clientX, e.clientY)) {
+        hideCursor();
+        return;
+      }
+      cursorEl.classList.add('is-pressed');
+    }, { passive: true });
     window.addEventListener('pointerup', () => cursorEl.classList.remove('is-pressed'), { passive: true });
 
-    document.addEventListener('pointerleave', () => {
-      cursorEl.classList.remove('is-visible', 'is-pressed', 'is-text');
-      cursorAccentEl.style.opacity = '0';
-      document.documentElement.classList.remove('has-custom-cursor');
-    });
+    window.addEventListener('blur', hideCursor);
+    document.addEventListener('pointerleave', hideCursor);
+    document.addEventListener('mouseleave', hideCursor);
   }
 
   // Snappy Blur-Effect SPA Router (zero blank screen)
