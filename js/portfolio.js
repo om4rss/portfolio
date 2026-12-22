@@ -23,13 +23,10 @@
   window.addEventListener('keydown', injectTracking, { once: true, passive: true });
   window.addEventListener('scroll', injectTracking, { once: true, passive: true });
 
-  // Unified Theme Controller
-  const themeBtns = document.querySelectorAll('#theme-toggle-btn, .js-theme-toggle');
+  // Theme controller
+  const themeBtns = document.querySelectorAll('#theme-toggle-btn');
   if (themeBtns.length) {
-    const primaryBtn = document.getElementById('theme-toggle-btn') || themeBtns[0];
-    const storageKey = primaryBtn.getAttribute('data-theme-storage') || 'om4r-theme';
-    const isPixel = storageKey === 'pixel-theme';
-    const darkMql = window.matchMedia('(prefers-color-scheme: dark)');
+    const storageKey = themeBtns[0].getAttribute('data-theme-storage') || 'om4r-theme';
 
     const getStoredTheme = () => {
       try {
@@ -42,9 +39,7 @@
 
     const getEffectiveTheme = () => {
       const attr = document.documentElement.getAttribute('data-theme');
-      if (attr === 'dark' || attr === 'light') return attr;
-      if (isPixel) return darkMql.matches ? 'dark' : 'light';
-      return 'dark';
+      return attr === 'light' || attr === 'dark' ? attr : 'dark';
     };
 
     const syncThemeButtons = () => {
@@ -60,8 +55,6 @@
     const initialStored = getStoredTheme();
     if (initialStored) {
       document.documentElement.setAttribute('data-theme', initialStored);
-    } else if (isPixel) {
-      document.documentElement.setAttribute('data-theme', darkMql.matches ? 'dark' : 'light');
     }
     syncThemeButtons();
     window.syncThemeButtons = syncThemeButtons;
@@ -94,9 +87,9 @@
     return /^\/projects\/[a-z0-9-]+$/i.test(clean);
   };
 
-  // Live Cairo timecode readout on fixed left rail
-  const railTc = document.getElementById('rail-tc');
-  if (railTc) {
+  // Live Cairo time inside the coral menu drawer
+  const drawerTime = document.getElementById('drawer-time');
+  if (drawerTime) {
     let formatter = null;
     try {
       formatter = new Intl.DateTimeFormat('en-GB', {
@@ -109,16 +102,16 @@
     } catch (_) {
       formatter = null;
     }
-    const updateRailTime = () => {
+    const updateDrawerTime = () => {
       const now = new Date();
       const timeStr = formatter ? formatter.format(now) : now.toTimeString().slice(0, 8);
-      railTc.textContent = `CAI ${timeStr}`;
+      drawerTime.textContent = `CAIRO · ${timeStr}`;
     };
-    updateRailTime();
-    window.setInterval(updateRailTime, 1000);
+    updateDrawerTime();
+    window.setInterval(updateDrawerTime, 1000);
   }
 
-  // Navigation Drawer
+  // Signature Coral Navigation Drawer
   const drawerWrap = document.getElementById('drawer-wrap');
   const drawerBackdrop = drawerWrap ? drawerWrap.querySelector('.drawer-backdrop') : null;
   const menuBtn = document.getElementById('menu-btn');
@@ -136,6 +129,7 @@
 
   const syncDrawerState = (targetPath) => {
     const cleanTarget = normPath(targetPath);
+    document.body.classList.toggle('is-home', cleanTarget === '/');
     const activeRoute = cleanTarget.startsWith('/projects/') ? '/projects' : cleanTarget;
     drawerLinks.forEach((link) => {
       const match = pathForControl(link) === activeRoute;
@@ -201,10 +195,6 @@
         const compB = (b.getAttribute('data-company') || '').toLowerCase();
         if (compA !== compB) return compA.localeCompare(compB);
 
-        const rankA = parseInt(a.getAttribute('data-rank') || '99', 10);
-        const rankB = parseInt(b.getAttribute('data-rank') || '99', 10);
-        if (rankA !== rankB) return rankA - rankB;
-
         const hA = a.querySelector('h2, h3');
         const hB = b.querySelector('h2, h3');
         return (hA ? hA.textContent : '').toLowerCase().localeCompare((hB ? hB.textContent : '').toLowerCase());
@@ -256,7 +246,7 @@
   }
   initCertFilters(document);
 
-  // Bulletproof Copy Email (navigator.clipboard + textarea fallback + visual confirmation)
+  // Copy email with fallback and screen reader confirmation
   const emailAddress = 'omardoestech@gmail.com';
   const copyTextFallback = (text) => {
     const ta = document.createElement('textarea');
@@ -278,7 +268,7 @@
   };
 
   document.addEventListener('click', async (e) => {
-    const btn = e.target && e.target.closest && e.target.closest('#copy-email-btn, #home-copy-email, .js-copy-email');
+    const btn = e.target && e.target.closest && e.target.closest('#copy-email-btn, #home-copy-email');
     if (!btn) return;
     e.preventDefault();
 
@@ -291,20 +281,14 @@
     } catch (_) {
       copied = false;
     }
-    if (!copied) {
-      copied = copyTextFallback(emailAddress);
-    }
+    if (!copied) copied = copyTextFallback(emailAddress);
 
-    if (!btn.dataset.defaultText) {
-      btn.dataset.defaultText = btn.textContent;
-    }
+    if (!btn.dataset.defaultText) btn.dataset.defaultText = btn.textContent;
     btn.textContent = copied ? 'Copied email' : emailAddress;
     btn.classList.add('is-copied');
 
     const statusEl = document.getElementById('copy-status');
-    if (statusEl) {
-      statusEl.textContent = `Copied ${emailAddress} to clipboard.`;
-    }
+    if (statusEl) statusEl.textContent = `Copied ${emailAddress} to clipboard.`;
 
     if (btn._copyTimer) clearTimeout(btn._copyTimer);
     btn._copyTimer = setTimeout(() => {
@@ -313,11 +297,7 @@
     }, 1800);
   });
 
-  function initCopyEmail() {
-    // Handled via document delegation so SPA swaps work automatically
-  }
-
-  // Split Half-White / Half-Red Circle Cursor + Smooth Text I-Beam Morph
+  // Signature Split White/Coral Rounded Cursor + Smooth Text I-Beam Morph
   const cursorEl = document.getElementById('amd-cursor');
   const cursorAccentEl = cursorEl ? cursorEl.querySelector('.cursor-accent') : null;
   if (
@@ -328,7 +308,7 @@
   ) {
     const R = 9;
     const CLICKABLE_SEL = 'a, button, [role="button"], [role="link"], .skill-tag';
-    const TEXT_SEL = 'p, h1, h2, h3, li, .exp-year, .exp-org, .exp-title, .exp-event-title, .exp-event-date, .project-eyebrow, .project-summary, .spec-label, .spec-value, .project-title, .project-desc, .page-lead';
+    const TEXT_SEL = 'p, h1, h2, h3, li, .exp-year, .exp-org, .exp-title, .exp-event-title, .exp-event-date, .project-eyebrow, .project-summary, .spec-label, .spec-value, .project-title, .project-desc, .page-lead, .strip-title, .strip-sub';
     let targetX = -100;
     let targetY = -100;
     let lastTarget = null;
@@ -408,9 +388,7 @@
         }
         const xL = Math.max(cLeft, rect.left + insetX);
         const xR = Math.min(cRight, rect.right - insetX);
-        if (xR > xL) {
-          slices.push([xL - cLeft, xR - cLeft, y - cTop]);
-        }
+        if (xR > xL) slices.push([xL - cLeft, xR - cLeft, y - cTop]);
       }
       if (slices.length < 2) return null;
 
@@ -435,7 +413,6 @@
 
       const clickable = findIntersectingClickable(targetX, targetY);
       if (clickable) {
-        // Keep cursor default color inside the red/coral navigation drawer
         if (clickable.closest('.drawer-panel')) {
           cursorEl.classList.remove('is-text');
           cursorAccentEl.style.opacity = '0';
@@ -527,7 +504,7 @@
     document.addEventListener('mouseleave', hideCursor);
   }
 
-  // Snappy Blur-Effect SPA Router (zero blank screen)
+  // Blur-effect SPA router (zero blank screen)
   const mainEl = document.querySelector('main#main');
   if (mainEl && window.history && window.history.pushState && window.fetch && window.DOMParser) {
     const descMeta = document.querySelector('meta[name="description"]');
@@ -667,7 +644,6 @@
 
       window.scrollTo({ top: 0, behavior: 'instant' });
       initCertFilters(mainEl);
-      initCopyEmail(mainEl);
 
       if (typeof window.gtag === 'function') window.gtag('event', 'page_view', { page_path: targetPath });
 
@@ -738,15 +714,6 @@
     if (extEl) {
       e.preventDefault();
       openExternal(extEl);
-    }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    const roleLink = e.target && e.target.closest && e.target.closest('[role="link"][data-external]');
-    if (roleLink) {
-      e.preventDefault();
-      openExternal(roleLink);
     }
   });
 })();
