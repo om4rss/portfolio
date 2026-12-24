@@ -60,15 +60,59 @@
     window.syncThemeButtons = syncThemeButtons;
 
     themeBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
         const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        syncThemeButtons();
-        try {
-          localStorage.setItem(storageKey, next);
-        } catch (_) {
-          // ignore storage errors
+        const applyTheme = () => {
+          document.documentElement.setAttribute('data-theme', next);
+          syncThemeButtons();
+          void document.documentElement.offsetHeight;
+          try {
+            localStorage.setItem(storageKey, next);
+          } catch (_) {
+            // ignore storage errors
+          }
+        };
+
+        const reduceMotion =
+          window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!document.startViewTransition || reduceMotion) {
+          applyTheme();
+          return;
         }
+
+        const rect = btn.getBoundingClientRect();
+        const x = Math.round(rect.left + rect.width / 2);
+        const y = Math.round(rect.top + rect.height / 2);
+        const endRadius = Math.ceil(
+          Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y)
+          )
+        );
+
+        let vtStyle = document.getElementById('vt-style');
+        if (!vtStyle) {
+          vtStyle = document.createElement('style');
+          vtStyle.id = 'vt-style';
+          document.head.appendChild(vtStyle);
+        }
+        vtStyle.textContent = `
+          @keyframes theme-spread-exact {
+            from { clip-path: circle(0px at ${x}px ${y}px); }
+            to { clip-path: circle(${endRadius}px at ${x}px ${y}px); }
+          }
+          ::view-transition-new(root) {
+            animation: theme-spread-exact 0.85s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+          }
+        `;
+
+        const root = document.documentElement;
+        root.classList.add('is-theme-switching');
+
+        const transition = document.startViewTransition(applyTheme);
+        transition.finished.finally(() => {
+          root.classList.remove('is-theme-switching');
+        });
       });
     });
   }
@@ -173,7 +217,17 @@
   });
   if (drawerWrap) syncDrawerState(window.location.pathname);
 
-  // Certificates topic filters
+  // Scroll-backed header scrim so scrolled text never clashes behind floating pills
+  const topbarEl = document.querySelector('.topbar');
+  if (topbarEl) {
+    const syncTopbarScroll = () => {
+      topbarEl.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
+    syncTopbarScroll();
+    window.addEventListener('scroll', syncTopbarScroll, { passive: true });
+  }
+
+  // Certificates topic filters (preserves exact initial DOM order on "All")
   function initCertFilters(root = document) {
     const filterBar = root.querySelector('.cert-filter-bar');
     const filterBtns = root.querySelectorAll('.filter-btn');
@@ -181,24 +235,17 @@
     const certCards = Array.from(root.querySelectorAll('.cert-card'));
     if (!filterBar || !certCards.length) return;
 
-    const TOPIC_ORDER = ['sysadmin', 'cyber', 'ai', 'dev', 'design', 'notion', 'lang'];
-    function sortCertsByTopic() {
+    certCards.forEach((card, index) => {
+      if (!card.hasAttribute('data-order')) {
+        card.setAttribute('data-order', String(index));
+      }
+    });
+
+    function restoreOriginalOrder() {
       if (!certGrid) return;
-      certCards.sort((a, b) => {
-        const idxA = TOPIC_ORDER.indexOf(a.getAttribute('data-category') || '');
-        const idxB = TOPIC_ORDER.indexOf(b.getAttribute('data-category') || '');
-        const rankCatA = idxA === -1 ? 99 : idxA;
-        const rankCatB = idxB === -1 ? 99 : idxB;
-        if (rankCatA !== rankCatB) return rankCatA - rankCatB;
-
-        const compA = (a.getAttribute('data-company') || '').toLowerCase();
-        const compB = (b.getAttribute('data-company') || '').toLowerCase();
-        if (compA !== compB) return compA.localeCompare(compB);
-
-        const hA = a.querySelector('h2, h3');
-        const hB = b.querySelector('h2, h3');
-        return (hA ? hA.textContent : '').toLowerCase().localeCompare((hB ? hB.textContent : '').toLowerCase());
-      });
+      certCards.sort(
+        (a, b) => Number(a.getAttribute('data-order') || 0) - Number(b.getAttribute('data-order') || 0)
+      );
       const fragment = document.createDocumentFragment();
       certCards.forEach((card) => fragment.appendChild(card));
       certGrid.appendChild(fragment);
@@ -227,7 +274,7 @@
       });
 
       filterTimeout = setTimeout(() => {
-        if (filter === 'all') sortCertsByTopic();
+        if (filter === 'all') restoreOriginalOrder();
         certCards.forEach((card) => {
           const isMatch = filter === 'all' || card.getAttribute('data-category') === filter;
           card.classList.remove('filtering-out');
@@ -413,7 +460,7 @@
 
       const clickable = findIntersectingClickable(targetX, targetY);
       if (clickable) {
-        if (clickable.closest('.drawer-panel')) {
+        if (clickable.closest('.drawer-panel') || clickable.classList.contains('theme-btn')) {
           cursorEl.classList.remove('is-text');
           cursorAccentEl.style.opacity = '0';
           cursorAccentEl.style.clipPath = 'none';
@@ -698,6 +745,66 @@
     const ext = el && el.getAttribute('data-external');
     if (ext) window.open(ext, '_blank', 'noopener,noreferrer');
   };
+
+  // Magnetic pill buttons & subtle elastic overscroll resistance (respects reduced motion)
+  const canAnimateMotion =
+    window.matchMedia &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canAnimateMotion) {
+    const MAGNETIC_SEL = '.brand-pill, .theme-btn, .menu-pill, .home-work-btn, .home-email-btn, .back-link, .project-cta';
+    document.addEventListener('pointermove', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest(MAGNETIC_SEL) : null;
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+      const dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+      const tx = Math.max(-5, Math.min(5, dx * 4.5));
+      const ty = Math.max(-5, Math.min(5, dy * 4.5));
+      btn.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+    }, { passive: true });
+
+    document.addEventListener('pointerout', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest(MAGNETIC_SEL) : null;
+      if (!btn) return;
+      if (e.relatedTarget && btn.contains(e.relatedTarget)) return;
+      btn.style.transform = '';
+    }, { passive: true });
+
+    const scrollTarget = document.querySelector('main#main');
+    if (scrollTarget) {
+      let stretch = 0;
+      let snapTimer = null;
+      const applyStretch = () => {
+        scrollTarget.style.transition = 'none';
+        scrollTarget.style.transform = `translate3d(0, ${stretch.toFixed(1)}px, 0)`;
+        if (snapTimer) clearTimeout(snapTimer);
+        snapTimer = setTimeout(() => {
+          scrollTarget.style.transition = 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)';
+          scrollTarget.style.transform = 'translate3d(0, 0, 0)';
+          stretch = 0;
+          setTimeout(() => {
+            scrollTarget.style.transition = '';
+            scrollTarget.style.transform = '';
+          }, 440);
+        }, 90);
+      };
+
+      window.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) < 1) return;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const atTop = window.scrollY <= 0 && e.deltaY < 0;
+        const atBottom = window.scrollY >= maxScroll - 1 && e.deltaY > 0;
+        if (!atTop && !atBottom) return;
+        const pull = Math.max(-28, Math.min(28, stretch - e.deltaY * 0.14));
+        if (pull !== stretch) {
+          stretch = pull;
+          applyStretch();
+        }
+      }, { passive: true });
+    }
+  }
 
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || !e.target || typeof e.target.closest !== 'function') return;
