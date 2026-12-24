@@ -318,6 +318,7 @@ button {
 }
 
 .theme-btn {
+  position: relative;
   width: 36px;
   height: 36px;
   border-radius: 999px;
@@ -329,6 +330,7 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s var(--ease);
 }
 .theme-btn:hover {
@@ -337,14 +339,31 @@ button {
 }
 .theme-btn:active { transform: scale(0.94); }
 .theme-btn svg {
-  transition: transform 0.36s var(--ease);
+  position: absolute;
+  transition: opacity 0.28s var(--ease), transform 0.36s var(--ease), filter 0.28s var(--ease);
 }
-.theme-btn:hover .icon-sun { transform: rotate(22deg); }
-.theme-btn:hover .icon-moon { transform: rotate(-12deg); }
-.icon-sun { display: block; }
-.icon-moon { display: none; }
-:root[data-theme="light"] .icon-sun { display: none; }
-:root[data-theme="light"] .icon-moon { display: block; }
+.icon-sun {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  filter: blur(0px);
+}
+.icon-moon {
+  opacity: 0;
+  transform: scale(0.6) rotate(-24deg);
+  filter: blur(4px);
+}
+:root[data-theme="light"] .icon-sun {
+  opacity: 0;
+  transform: scale(0.6) rotate(24deg);
+  filter: blur(4px);
+}
+:root[data-theme="light"] .icon-moon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  filter: blur(0px);
+}
+.theme-btn:hover .icon-sun { transform: scale(1.06) rotate(18deg); }
+:root[data-theme="light"] .theme-btn:hover .icon-moon { transform: scale(1.06) rotate(-10deg); }
 
 .menu-pill {
   display: inline-flex;
@@ -629,10 +648,16 @@ main#main.is-swapping {
   border-color: var(--ink-muted);
 }
 .home-email-btn:active { transform: scale(0.98); }
+@keyframes confirm-pulse {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
 .home-email-btn.is-copied {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--on-accent);
+  animation: confirm-pulse 0.36s var(--ease);
 }
 
 /* Home quick-jump work strip (unique, immediately functional) */
@@ -1287,7 +1312,10 @@ body.is-home #copy-email-btn {
   color: var(--ink);
 }
 .footer-link:active { transform: scale(0.97); }
-.footer-link.is-copied { color: var(--accent); }
+.footer-link.is-copied {
+  color: var(--accent);
+  animation: confirm-pulse 0.36s var(--ease);
+}
 
 /* Responsive */
 @media (max-width: 960px) {
@@ -1323,6 +1351,14 @@ body.is-home #copy-email-btn {
 @media (max-width: 560px) {
   .certs-grid, .exp-event-photos, .home-strip { grid-template-columns: 1fr; }
   .exp-row { grid-template-columns: 1fr; gap: 6px; }
+}
+
+/* Stage the focus: gently dim sibling cards on desktop hover */
+@media (hover: hover) and (pointer: fine) {
+  .certs-grid:hover .cert-card:not(:hover):not(.hidden),
+  .project-col-stack:hover .project-card:not(:hover) {
+    opacity: 0.72;
+  }
 }
 
 /* Circular View Transition theme reveal (literal coords injected via #vt-style for frame-0 accuracy) */
