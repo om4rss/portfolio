@@ -23,10 +23,11 @@
   window.addEventListener('keydown', injectTracking, { once: true, passive: true });
   window.addEventListener('scroll', injectTracking, { once: true, passive: true });
 
-  // Theme controller
+  // Theme controller with race-safe radial View Transition
   const themeBtns = document.querySelectorAll('#theme-toggle-btn');
   if (themeBtns.length) {
     const storageKey = themeBtns[0].getAttribute('data-theme-storage') || 'om4r-theme';
+    let themeToken = 0;
 
     const getStoredTheme = () => {
       try {
@@ -60,12 +61,11 @@
     window.syncThemeButtons = syncThemeButtons;
 
     themeBtns.forEach((btn) => {
-      btn.addEventListener('click', (e) => {
+      btn.addEventListener('click', () => {
         const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
         const applyTheme = () => {
           document.documentElement.setAttribute('data-theme', next);
           syncThemeButtons();
-          void document.documentElement.offsetHeight;
           try {
             localStorage.setItem(storageKey, next);
           } catch (_) {
@@ -102,17 +102,27 @@
             to { clip-path: circle(${endRadius}px at ${x}px ${y}px); }
           }
           ::view-transition-new(root) {
-            animation: theme-spread-exact 0.85s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+            animation: theme-spread-exact 0.52s cubic-bezier(0.22, 1, 0.36, 1) both !important;
           }
         `;
 
+        const token = ++themeToken;
         const root = document.documentElement;
         root.classList.add('is-theme-switching');
 
-        const transition = document.startViewTransition(applyTheme);
-        transition.finished.finally(() => {
-          root.classList.remove('is-theme-switching');
-        });
+        try {
+          const transition = document.startViewTransition(applyTheme);
+          transition.finished
+            .catch(() => {})
+            .finally(() => {
+              if (token === themeToken) {
+                root.classList.remove('is-theme-switching');
+              }
+            });
+        } catch (_) {
+          applyTheme();
+          if (token === themeToken) root.classList.remove('is-theme-switching');
+        }
       });
     });
   }
@@ -120,7 +130,7 @@
   // URL normalization & route matching
   const normPath = (p) => {
     const clean = (p || '/').replace(/\/index(?:\.html)?$/i, '/') || '/';
-    return clean === '/' ? '/' : clean.replace(/\.html$/i, '');
+    return clean === '/' ? '/' : clean.replace(/\.html$/i, '').replace(/\/+$/, '') || '/';
   };
 
   const isPortfolioRoute = (pathname) => {
@@ -131,8 +141,9 @@
     return /^\/projects\/[a-z0-9-]+$/i.test(clean);
   };
 
-  // Live Cairo time inside the coral menu drawer
+  // Live Cairo time inside the coral menu drawer (updates only while open or once on init)
   const drawerTime = document.getElementById('drawer-time');
+  let updateDrawerTime = null;
   if (drawerTime) {
     let formatter = null;
     try {
@@ -146,21 +157,25 @@
     } catch (_) {
       formatter = null;
     }
-    const updateDrawerTime = () => {
+    updateDrawerTime = () => {
       const now = new Date();
       const timeStr = formatter ? formatter.format(now) : now.toTimeString().slice(0, 8);
       drawerTime.textContent = `CAIRO · ${timeStr}`;
     };
     updateDrawerTime();
-    window.setInterval(updateDrawerTime, 1000);
   }
 
-  // Signature Coral Navigation Drawer
+  // Signature Coral Navigation Drawer with native inert focus-trap & iOS-safe scroll lock
   const drawerWrap = document.getElementById('drawer-wrap');
   const drawerBackdrop = drawerWrap ? drawerWrap.querySelector('.drawer-backdrop') : null;
   const menuBtn = document.getElementById('menu-btn');
   const closeBtn = document.getElementById('close-btn');
   const drawerLinks = drawerWrap ? Array.from(drawerWrap.querySelectorAll('.drawer-link')) : [];
+  const bgLandmarks = [
+    document.querySelector('header.topbar'),
+    document.querySelector('main#main'),
+    document.querySelector('footer.site-footer'),
+  ].filter(Boolean);
 
   const pathForControl = (el) => {
     try {
@@ -173,10 +188,11 @@
 
   const syncDrawerState = (targetPath) => {
     const cleanTarget = normPath(targetPath);
-    document.body.classList.toggle('is-home', cleanTarget === '/');
+    const is404 = document.title.startsWith('404');
+    document.body.classList.toggle('is-home', cleanTarget === '/' && !is404);
     const activeRoute = cleanTarget.startsWith('/projects/') ? '/projects' : cleanTarget;
     drawerLinks.forEach((link) => {
-      const match = pathForControl(link) === activeRoute;
+      const match = !is404 && pathForControl(link) === activeRoute;
       link.classList.toggle('active', match);
       if (match) {
         link.setAttribute('aria-current', 'page');
@@ -187,18 +203,34 @@
   };
 
   let lastTriggerEl = null;
+  let drawerClockId = null;
   const setDrawerOpen = (open) => {
     if (!drawerWrap) return;
     drawerWrap.classList.toggle('is-open', open);
     drawerWrap.setAttribute('aria-hidden', String(!open));
     if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
-    document.body.style.overflow = open ? 'hidden' : '';
+    document.documentElement.classList.toggle('drawer-open', open);
+
+    bgLandmarks.forEach((el) => {
+      if ('inert' in el) el.inert = open;
+    });
+
     if (open) {
+      if (updateDrawerTime) {
+        updateDrawerTime();
+        if (!drawerClockId) drawerClockId = window.setInterval(updateDrawerTime, 1000);
+      }
       lastTriggerEl = document.activeElement;
       if (closeBtn) closeBtn.focus();
-    } else if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-      lastTriggerEl.focus();
-      lastTriggerEl = null;
+    } else {
+      if (drawerClockId) {
+        window.clearInterval(drawerClockId);
+        drawerClockId = null;
+      }
+      if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+        lastTriggerEl.focus();
+        lastTriggerEl = null;
+      }
     }
   };
 
@@ -217,12 +249,12 @@
   });
   if (drawerWrap) syncDrawerState(window.location.pathname);
 
-  // Scroll-backed header scrim so scrolled text never clashes behind floating pills
+  // Scroll-backed header scrim
   const topbarEl = document.querySelector('.topbar');
+  const syncTopbarScroll = () => {
+    if (topbarEl) topbarEl.classList.toggle('is-scrolled', window.scrollY > 12);
+  };
   if (topbarEl) {
-    const syncTopbarScroll = () => {
-      topbarEl.classList.toggle('is-scrolled', window.scrollY > 12);
-    };
     syncTopbarScroll();
     window.addEventListener('scroll', syncTopbarScroll, { passive: true });
   }
@@ -332,6 +364,8 @@
 
     if (!btn.dataset.defaultText) btn.dataset.defaultText = btn.textContent;
     btn.textContent = copied ? 'Copied email' : emailAddress;
+    btn.classList.remove('is-copied');
+    void btn.offsetWidth;
     btn.classList.add('is-copied');
 
     const statusEl = document.getElementById('copy-status');
@@ -345,6 +379,7 @@
   });
 
   // Signature Split White/Coral Rounded Cursor + Smooth Text I-Beam Morph
+  // Mouse-only guard prevents false triggers on Windows 2-in-1s and iPadOS touch
   const cursorEl = document.getElementById('amd-cursor');
   const cursorAccentEl = cursorEl ? cursorEl.querySelector('.cursor-accent') : null;
   if (
@@ -356,10 +391,20 @@
     const R = 9;
     const CLICKABLE_SEL = 'a, button, [role="button"], [role="link"], .skill-tag';
     const TEXT_SEL = 'p, h1, h2, h3, li, .exp-year, .exp-org, .exp-title, .exp-event-title, .exp-event-date, .project-eyebrow, .project-summary, .spec-label, .spec-value, .project-title, .project-desc, .page-lead, .strip-title, .strip-sub';
+    const radiusCache = new WeakMap();
     let targetX = -100;
     let targetY = -100;
     let lastTarget = null;
     let cursorRaf = null;
+
+    const getCachedRadius = (el, rect) => {
+      let raw = radiusCache.get(el);
+      if (raw === undefined) {
+        raw = parseFloat(window.getComputedStyle(el).borderTopLeftRadius) || 0;
+        radiusCache.set(el, raw);
+      }
+      return Math.min(raw, rect.width / 2, rect.height / 2);
+    };
 
     const findIntersectingClickable = (cx, cy) => {
       const samplePts = [
@@ -481,8 +526,7 @@
             return;
           }
 
-          const rawRadius = parseFloat(window.getComputedStyle(clickable).borderTopLeftRadius) || 0;
-          const br = Math.min(rawRadius, rect.width / 2, rect.height / 2);
+          const br = getCachedRadius(clickable, rect);
           if (br > 1) {
             const poly = getRoundedOverlapClip(rect, br, targetX, targetY);
             if (poly) {
@@ -515,7 +559,11 @@
       if (!cursorRaf) cursorRaf = requestAnimationFrame(renderCursor);
     };
 
-    const handleMove = (e) => {
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') {
+        hideCursor();
+        return;
+      }
       targetX = e.clientX;
       targetY = e.clientY;
       if (!isOverViewport(targetX, targetY)) {
@@ -528,30 +576,111 @@
         document.documentElement.classList.add('has-custom-cursor');
       }
       scheduleRender();
-    };
+    }, { passive: true });
 
-    window.addEventListener('pointermove', handleMove, { passive: true });
-    window.addEventListener('mousemove', handleMove, { passive: true });
     window.addEventListener('scroll', () => {
       lastTarget = null;
       if (cursorEl.classList.contains('is-visible')) scheduleRender();
     }, { passive: true });
 
     window.addEventListener('pointerdown', (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') {
+        hideCursor();
+        return;
+      }
       if (!isOverViewport(e.clientX, e.clientY)) {
         hideCursor();
         return;
       }
       cursorEl.classList.add('is-pressed');
     }, { passive: true });
-    window.addEventListener('pointerup', () => cursorEl.classList.remove('is-pressed'), { passive: true });
 
+    window.addEventListener('pointerup', () => cursorEl.classList.remove('is-pressed'), { passive: true });
     window.addEventListener('blur', hideCursor);
     document.addEventListener('pointerleave', hideCursor);
     document.addEventListener('mouseleave', hideCursor);
   }
 
-  // Blur-effect SPA router (zero blank screen)
+  // Magnetic pill buttons (uses individual CSS `translate` so `:active` scale and `confirm-pulse` compose cleanly)
+  const canAnimateMotion =
+    window.matchMedia &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const MAGNETIC_SEL = '.brand-pill, .theme-btn, .menu-pill, .home-work-btn, .home-email-btn, .back-link, .project-cta';
+  const resetMagnetic = () => {
+    document.querySelectorAll(MAGNETIC_SEL).forEach((el) => {
+      if (el.style.translate) el.style.translate = '';
+    });
+  };
+
+  if (canAnimateMotion) {
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      const btn = e.target && e.target.closest ? e.target.closest(MAGNETIC_SEL) : null;
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+      const dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+      const tx = Math.max(-5, Math.min(5, dx * 4.5));
+      const ty = Math.max(-5, Math.min(5, dy * 4.5));
+      btn.style.translate = `${tx.toFixed(1)}px ${ty.toFixed(1)}px`;
+    }, { passive: true });
+
+    document.addEventListener('pointerout', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest(MAGNETIC_SEL) : null;
+      if (!btn) return;
+      if (e.relatedTarget && btn.contains(e.relatedTarget)) return;
+      btn.style.translate = '';
+    }, { passive: true });
+
+    window.addEventListener('blur', resetMagnetic);
+
+    // Subtle elastic overscroll only on non-Apple desktops (macOS/iOS already have native rubber-banding)
+    const isApplePlatform = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+    const scrollTarget = !isApplePlatform ? document.querySelector('main#main') : null;
+    if (scrollTarget) {
+      let stretch = 0;
+      let snapTimer = null;
+      let clearTimer = null;
+
+      const applyStretch = () => {
+        if (clearTimer) {
+          clearTimeout(clearTimer);
+          clearTimer = null;
+        }
+        scrollTarget.style.transition = 'none';
+        scrollTarget.style.transform = `translate3d(0, ${stretch.toFixed(1)}px, 0)`;
+        if (snapTimer) clearTimeout(snapTimer);
+        snapTimer = setTimeout(() => {
+          scrollTarget.style.transition = 'transform 0.38s cubic-bezier(0.22, 1, 0.36, 1)';
+          scrollTarget.style.transform = 'translate3d(0, 0, 0)';
+          stretch = 0;
+          clearTimer = setTimeout(() => {
+            scrollTarget.style.transition = '';
+            scrollTarget.style.transform = '';
+            clearTimer = null;
+          }, 400);
+        }, 90);
+      };
+
+      window.addEventListener('wheel', (e) => {
+        if (drawerWrap && drawerWrap.classList.contains('is-open')) return;
+        if (Math.abs(e.deltaY) < 1) return;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const atTop = window.scrollY <= 0 && e.deltaY < 0;
+        const atBottom = window.scrollY >= maxScroll - 1 && e.deltaY > 0;
+        if (!atTop && !atBottom) return;
+        const pull = Math.max(-22, Math.min(22, stretch - e.deltaY * 0.12));
+        if (pull !== stretch) {
+          stretch = pull;
+          applyStretch();
+        }
+      }, { passive: true });
+    }
+  }
+
+  // Blur-effect SPA router (zero blank screen, pushState before DOM swap)
   const mainEl = document.querySelector('main#main');
   if (mainEl && window.history && window.history.pushState && window.fetch && window.DOMParser) {
     const descMeta = document.querySelector('meta[name="description"]');
@@ -659,7 +788,7 @@
 
       const token = ++navToken;
       setDrawerOpen(false);
-      syncDrawerState(targetPath);
+      resetMagnetic();
 
       const reduceMotion =
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -667,7 +796,7 @@
       let blurOut = Promise.resolve();
       if (!reduceMotion) {
         mainEl.classList.add('is-swapping');
-        blurOut = waitMs(120);
+        blurOut = waitMs(115);
       }
 
       const [pageData] = await Promise.all([fetchPageData(url), blurOut]);
@@ -679,17 +808,18 @@
         return;
       }
 
-      mainEl.innerHTML = pageData.mainHtml;
-      currentRoutePath = targetPath;
-
       if (pageData.title) document.title = pageData.title;
       if (descMeta && pageData.description) descMeta.setAttribute('content', pageData.description);
       if (canonLink && pageData.canonical) canonLink.setAttribute('href', pageData.canonical);
-      if (typeof window.syncThemeButtons === 'function') window.syncThemeButtons();
-
       if (push) history.pushState({ path: targetPath }, '', `${url.origin}${targetPath}`);
 
+      mainEl.innerHTML = pageData.mainHtml;
+      currentRoutePath = targetPath;
+      syncDrawerState(targetPath);
+      if (typeof window.syncThemeButtons === 'function') window.syncThemeButtons();
+
       window.scrollTo({ top: 0, behavior: 'instant' });
+      syncTopbarScroll();
       initCertFilters(mainEl);
 
       if (typeof window.gtag === 'function') window.gtag('event', 'page_view', { page_path: targetPath });
@@ -745,66 +875,6 @@
     const ext = el && el.getAttribute('data-external');
     if (ext) window.open(ext, '_blank', 'noopener,noreferrer');
   };
-
-  // Magnetic pill buttons & subtle elastic overscroll resistance (respects reduced motion)
-  const canAnimateMotion =
-    window.matchMedia &&
-    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (canAnimateMotion) {
-    const MAGNETIC_SEL = '.brand-pill, .theme-btn, .menu-pill, .home-work-btn, .home-email-btn, .back-link, .project-cta';
-    document.addEventListener('pointermove', (e) => {
-      const btn = e.target && e.target.closest ? e.target.closest(MAGNETIC_SEL) : null;
-      if (!btn) return;
-      const rect = btn.getBoundingClientRect();
-      const dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
-      const dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
-      const tx = Math.max(-5, Math.min(5, dx * 4.5));
-      const ty = Math.max(-5, Math.min(5, dy * 4.5));
-      btn.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
-    }, { passive: true });
-
-    document.addEventListener('pointerout', (e) => {
-      const btn = e.target && e.target.closest ? e.target.closest(MAGNETIC_SEL) : null;
-      if (!btn) return;
-      if (e.relatedTarget && btn.contains(e.relatedTarget)) return;
-      btn.style.transform = '';
-    }, { passive: true });
-
-    const scrollTarget = document.querySelector('main#main');
-    if (scrollTarget) {
-      let stretch = 0;
-      let snapTimer = null;
-      const applyStretch = () => {
-        scrollTarget.style.transition = 'none';
-        scrollTarget.style.transform = `translate3d(0, ${stretch.toFixed(1)}px, 0)`;
-        if (snapTimer) clearTimeout(snapTimer);
-        snapTimer = setTimeout(() => {
-          scrollTarget.style.transition = 'transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)';
-          scrollTarget.style.transform = 'translate3d(0, 0, 0)';
-          stretch = 0;
-          setTimeout(() => {
-            scrollTarget.style.transition = '';
-            scrollTarget.style.transform = '';
-          }, 440);
-        }, 90);
-      };
-
-      window.addEventListener('wheel', (e) => {
-        if (Math.abs(e.deltaY) < 1) return;
-        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        const atTop = window.scrollY <= 0 && e.deltaY < 0;
-        const atBottom = window.scrollY >= maxScroll - 1 && e.deltaY > 0;
-        if (!atTop && !atBottom) return;
-        const pull = Math.max(-28, Math.min(28, stretch - e.deltaY * 0.14));
-        if (pull !== stretch) {
-          stretch = pull;
-          applyStretch();
-        }
-      }, { passive: true });
-    }
-  }
 
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || !e.target || typeof e.target.closest !== 'function') return;
